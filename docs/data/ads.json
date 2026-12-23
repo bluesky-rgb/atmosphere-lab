@@ -368,6 +368,223 @@
   "cn": true
  },
  {
+  "id": "shape",
+  "cat": "运动",
+  "mood": "dream",
+  "video": {
+   "p": "vimeo",
+   "id": "1231664482",
+   "by": "置景公司 DRS",
+   "sec": 183
+  },
+  "shots": [
+   [
+    30,
+    "全白的房间，全白的背心，只有手里的球是蓝色。"
+   ],
+   [
+    85,
+    "还是那个白房间，蓝色已经跑到了衣服上。"
+   ]
+  ],
+  "why": "发布新衣服，通常拍穿上有多好看。它拍的是衣服还没定型的时候，想法一会儿一个样，你像在陪她玩。",
+  "take": "把场景清空到只剩一种颜色，再让产品的颜色成为唯一会动的东西。",
+  "item": {
+   "cat": "运动",
+   "brand": "昂跑 On",
+   "work": "Shape of Dreams",
+   "year": "2026",
+   "point": "把设计衣服的过程拍成一场梦",
+   "facts": [
+    {
+     "t": "Spike Jonze 编剧并执导，在演员 Zendaya 想象出来的设计室里，衣服会拉长、缩小、变形。",
+     "n": "LBB",
+     "s": "https://lbbonline.com/news/on-zendaya-spike-jonze-shape-of-dreams"
+    },
+    {
+     "t": "很多奇怪的效果是现场拍出来的，不靠后期。",
+     "n": "LBB",
+     "s": "https://lbbonline.com/news/Work-of-the-Week-170426"
+    },
+    {
+     "t": "在 2026 年戛纳创意节影视工艺类拿到两项奖。",
+     "n": "The Stable",
+     "s": "https://www.thestable.com.au/cannes-lions-winners-film-craft-design-digital-craft-industry-craft/"
+    }
+   ]
+  }
+ },
+ {
+  "id": "gclass",
+  "cat": "汽车出行",
+  "mood": "memory",
+  "video": {
+   "p": "vimeo",
+   "id": "1209809330",
+   "by": "导演 Nikolas Meyberg",
+   "sec": 90
+  },
+  "shots": [
+   [
+    12,
+    "电锯切进木头，木屑飞在前面，车虚在后面。"
+   ],
+   [
+    48,
+    "他撑着头坐在暗处，脸上只有一点光。"
+   ],
+   [
+    82,
+    "最后一行字出现时，画面几乎只剩黑和一点暖光。"
+   ]
+  ],
+  "why": "越野车广告爱拍征服。这里的车只是停在一边，陪人干活、陪人发呆。看久了，它像一个话不多的老朋友。",
+  "take": "别让产品摆姿势，让它在人累的时候待在旁边。",
+  "item": {
+   "cat": "汽车",
+   "brand": "奔驰 G 级",
+   "work": "YOU & ME",
+   "year": "2026",
+   "point": "车不抢镜，只在旁边陪着",
+   "facts": [
+    {
+     "t": "导演 Nikolas Meyberg 公开的导演剪辑版，片长一分半。正式投放的版本可能不同。",
+     "n": "Vimeo",
+     "s": "https://vimeo.com/1209809330"
+    }
+   ]
+  }
+ },
+ {
+  "id": "nikecny",
+  "cat": "运动",
+  "mood": "joy",
+  "link": {
+   "u": "https://www.digitaling.com/articles/1456475.html",
+   "n": "数英的介绍"
+  },
+  "why": "春节最累的不是路上，是饭桌上那些问题。它没有教你怎么顶嘴，只是让大家听岔了，尴尬就变成了笑。",
+  "take": "找一个行业里的词，外行听了会误会。误会就是笑点，也是你的产品知识。",
+  "item": {
+   "cat": "运动",
+   "brand": "耐克",
+   "work": "用运动来破局",
+   "year": "2026",
+   "point": "亲戚问你赚多少，你答的是跑量",
+   "facts": [
+    {
+     "t": "场景是春节家庭聚会，里面有问收入的，也有互相攀比的。",
+     "n": "搜狐",
+     "s": "https://www.sohu.com/a/1116052487_121124623"
+    },
+    {
+     "t": "片中的“200K”既像工资又像运动数据，成了被讨论最多的梗。",
+     "n": "数英",
+     "s": "https://www.digitaling.com/articles/1456475.html"
+    }
+   ]
+  },
+  "cn": true
+ },
+ {
+  "id": "lulu",
+  "cat": "运动",
+  "mood": "fresh",
+  "link": {
+   "u": "https://socialbeta.com/campaign/26844",
+   "n": "SocialBeta 的介绍"
+  },
+  "why": "运动广告爱拍突破的那一下。它拍重复本身：练琴、排戏、一遍遍落冰。普通人每天一样的日子，也就不显得白过。",
+  "take": "别只拍成功那一秒，去拍它之前重复的一百次。",
+  "item": {
+   "cat": "运动",
+   "brand": "lululemon",
+   "work": "春天，重复如新",
+   "year": "2026",
+   "point": "马年，它只讲春天",
+   "facts": [
+    {
+     "t": "灵感来自巴赫的大提琴前奏曲，由马友友演奏，旋律一直绕回来，每次又有一点不同。",
+     "n": "SocialBeta",
+     "s": "https://socialbeta.com/campaign/26844"
+    },
+    {
+     "t": "连续三年避开生肖，只讲春天。",
+     "n": "数英",
+     "s": "https://www.digitaling.com/articles/1456475.html"
+    },
+    {
+     "t": "主创有意不走“重复一万次换来一次突破”的老路。",
+     "n": "数英",
+     "s": "https://www.digitaling.com/articles/1465022.html"
+    }
+   ]
+  },
+  "cn": true
+ },
+ {
+  "id": "loewe",
+  "cat": "珠宝时尚",
+  "mood": "ink",
+  "link": {
+   "u": "https://www.bilibili.com/video/BV1Sd6mBDEeB/",
+   "n": "B 站，4A 广告提案网转发"
+  },
+  "why": "它不用解释自己多懂中国。故事是你从小就会讲的，它只负责画得很美，好感是你自己带来的。",
+  "take": "找一个观众已经会讲的故事，前面照着来，只改最后的选择。",
+  "item": {
+   "cat": "时尚",
+   "brand": "罗意威",
+   "work": "小马过河",
+   "year": "2026",
+   "point": "奢侈品牌，讲一个大家小时候听过的故事",
+   "facts": [
+    {
+     "t": "和上海美术电影制片厂一起做的短片，动画里混着实景。",
+     "n": "数英",
+     "s": "https://www.digitaling.com/projects/359309.html"
+    },
+    {
+     "t": "小马要去给村子取回年灯，路上遇到小鹿和鸭嘴兽。",
+     "n": "财联社",
+     "s": "https://www.cls.cn/detail/2282065"
+    }
+   ]
+  },
+  "cn": true
+ },
+ {
+  "id": "tmall",
+  "cat": "家居生活",
+  "mood": "memory",
+  "link": {
+   "u": "https://www.digitaling.com/projects/327802.html",
+   "n": "数英的介绍"
+  },
+  "why": "年货广告总在催你换新。它说旧的也可以留着，爸妈那一屋子老东西就没有被嫌弃。",
+  "take": "找一句人人会背的老话，只改一个字，看意思能不能翻过来。",
+  "item": {
+   "cat": "年货",
+   "brand": "天猫 × 新华社",
+   "work": "旧的不去，新的也来",
+   "year": "2025",
+   "point": "一句老话，只改了一个字",
+   "facts": [
+    {
+     "t": "故事改编自真实经历，一条线讲老物件，一条线讲新年货。",
+     "n": "数英",
+     "s": "https://www.digitaling.com/projects/327802.html"
+    },
+    {
+     "t": "它提醒人，现在看着土的东西，当年是爸妈带回家的新潮货。",
+     "n": "数英",
+     "s": "https://www.digitaling.com/articles/1311638.html"
+    }
+   ]
+  },
+  "cn": true
+ },
+ {
   "id": "surfer",
   "cat": "食品饮料",
   "mood": "awe",
@@ -753,6 +970,16 @@
    "by": "特效公司果合",
    "sec": 97
   },
+  "shots": [
+   [
+    8,
+    "还没有车，只有逆光里的芦苇，先让你看见光。"
+   ],
+   [
+    54,
+    "高处往下拍，两边是湖，车小得差点找不到。"
+   ]
+  ],
   "cn": true
  },
  {

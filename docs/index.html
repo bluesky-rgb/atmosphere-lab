@@ -42,7 +42,7 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 .view[hidden]{display:none}
 .vh{grid-column:1/-1}
 </style></head><body>
-<nav aria-label="页面"><div><a href="#ads">广告</a><a href="#mood">情绪</a><a href="#craft">手法</a><a href="#rules">规律</a><a href="#film">做短片</a><a href="#make">配手法</a><a href="#tune">调海报</a></div></nav>
+<nav aria-label="页面"><div><a href="#ads">广告</a><a href="#compare">对比</a><a href="#mood">情绪</a><a href="#craft">手法</a><a href="#rules">规律</a><a href="#film">做短片</a><a href="#make">配手法</a><a href="#tune">调海报</a></div></nav>
 
 <style>
 #ads{padding-top:clamp(12px,2vw,28px)}
@@ -94,6 +94,17 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 #arcnow{min-height:1.7em;font-weight:700}
 @media(min-width:900px){.mh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:30px clamp(24px,4vw,60px);align-items:start}.mstage{grid-row:1/4;position:sticky;top:58px}.mstage .poster,.mctl{width:min(100%,calc((100vh - 250px)*.8))}.mp{grid-template-columns:repeat(6,minmax(0,1fr))}.mctl .sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 </style>
+<style>
+#cmp{--bg:#fff;--ink:#141414;color-scheme:light}
+.cg{padding-top:clamp(30px,4.5vw,60px)}.cg:first-of-type{padding-top:22px}
+.cg h3{font-size:clamp(22px,2.8vw,32px);line-height:1.3;font-weight:900;text-wrap:balance;margin-bottom:12px}
+.cr button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);padding:12px 0;line-height:1.6;background:none!important;color:inherit!important}
+.cr button:first-child{border-top:3px solid var(--ink)}.cr small{font-size:14px;color:var(--dim)}.cr em{font-style:normal;font-size:14px}.cr span{grid-column:1/-1;font-size:17px;font-weight:500}.cr button:hover span{text-decoration:underline;text-underline-offset:4px}
+.cn{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
+@media(min-width:900px){.cb{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 clamp(24px,5vw,72px);align-items:start}.cn{border-top:3px solid var(--ink)}}
+</style>
+<div class="view" data-view="compare" hidden><section class="band" id="cmp"><div class="in"><h2>放在一起看</h2><p class="lede">一支广告只能看出它好，几支摆在一起，才看得出为什么。点一行看那支广告。</p><div id="cmp-l"></div></div></section></div>
+
 <div class="view" id="vm" data-view="mood" hidden>
 <section class="band" id="feel"><div class="in mh">
  <h2 class="vh">18 种情绪，从这些广告里拆出来</h2>
@@ -331,7 +342,7 @@ import {createMoods} from "./mood.js";
 import {moodSynth} from "./synth.js";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-const [R,C,FIT,MD,AD]=await Promise.all(["recipes","cases","fit","moods","ads"].map(f=>get(`./data/${f}.json`)));
+const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json`)));
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
@@ -353,7 +364,9 @@ function adlist(){ const L=ads.filter(a=>S.acat==="全部"||(S.acat==="能直接
 $("a-n").textContent=`收了 ${ads.length} 个，其中 ${ads.filter(a=>a.video).length} 个能在这里直接播放，${ads.filter(recent).length} 个是近两年的。`; $("a-cat").innerHTML=AC.map(c=>`<button>${c}</button>`).join(""); $("a-cat").onclick=e=>{const b=e.target.closest("button");if(b){S.acat=b.textContent;adlist()}};
 $("a-list").onclick=e=>{const b=e.target.closest("button");if(b){adshow(b.dataset.id);scrollTo({top:0})}}; $("a-sh").onclick=e=>{const b=e.target.closest("button");if(b){aplay(+b.dataset.t);if(!inApp)$("a-play").scrollIntoView({block:"nearest"})}};
 $("a-mood").onclick=()=>{feel(aby[S.ad].mood);jump("mood")}; $("a-craft").onclick=()=>{pick(aby[S.ad].craft);jump("craft")};
-const goad=id=>{adshow(id);jump("ads")};
+const goad=id=>{adshow(id);jump("ads");scrollTo({top:0,behavior:"instant"})};
+$("cmp-l").innerHTML=CP.map(g=>`<section class="cg"><h3>${esc(g.title)}</h3><div class="cb"><div class="cr">${g.rows.map(x=>{const a=aby[x.ad];return`<button data-ad="${a.id}"><small>${esc(a.brand)}《${esc(a.work)}》${esc(a.year)}</small><em>${a.video?(a.video.making?"花絮":"原片"):""}</em><span>${esc(x.how)}</span></button>`}).join("")}</div><div class="cn"><p><b>看出来的</b><br>${esc(g.see)}</p><p><b>怎么用</b><br>${esc(g.use)}</p></div></div></section>`).join("");
+$("cmp-l").onclick=e=>{const b=e.target.closest("[data-ad]");if(b)goad(b.dataset.ad)};
 
 /* 情绪 */
 const MO=createMoods(), mc=$("mc"); let fT=20,fplay=!calm,fvis=false,fq=1,fslow=0,run=null,SY=null; new IntersectionObserver(e=>fvis=e[0].isIntersecting).observe(mc);
@@ -409,7 +422,7 @@ $("f-ex").onclick=async()=>{ const out=$("f-out"); if(rec1){rec1.cancel();return
 $("f-snd").onclick=()=>$("ms").click();
 
 /* 页面切换 */
-const VW=["ads","mood","film","craft","make","tune","rules"];
+const VW=["ads","compare","mood","film","craft","make","tune","rules"];
 function route(v){ if(rec1)rec1.cancel(); if(!VW.includes(v))v=VW.includes(S.view)?S.view:"ads"; const ch=v!==S.view; S.view=v; document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   paintTheme(v==="ads"?aby[S.ad].page:v==="mood"?mby[S.mood].page:v==="film"?mby[S.film.steps[segAt(ft)]].page:v==="craft"?cas[S.id].page:v==="make"?{bg:"#141414",ink:"#fff",mode:"dark"}:v==="tune"?cas[S.rid].page:{bg:"#fff",ink:"#141414",mode:"light"}); if(ch)scrollTo({top:0,behavior:"instant"}); hum(); ambient(); fdraw(true); if(v==="ads")aface();else $("a-play").innerHTML=""; if(v==="film"){flui();fldraw(true)} if(v==="craft")frame(true); if(v==="make")mdraw(true); if(v==="tune")draw() }
 addEventListener("hashchange",()=>route(location.hash.slice(1))); const jump=v=>{if(location.hash!=="#"+v)location.hash=v;route(v)};

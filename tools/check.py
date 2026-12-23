@@ -48,4 +48,7 @@ for a in A:
     if v and (v["p"] not in ("vimeo", "youtube", "bili") or not v["by"]): bad.append(f"广告 {a['id']}: 视频要写平台和上传者")
     if a.get("shots") and (not v or any(v["sec"] and t >= v["sec"] for t, _ in a["shots"])): bad.append(f"广告 {a['id']}: 时间点超出片长")
 bad += [f"案例 {r} 没有进广告库" for r in {f"craft:{c}" for c in cids} | {f"{m}:{i}" for m, cs in MC.items() for i in range(len(cs))} if r not in used]
-print("\n".join(bad) or f"通过：{len(A)} 支广告，{len(C)} 个手法，{len(R)} 套配方，{len(X['moods'])} 种情绪，{len(X['arcs'])} 条弧线"); sys.exit(bool(bad))
+CP = json.loads((D / "compare.json").read_text("utf-8")); aid = {a["id"] for a in A}
+bad += [f"对比 {g['id']}: 没有广告 {x['ad']}" for g in CP for x in g["rows"] if x["ad"] not in aid]
+if len(aid) != len(A): bad.append("广告编号有重复")
+print("\n".join(bad) or f"通过：{len(A)} 支广告，{len(CP)} 组对比，{len(C)} 个手法，{len(R)} 套配方，{len(X['moods'])} 种情绪，{len(X['arcs'])} 条弧线"); sys.exit(bool(bad))
