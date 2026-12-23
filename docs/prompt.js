@@ -40,3 +40,9 @@ export function toPrompt(r, subject) {
   out.push("不要出现：任何品牌标志、水印、多余文字。" + (r.type.title ? `给标题“${r.type.title.replace(/\n/g, "")}”留出干净的位置，文字后期再加。` : ""));
   return out.join("\n");
 }
+
+// 视频提示词：由案例里的 look 和 beats 拼成
+export function toVideoPrompt(c, subject, dur) {
+  const b = c.beats.map(([t, s], i) => `${t}–${c.beats[i + 1]?.[0] ?? dur} 秒：${s}。`);
+  return [`竖版 4:5 视频，${dur} 秒，主体是一只${subject}。`, `手法：${c.look}。`, "时间轴：", ...b, `要点：${c.take}`, `避免：${c.avoid}`, "不要出现任何品牌标志、水印、可辨认的真人。文字后期再加。"].join("\n");
+}

@@ -9,11 +9,16 @@ for r in R:
     for k in KNOBS:
         lo, hi = LIM.get(k, (0, 1)); v = r["knob"].get(k)
         if v is None or not lo <= v <= hi: bad.append(f"配方 {r['id']}: {k}={v}，应在 {lo} 到 {hi}")
-    bad += [f"配方 {r['id']}: 颜色 {k}={v} 格式不对" for k, v in r["color"].items() if not re.fullmatch(r"#[0-9a-fA-F]{6}", v)]
+    MO = (D.parent / "motion.js").read_text("utf-8"); dur = dict(re.findall(r"(\w+): ([\d.]+)", re.search(r"DUR = \{(.*?)\}", MO)[1]))
+for c in C:
+    if c["id"] not in dur: bad.append(f"案例 {c['id']}: motion.js 里没有同名动画"); continue
+    ts = [b[0] for b in c["beats"]]
+    if ts != sorted(ts) or ts[0] != 0 or ts[-1] >= float(dur[c["id"]]): bad.append(f"案例 {c['id']}: 时间轴顺序或长度不对")
+bad += [f"配方 {r['id']}: 颜色 {k}={v} 格式不对" for k, v in r["color"].items() if not re.fullmatch(r"#[0-9a-fA-F]{6}", v)]
 ids = {r["id"] for r in R}; cids = {c["id"] for c in C}
 for c in C:
-    if c["recipe"] not in ids: bad.append(f"案例 {c['id']}: 找不到配方 {c['recipe']}")
+    if c.get("recipe") and c["recipe"] not in ids: bad.append(f"案例 {c['id']}: 找不到配方 {c['recipe']}")
     if not c["facts"] or any(not f["s"].startswith("https://") for f in c["facts"]): bad.append(f"案例 {c['id']}: 有事实缺来源")
-    bad += [f"案例 {c['id']}: 缺 {k}" for k in ("headline", "read", "take", "avoid") if not c.get(k)]
+    bad += [f"案例 {c['id']}: 缺 {k}" for k in ("name", "angle", "look", "headline", "read", "take", "avoid", "film") if not c.get(k)]
 bad += [f"配方 {r['id']}: 来源案例 {r['from']} 不存在" for r in R if r["from"] not in cids]
 print("\n".join(bad) or f"通过：{len(C)} 个案例，{len(R)} 套配方"); sys.exit(bool(bad))

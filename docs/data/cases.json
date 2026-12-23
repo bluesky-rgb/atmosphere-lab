@@ -1,48 +1,346 @@
 [
- {"id":"vw","brand":"大众","work":"Think Small","year":"1959","recipe":"small",
-  "headline":"把车缩小，信任反而变大",
-  "facts":[
-   {"t":"DDB 为甲壳虫做的平面广告，美术指导 Helmut Krone，文案 Julian Koenig。","s":"https://en.wikipedia.org/wiki/Think_Small","n":"Wikipedia"},
-   {"t":"版面大部分是空白，车很小，说明文字集中在页面底部。","s":"https://www.wikipedia.org/wiki/Think_Small","n":"Wikipedia"},
-   {"t":"Krone 自己说，版式并不新：三分之二图、三分之一文，中间夹标题。新的是把它用在汽车上。","s":"https://www.fontsinuse.com/uses/1976/volkswagen-of-america-ads-1960-68","n":"Fonts In Use"}],
-  "read":"空白在这里不是优雅，是语气。所有同行都在喊的时候，压低声音的人显得更可信。",
-  "take":"主体占画面不到两成，标题只说一句反常识的短话，正文负责把道理讲完。",
-  "avoid":"只学留白、不学文案。没有那句话，空白就只是空。"},
- {"id":"muji","brand":"无印良品","work":"地平线","year":"2003","recipe":"quiet",
-  "headline":"不描述产品，只留出位置",
-  "facts":[
-   {"t":"原研哉担任艺术指导，画面里只有大地、地平线和人。","s":"https://www.muji.com/kr/flagship/huaihai755/archive/hara.html","n":"MUJI"},
-   {"t":"团队去了玻利维亚盐湖和蒙古草原，由摄影师藤井保拍摄。","s":"https://www.imprintlab.com/?p=135","n":"Imprint Lab"},
-   {"t":"原研哉把广告比作一只空的容器，由观看的人放入自己的想法。","s":"https://issuu.com/ediman3d/docs/graphic_design_theory/12","n":"Graphic Design Theory"}],
-  "read":"大众的空白在衬托一个东西，这里的空白就是内容本身。低反差让视线没有落点，人只好停下来。",
-  "take":"一条地平线，一个极小的主体，天地颜色接近到快要融在一起，光要软。",
-  "avoid":"往里加卖点。加到第二句，容器就满了。"},
- {"id":"nike","brand":"耐克","work":"So Win","year":"2025","recipe":"hard",
-  "headline":"拿掉颜色，只剩力气",
-  "facts":[
-   {"t":"耐克 27 年来第一支超级碗广告。","s":"https://www.dandad.org/work/d-ad-awards-archive/you-cant-win-so-win","n":"D&AD"},
-   {"t":"主角是改变各自项目的女运动员。Wieden+Kennedy 波特兰创意，Kim Gehrig 执导。","s":"https://www.adweek.com/brand-marketing/super-bowl-instant-replay-nike-made-the-best-big-game-ad-of-the-year/","n":"Adweek"},
-   {"t":"全片 60 秒黑白，在一堆彩色的超级碗广告里很容易认出来。","s":"https://www.mediashower.com/blog/?p=23271","n":"Media Shower"}],
-  "read":"黑白首先是一次避让：别人都是彩色，它就成了唯一。硬光和颗粒再把皮肤、汗、布料推到眼前。",
-  "take":"去掉颜色，侧面硬光，主体大到出画，标题两到四个字，字和主体一样重。",
-  "avoid":"四平八稳的构图。力气来自被切掉的那部分。"},
- {"id":"hermes","brand":"爱马仕","work":"Venture Beyond 官网插画","year":"2026","recipe":"hand",
-  "headline":"让人看见手，就看见了工艺",
-  "facts":[
-   {"t":"2026 年 1 月换上法国插画师 Linda Merad 手绘的海洋主题官网。","s":"https://domusweb.it/en/news/2026/01/07/herms-new-website.html","n":"Domus"},
-   {"t":"画风接近石版印刷，画中元素和产品互相嬉戏。","s":"https://www.domusweb.it/en/news/2026/01/07/herms-new-website.amp.html","n":"Domus"},
-   {"t":"一共 12 幅，分别对应网站的主要栏目。","s":"https://lustermagazine.com/?p=114688","n":"Luster"},
-   {"t":"之后由另一位艺术家 Sarah Martinon 接手，换人不换路线。","s":"https://www.nssmag.com/en/fashion/46500/hermes-artist-website-illustration-ai","n":"nss magazine"}],
-  "read":"在到处都是光滑渲染图的时候，不完美成了稀缺品。产品不摆拍，而是住进一个故事里。",
-  "take":"限定三到四个颜色，线条带抖动，色块和线稿故意错开一点，让主体在画里做一件事。",
-  "avoid":"套一个手绘滤镜。没有情节的手绘只是纹理。"},
- {"id":"apple","brand":"苹果","work":"Shot on iPhone","year":"2015 至今","recipe":"dusk",
-  "headline":"结果就是证据，不用再解释",
-  "facts":[
-   {"t":"2015 年初为 iPhone 6 的相机推出，把用户照片放上户外广告牌。","s":"https://muse.jhu.edu/article/797069","n":"Project MUSE"},
-   {"t":"由 TBWA\\Media Arts Lab 制作，2025 年获戛纳创意实效全场大奖。","s":"https://www.macrumors.com/2025/06/19/apples-shot-on-iphone-campaign-wins-award/","n":"MacRumors"},
-   {"t":"文案和品牌露出都压到最低，所以能在全球反复使用。","s":"https://thebrandhopper.com/case-studies/a-case-study-on-apples-shot-on-iphone-brand-campaign/?nonamp=1","n":"The Brand Hopper"}],
-  "read":"它本质是产品演示，只是把演示过程藏了起来。画面越好，那行小字越有力。",
-  "take":"整幅出血的实景，低角度逆光拉出层次，文字缩到角落，只交代一件事。",
-  "avoid":"画面不够强时用这一招。小字会显得心虚。"}
+ {
+  "id": "hand",
+  "name": "手痕",
+  "angle": "质感",
+  "brand": "爱马仕",
+  "work": "Venture Beyond 官网插画",
+  "year": "2026",
+  "page": {"bg": "#f2b8b0", "ink": "#1c2560", "mode": "light"},
+  "headline": "让人看见手，就看见了工艺",
+  "look": "手绘版画，单色线稿加平涂色块，每秒只画八张，线条轻微跳动",
+  "beats": [
+   [0, "主体像小船一样浮在水纹上"],
+   [2.7, "左右轻摆，线条每一格都重画一次"],
+   [5.4, "标题跟着水面起伏，首尾相接循环"]
+  ],
+  "facts": [
+   {"t": "2026 年 1 月换上法国插画师 Linda Merad 手绘的海洋主题官网。", "s": "https://domusweb.it/en/news/2026/01/07/herms-new-website.html", "n": "Domus"},
+   {"t": "画风接近石版印刷，画中元素和产品互相嬉戏。", "s": "https://www.domusweb.it/en/news/2026/01/07/herms-new-website.amp.html", "n": "Domus"},
+   {"t": "一共 12 幅，分别对应网站的主要栏目。", "s": "https://lustermagazine.com/?p=114688", "n": "Luster"},
+   {"t": "之后由另一位艺术家 Sarah Martinon 接手，换人不换路线。", "s": "https://www.nssmag.com/en/fashion/46500/hermes-artist-website-illustration-ai", "n": "nss magazine"}
+  ],
+  "read": "在到处都是光滑渲染图的时候，不完美成了稀缺品。产品不摆拍，而是住进一个故事里。",
+  "take": "限定三到四个颜色，线条带抖动，色块和线稿故意错开一点，让主体在画里做一件事。",
+  "avoid": "套一个手绘滤镜。没有情节的手绘只是纹理。",
+  "film": "https://www.itsnicethat.com/articles/linda-merad-hermes-illustration-project-090426",
+  "recipe": "hand"
+ },
+ {
+  "id": "split",
+  "name": "对切",
+  "angle": "剪辑",
+  "brand": "耐克",
+  "work": "You Can’t Stop Us",
+  "year": "2020",
+  "page": {"bg": "#dcdcd8", "ink": "#151515", "mode": "light"},
+  "headline": "两个世界，接成同一个动作",
+  "look": "画面从正中间垂直对切，左右是两种完全不同的光线和画风，主体轮廓在切线上严丝合缝",
+  "beats": [
+   [0, "手绘的左半接黑白实拍的右半，一起跳一次"],
+   [2, "换成白棚接落日，动作不断"],
+   [4, "换成硬光接雾天"],
+   [6, "换成落日接手绘，回到开头"]
+  ],
+  "facts": [
+   {"t": "剪辑团队从约 4000 段素材里选出 72 段，拼成 36 组左右对切的画面。", "n": "LBB", "s": "https://lbbonline.com/news/work-of-the-week-310720"},
+   {"t": "Oscar Hudson 执导，Wieden+Kennedy 波特兰创意，成片 90 秒。", "n": "LBB", "s": "https://www.lbbonline.com/news/nikes-exhilarating-split-screen-epic-shows-why-you-cant-stop-sport"},
+   {"t": "光是合成就花了一千多个小时。", "n": "Adweek", "s": "https://www.adweek.com/creativity/the-hardest-commercial-i-have-ever-edited-how-nike-created-its-split-screen-masterpiece/"}
+  ],
+  "read": "一句“我们是一起的”，它没有说出来，而是让你的眼睛自己把两半接上。观众动了手，才会记住。",
+  "take": "找到两个画面共有的轮廓或动作，对齐它，其余的差别越大越好。",
+  "avoid": "只是把屏幕分成两半。接缝对不上，就只是拼图。",
+  "film": "https://www.itsnicethat.com/news/oscar-hudson-wieden-kennedy-nike-you-cant-stop-us-advertising-060820"
+ },
+ {
+  "id": "pour",
+  "name": "倾泻",
+  "angle": "色彩",
+  "brand": "索尼",
+  "work": "Bravia Balls",
+  "year": "2005",
+  "page": {"bg": "#8fc4ea", "ink": "#14213f", "mode": "light"},
+  "headline": "不说颜色好，让颜色滚下来",
+  "look": "明亮的浅色街面，几百个高饱和的主体从远处弹跳着涌向镜头，慢动作",
+  "beats": [
+   [0, "远处先冒出零星几个"],
+   [2, "成群弹起，颜色铺满中景"],
+   [4.5, "贴着镜头飞过，画面被颜色填满"]
+  ],
+  "facts": [
+   {"t": "25 万个弹力球真的从旧金山的坡道上滚下去，没有用 CG。", "n": "PetaPixel", "s": "https://petapixel.com/2025/03/12/that-time-a-film-crew-let-250000-bouncy-balls-free-through-san-francisco"},
+   {"t": "Fallon 伦敦创意，丹麦导演 Nicolai Fuglsig 执导。", "n": "SHOOT / Guinness", "s": "https://www.guinnessworldrecords.com/world-records/83829-most-props-used-in-a-tv-commercial"},
+   {"t": "也有反对意见：Adweek 的评论认为它和产品始终没有真正连上。", "n": "Adweek", "s": "https://www.adweek.com/brand-marketing/barbara-lipperts-critique-old-ball-game-82464/"}
+  ],
+  "read": "颜色本来抽象，它给颜色加上了重量、弹性和数量。背景越平常，颜色越像奇迹。",
+  "take": "把一个抽象卖点变成有重量的东西，再放大到不合理的数量，环境保持朴素。",
+  "avoid": "堆数量但没有真实的物理感。落点和影子不对，多也没有用。",
+  "film": "https://www.dandad.org/insights/awards/sony-balls-case-study-insights"
+ },
+ {
+  "id": "stretch",
+  "name": "伸展",
+  "angle": "空间",
+  "brand": "苹果",
+  "work": "Welcome Home",
+  "year": "2018",
+  "page": {"bg": "#146b66", "ink": "#fff8e6", "mode": "dark"},
+  "headline": "音乐一响，房间就变大",
+  "look": "一点透视的室内，墙面是高饱和色带，跟着节拍一段段向后拉长，主体在前面跳动",
+  "beats": [
+   [0, "普通的小白屋，主体静止"],
+   [0.9, "第一拍，墙被推开，露出第一条色带"],
+   [3, "每一拍多长出一段，纵深越来越远"],
+   [6.6, "音乐停，房间缩回原样"]
+  ],
+  "facts": [
+   {"t": "Spike Jonze 执导，FKA twigs 主演，她一跳舞，公寓就跟着变形。", "n": "MacRumors", "s": "https://www.macrumors.com/2018/03/22/behind-scenes-spike-jonze-homepod/"},
+   {"t": "墙和家具靠液压装置真的移动，电脑特效用得很少。", "n": "MacRumors", "s": "https://www.macrumors.com/2018/03/22/behind-scenes-spike-jonze-homepod/"},
+   {"t": "那些彩色条纹房间大多是手工搭出来的布景。", "n": "9to5Mac", "s": "https://9to5mac.com/2018/03/22/spike-jonze-homepod-ad-behind-the-scenes/?extended-comments=1"}
+  ],
+  "read": "声音看不见，它就让空间替声音反应。心情变宽，在画面里就是房间真的变宽。",
+  "take": "给看不见的感受找一个会动的替身，并且让它严格跟着节拍走。",
+  "avoid": "空间一直在变。先有一段安静的“原样”，变化才有落差。",
+  "film": "https://domusweb.it/en/product-news/2018/06/07/spike-jonze-and-fka-twigs-present-apples-homepod.html"
+ },
+ {
+  "id": "hard",
+  "name": "硬光",
+  "angle": "质感",
+  "brand": "耐克",
+  "work": "So Win",
+  "year": "2025",
+  "page": {"bg": "#0c0c0c", "ink": "#f4f4f4", "mode": "dark"},
+  "headline": "拿掉颜色，只剩力气",
+  "look": "黑白，侧面硬光，粗颗粒，局部大特写跳切",
+  "beats": [
+   [0, "贴近表面的特写，看不出是什么"],
+   [0.95, "切得越来越快，光从不同方向打来"],
+   [3.8, "全黑，停半秒"],
+   [4.35, "全貌和大字同时砸出来"]
+  ],
+  "facts": [
+   {"t": "耐克 27 年来第一支超级碗广告。", "s": "https://www.dandad.org/work/d-ad-awards-archive/you-cant-win-so-win", "n": "D&AD"},
+   {"t": "主角是改变各自项目的女运动员。Wieden+Kennedy 波特兰创意，Kim Gehrig 执导。", "s": "https://www.adweek.com/brand-marketing/super-bowl-instant-replay-nike-made-the-best-big-game-ad-of-the-year/", "n": "Adweek"},
+   {"t": "全片 60 秒黑白，在一堆彩色的超级碗广告里很容易认出来。", "s": "https://www.mediashower.com/blog/?p=23271", "n": "Media Shower"}
+  ],
+  "read": "黑白首先是一次避让：别人都是彩色，它就成了唯一。硬光和颗粒再把皮肤、汗、布料推到眼前。",
+  "take": "去掉颜色，侧面硬光，主体大到出画，标题两到四个字，字和主体一样重。",
+  "avoid": "四平八稳的构图。力气来自被切掉的那部分。",
+  "film": "https://www.dandad.org/work/d-ad-awards-archive/you-cant-win-so-win",
+  "recipe": "hard"
+ },
+ {
+  "id": "chain",
+  "name": "连锁",
+  "angle": "叙事",
+  "brand": "本田",
+  "work": "Cog",
+  "year": "2003",
+  "page": {"bg": "#ffd02e", "ink": "#1b1500", "mode": "light"},
+  "headline": "一个推一个，看完才知道卖什么",
+  "look": "干净的灰色空间，镜头平移跟拍，物件依次推倒下一个，最后触发亮灯",
+  "beats": [
+   [0, "主体从左边滚进来"],
+   [1.35, "撞倒第一个，后面依次倒下，镜头跟着走"],
+   [4, "最大的一个慢慢倾斜"],
+   [5, "压下开关，整个画面亮起来，出标题"]
+  ],
+  "facts": [
+   {"t": "两分钟的连锁反应，用的全是一辆雅阁身上的零件。", "n": "Love the Work", "s": "https://www.lovethework.com/work-awards/entries/441795"},
+   {"t": "Wieden+Kennedy 伦敦创意，Antoine Bardou-Jacquet 执导。", "n": "Adweek", "s": "https://www.adweek.com/brand-marketing/wiedens-cog-wins-automotive-ad-award-71171/"},
+   {"t": "拍了六百多次才成。", "n": "Ads of the World", "s": "https://www.adsoftheworld.com/campaigns/cog"},
+   {"t": "成片由两个长镜头接成。", "n": "Media Shower", "s": "https://www.mediashower.com/blog/honda-cog-campaign/"}
+  ],
+  "read": "每一步都让人担心下一步会不会断，注意力就这样被拴了两分钟。精密不用讲，看着就信了。",
+  "take": "用因果串起画面，让观众能预判下一步，把答案留到最后一秒。",
+  "avoid": "中间剪断。一剪，悬念和可信度一起没了。",
+  "film": "https://www.adsoftheworld.com/campaigns/cog"
+ },
+ {
+  "id": "type",
+  "name": "快闪",
+  "angle": "文字",
+  "brand": "苹果",
+  "work": "Don’t Blink",
+  "year": "2016",
+  "page": {"bg": "#c9241e", "ink": "#fff6ea", "mode": "dark"},
+  "headline": "字不是写给你看的，是打给你听的",
+  "look": "纯色背景，巨大的黑体单字按拍子逐个出现，每次只有一个主体，中间插入极近和极远的画面",
+  "beats": [
+   [0, "单字左右跳动，每个不到三分之一秒"],
+   [0.8, "说“近”，就给一个极近的画面"],
+   [2.6, "说“远”，主体缩成一个点"],
+   [3.72, "换底色，字跟着意思旋转"],
+   [4.5, "停住，留白"],
+   [6.14, "落在主体上"]
+  ],
+  "facts": [
+   {"t": "把两小时的发布会压缩成 107 秒的文字快片。", "n": "Love the Work", "s": "https://www.lovethework.com/work-awards/campaigns/dont-blink-30251"},
+   {"t": "屏幕上几乎都是一两个音节的短词，多数只停留五到七帧。", "n": "Motionographer", "s": "https://motionographer.com/?p=64918"},
+   {"t": "如果全程一个速度会很闷，所以它有快有慢。", "n": "Motionographer", "s": "https://motionographer.com/2016/09/14/4-ways-dont-blink-is-a-masterclass-of-type-and-rhythm/"}
+  ],
+  "read": "快不是目的，停才是。前面越急，那半秒的停顿越响。字的大小和动作本身就在表达意思。",
+  "take": "一次只出一个词，词义和动作一致，每隔几拍留一次明显的停顿。",
+  "avoid": "闪得太频繁。大面积明暗闪烁会让人不适，底色要少换。",
+  "film": "https://motionographer.com/2016/09/14/4-ways-dont-blink-is-a-masterclass-of-type-and-rhythm/"
+ },
+ {
+  "id": "pull",
+  "name": "后退",
+  "angle": "叙事",
+  "brand": "华为",
+  "work": "Mate 20 宇航员篇",
+  "year": "2018",
+  "page": {"bg": "#1f49b8", "ink": "#ffffff", "mode": "dark"},
+  "headline": "把卖点拍成一个倒霉蛋",
+  "look": "蓝天和浅色地面，画面上有取景框，主体太大装不下，镜头一步步后退",
+  "beats": [
+   [0, "取景框里只有一片表皮"],
+   [1.2, "退一步，还是不全"],
+   [4.8, "眼看就差一点"],
+   [6, "最后一步，终于装下，取景框变色"]
+  ],
+  "facts": [
+   {"t": "宇航员想拍下整个月球，因为拍不全，只好一直往后退。", "n": "数英", "s": "https://www.digitaling.com/projects/45562.html"},
+   {"t": "分成三小节，每节都因为后退出一次糗，用来带出超广角。", "n": "新浪", "s": "https://t.cj.sina.com.cn/articles/view/2728749874/a2a56b3200100dwt2"},
+   {"t": "导演张大鹏，2019 年获金投赏视频创意金奖。", "n": "数英", "s": "https://www.digitaling.com/projects/45562.html"}
+  ],
+  "read": "它没有讲镜头多广，只拍没有它会多麻烦。同一个动作重复三次，第四次就是笑点。",
+  "take": "把“没有它会怎样”演出来，让同一个麻烦重复到观众自己喊出答案。",
+  "avoid": "重复但不升级。每一次都要比上一次更糟一点。",
+  "film": "https://www.digitaling.com/projects/45562.html"
+ },
+ {
+  "id": "sweep",
+  "name": "扫光",
+  "angle": "光线",
+  "brand": "小米",
+  "work": "SU7 向光而行",
+  "year": "2024",
+  "page": {"bg": "#0f191c", "ink": "#e3f6f6", "mode": "dark"},
+  "headline": "先不给看，只让光去描",
+  "look": "全黑摄影棚，一条灯带绕着漆面主体移动，先勾轮廓，再扫过曲面，最后整体亮起",
+  "beats": [
+   [0, "全黑，只有左侧一道边光"],
+   [2.9, "光绕到背后，勾出完整轮廓"],
+   [4, "光扫过右侧曲面，漆面显出颜色"],
+   [5.6, "环境慢慢亮起，看清全貌"]
+  ],
+  "facts": [
+   {"t": "一支以外观设计为主题的广告片，拍摄时车还在高度保密阶段。", "n": "哔哩哔哩 果合", "s": "https://www.bilibili.com/video/BV1eS421w7sb/"},
+   {"t": "海湾蓝那辆车全部用 CG 呈现，用 UE5 制作。", "n": "站酷", "s": "https://www.zcool.com.cn/work/ZNjgzOTQ2MDg=.html"},
+   {"t": "团队研究了实车在自然环境下的光影，再逐帧还原漆面质感。", "n": "站酷", "s": "https://www.zcool.com.cn/work/ZNjgzOTQ2MDg=.html"}
+  ],
+  "read": "曲面本身看不见，看见的是光在上面怎么走。光一动，线条就活了；先藏后露，又多了一层期待。",
+  "take": "关掉所有灯，只留一条会移动的光，让它沿着你最想让人看的那条线走。",
+  "avoid": "灯太多。四面都亮，形体就平了。",
+  "film": "https://www.bilibili.com/video/BV1eS421w7sb/"
+ },
+ {
+  "id": "quiet",
+  "name": "空寂",
+  "angle": "构图",
+  "brand": "无印良品",
+  "work": "地平线",
+  "year": "2003",
+  "page": {"bg": "#cfd6d2", "ink": "#1f2927", "mode": "light"},
+  "headline": "不描述产品，只留出位置",
+  "look": "极简，雾气，天地相融，机位固定，十秒一个长镜头",
+  "beats": [
+   [0, "清晨，光很低，影子拖得很长"],
+   [4.2, "光转到前面，影子变短，标题慢慢浮出"],
+   [9.4, "标题淡出，画面几乎没有变过"]
+  ],
+  "facts": [
+   {"t": "原研哉担任艺术指导，画面里只有大地、地平线和人。", "s": "https://www.muji.com/kr/flagship/huaihai755/archive/hara.html", "n": "MUJI"},
+   {"t": "团队去了玻利维亚盐湖和蒙古草原，由摄影师藤井保拍摄。", "s": "https://www.imprintlab.com/?p=135", "n": "Imprint Lab"},
+   {"t": "原研哉把广告比作一只空的容器，由观看的人放入自己的想法。", "s": "https://issuu.com/ediman3d/docs/graphic_design_theory/12", "n": "Graphic Design Theory"}
+  ],
+  "read": "大众的空白在衬托一个东西，这里的空白就是内容本身。低反差让视线没有落点，人只好停下来。",
+  "take": "一条地平线，一个极小的主体，天地颜色接近到快要融在一起，光要软。",
+  "avoid": "往里加卖点。加到第二句，容器就满了。",
+  "film": "https://www.muji.com/my/flagship/huaihai755/archive/hara.html",
+  "recipe": "quiet"
+ },
+ {
+  "id": "sound",
+  "name": "声纹",
+  "angle": "声音",
+  "brand": "蔚来",
+  "work": "森之语",
+  "year": "2022",
+  "page": {"bg": "#0d3a2c", "ink": "#e2f5bd", "mode": "dark"},
+  "headline": "把森林的声音做成能看见的形状",
+  "look": "深绿到浅绿的同心波纹层层叠成隧道，波纹高低随声音起伏，中心是一小块天空和主体",
+  "beats": [
+   [0, "波纹很平，像刚入夜"],
+   [2, "声音起来，波峰变高"],
+   [5, "鸟叫时整圈一起抖动"],
+   [8, "慢慢平静，接回开头"]
+  ],
+  "facts": [
+   {"t": "蔚来和 Discovery 在海南三处保护区录下自然声，再把音轨变成三张全由声波组成的海报。", "n": "数英", "s": "https://www.digitaling.com/projects/230383.html"},
+   {"t": "最大的那圈声波像车顶天窗，抬头能看见热带雨林的天空。", "n": "数英", "s": "https://www.digitaling.com/projects/230383.html"},
+   {"t": "海报放在 4S 店里，还能现场听到录下的声音。创意来自 Heaven&Hell。", "n": "数英", "s": "https://www.digitaling.com/projects/230383.html"}
+  ],
+  "read": "要卖的是音响，画的却是森林。数据变成了图形，图形又变成了一个可以走进去的地方。",
+  "take": "拿真实的数据当画笔，再让图形围出一个空间，把主体放进去。",
+  "avoid": "随便画几条波浪。不是真数据，就少了那句“这是真的”。",
+  "film": "https://www.digitaling.com/projects/230383.html"
+ },
+ {
+  "id": "small",
+  "name": "小声",
+  "angle": "构图",
+  "brand": "大众",
+  "work": "Think Small",
+  "year": "1959",
+  "page": {"bg": "#ffffff", "ink": "#111111", "mode": "light"},
+  "headline": "把车缩小，信任反而变大",
+  "look": "纯白背景，主体很小，黑色粗体短标题",
+  "beats": [
+   [0, "主体占满整个画面"],
+   [1, "猛地缩小，退到角落"],
+   [2.7, "标题跳出来"],
+   [3.4, "正文一行一行补上"]
+  ],
+  "facts": [
+   {"t": "DDB 为甲壳虫做的平面广告，美术指导 Helmut Krone，文案 Julian Koenig。", "s": "https://en.wikipedia.org/wiki/Think_Small", "n": "Wikipedia"},
+   {"t": "版面大部分是空白，车很小，说明文字集中在页面底部。", "s": "https://www.wikipedia.org/wiki/Think_Small", "n": "Wikipedia"},
+   {"t": "Krone 自己说，版式并不新：三分之二图、三分之一文，中间夹标题。新的是把它用在汽车上。", "s": "https://www.fontsinuse.com/uses/1976/volkswagen-of-america-ads-1960-68", "n": "Fonts In Use"}
+  ],
+  "read": "空白在这里不是优雅，是语气。所有同行都在喊的时候，压低声音的人显得更可信。",
+  "take": "主体占画面不到两成，标题只说一句反常识的短话，正文负责把道理讲完。",
+  "avoid": "只学留白、不学文案。没有那句话，空白就只是空。",
+  "film": "https://en.wikipedia.org/wiki/Think_Small",
+  "recipe": "small"
+ },
+ {
+  "id": "dusk",
+  "name": "实景",
+  "angle": "光线",
+  "brand": "苹果",
+  "work": "Shot on iPhone",
+  "year": "2015 至今",
+  "page": {"bg": "#e9925a", "ink": "#2a0f16", "mode": "light"},
+  "headline": "结果就是证据，不用再解释",
+  "look": "写实外景，低角度逆光，太阳慢慢落下，天色从暖白到深紫",
+  "beats": [
+   [0, "太阳还高，天是淡蓝色"],
+   [3, "光变暖，主体边缘亮起来"],
+   [6, "太阳贴近山脊，影子拉到镜头前"],
+   [8, "天黑下来，只剩一条余光"]
+  ],
+  "facts": [
+   {"t": "2015 年初为 iPhone 6 的相机推出，把用户照片放上户外广告牌。", "s": "https://muse.jhu.edu/article/797069", "n": "Project MUSE"},
+   {"t": "由 TBWA\\Media Arts Lab 制作，2025 年获戛纳创意实效全场大奖。", "s": "https://www.macrumors.com/2025/06/19/apples-shot-on-iphone-campaign-wins-award/", "n": "MacRumors"},
+   {"t": "文案和品牌露出都压到最低，所以能在全球反复使用。", "s": "https://thebrandhopper.com/case-studies/a-case-study-on-apples-shot-on-iphone-brand-campaign/?nonamp=1", "n": "The Brand Hopper"}
+  ],
+  "read": "它本质是产品演示，只是把演示过程藏了起来。画面越好，那行小字越有力。",
+  "take": "整幅出血的实景，低角度逆光拉出层次，文字缩到角落，只交代一件事。",
+  "avoid": "画面不够强时用这一招。小字会显得心虚。",
+  "film": "https://www.macrumors.com/2025/06/19/apples-shot-on-iphone-campaign-wins-award/",
+  "recipe": "dusk"
+ }
 ]
