@@ -51,7 +51,7 @@ description: 用氛围实验室的案例和配方做设计或生成画面。当�
 
 ## 从规律到成片
 
-照 `docs/data/compare.json` 里的 `demo` 走一遍（`unseen` 组是《松》，`wait` 组是《余》）：
+照 `docs/data/compare.json` 里的 `demo` 走一遍（`unseen` 组是《松》，`wait` 组是《余》，`real` 组是《焖》）：
 
 1. 卖点写成一句话，圈出拍不出来的那个词。
 2. 给它找替身：有粗细重量，会变坏，也会变好。变坏的过程要能一眼看见。
