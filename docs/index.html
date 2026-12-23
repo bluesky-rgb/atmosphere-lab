@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>氛围实验室</title>
-<meta name="claude:search" content="情绪与艺术的商业创意库。18 种情绪各有一幅会动的画面和一段合成声音，如润泽、诗意、欲念、神秘、温情、疾驰、敬畏、孤独，拆成光、色、质、动、构图、声，附艺术来源和护肤、香水、珠宝、食品等广告案例，并能把三种情绪接成 15 秒短片，配字、放产品照片、导出视频。另有 13 种广告手法动画、按卖点配手法、调海报。也可以叫情绪板、mood library、creative direction playground。">
+<meta name="claude:search" content="真实广告案例库，可直接看原片，拆解每支广告为什么打动人、可以学走什么，覆盖耐克、健力士、卡地亚、香奈儿、内外、中国银联、泰国人寿等。另有从中沉淀的情绪与手法：18 种情绪各有一幅会动的画面和一段合成声音，如润泽、诗意、欲念、神秘、温情、疾驰、敬畏、孤独，拆成光、色、质、动、构图、声，附艺术来源和护肤、香水、珠宝、食品等广告案例，并能把三种情绪接成 15 秒短片，配字、放产品照片、导出视频。另有 13 种广告手法动画、按卖点配手法、调海报。也可以叫情绪板、mood library、creative direction playground。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@400&display=swap">
@@ -40,8 +40,43 @@ nav div{max-width:1180px;margin:auto;display:flex;gap:clamp(14px,4vw,34px);align
 nav a{flex:none;text-decoration:none;min-height:46px;display:flex;align-items:center;font-weight:500;border-bottom:3px solid transparent}
 nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 .view[hidden]{display:none}
+.vh{grid-column:1/-1}
 </style></head><body>
-<nav aria-label="页面"><div><a href="#mood">情绪</a><a href="#film">做短片</a><a href="#craft">手法</a><a href="#make">配手法</a><a href="#tune">调海报</a><a href="#rules">规律</a></div></nav>
+<nav aria-label="页面"><div><a href="#ads">广告</a><a href="#mood">情绪</a><a href="#craft">手法</a><a href="#rules">规律</a><a href="#film">做短片</a><a href="#make">配手法</a><a href="#tune">调海报</a></div></nav>
+
+<style>
+#ads{padding-top:clamp(12px,2vw,28px)}
+.ah{display:grid;gap:22px clamp(24px,4vw,60px);margin-top:18px}
+#a-play{position:relative;width:100%;aspect-ratio:16/9;background:#000;color:#fff;overflow:hidden}
+#a-play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#a-face{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0 16px 16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;background:var(--ink)!important;color:var(--bg)!important;line-height:1.3;text-decoration:none}
+#a-face b{font-size:clamp(24px,4.4vw,44px);font-weight:900;line-height:1.15;text-wrap:balance}
+#a-face span{margin-bottom:6px}
+#a-face i{font-style:normal;font-weight:700;margin-top:14px;align-self:flex-start;background:var(--bg);color:var(--ink);padding:9px 16px}
+#a-by{font-size:14px;color:var(--dim);margin-top:8px}
+#a-h{font-size:clamp(26px,3.6vw,40px);line-height:1.25;font-weight:900;text-wrap:balance;margin:2px 0 12px}
+.sh{list-style:none;margin-top:12px;border-top:3px solid var(--ink)}
+.sh button{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:4px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:11px 0;line-height:1.6}
+.sh button:hover{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sh b{font-variant-numeric:tabular-nums}
+.an{display:grid;gap:20px;margin-top:22px}.an h3{font-size:20px;margin-bottom:4px}
+#lib{--bg:#fff;--ink:#141414;color-scheme:light}
+#a-list{margin-top:22px}
+#a-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);padding:14px 0;line-height:1.5;align-items:baseline}
+#a-list button:hover{background:none;color:inherit}#a-list button:hover strong{text-decoration:underline;text-underline-offset:4px}
+#a-list button[aria-pressed=true]{background:none;color:inherit;border-top:4px solid var(--ink)}
+#a-list small{font-size:14px;color:var(--dim)}#a-list strong{font-size:19px;font-weight:900;grid-column:1/-1}#a-list em{font-style:normal;font-size:14px;white-space:nowrap}
+@media(min-width:900px){.ah{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.astage{position:sticky;top:64px;align-self:start}#a-list{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,72px)}}
+</style>
+<main class="view" data-view="ads">
+<section class="band" id="ads"><div class="in"><h1>氛围实验室</h1><p class="lede">市场上真实投放过的广告，看原片，再拆它为什么打动人。</p>
+<div class="ah"><div class="astage"><div id="a-play"></div><p id="a-by"></p><div id="a-sh"></div></div>
+<div><p class="who" id="a-who"></p><h2 id="a-h"></h2><div class="an" style="margin-top:0"><div><h3>为什么打动人</h3><p id="a-why"></p></div><div><h3>可以学走什么</h3><p id="a-take"></p></div></div>
+<div class="row" style="margin-top:20px"><button id="a-mood"></button><button id="a-craft"></button></div>
+<h3 style="margin-top:26px;font-size:20px">背景资料</h3><ul class="facts" id="a-f"></ul></div></div></div></section>
+<section class="band" id="lib"><div class="in"><h2>全部广告</h2><p class="lede" id="a-n"></p><div class="ac" id="a-cat" role="group" aria-label="筛选广告"></div><div id="a-list"></div>
+<p class="lede" style="font-size:14px;margin-top:26px;max-width:52em">原片由 YouTube、Vimeo 和哔哩哔哩播放，版权归各品牌和创作方，本站不保存影像。只有品牌或制作方自己上传的才在这里播放，其他的给出去处。标了秒数的画面我们逐个看过；“为什么打动人”和“可以学走什么”是我们的判断。</p></div></section>
+</main>
 
 <style>
 #vm .band{transition:background-color .9s,color .9s}
@@ -59,9 +94,9 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 #arcnow{min-height:1.7em;font-weight:700}
 @media(min-width:900px){.mh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:30px clamp(24px,4vw,60px);align-items:start}.mstage{grid-row:1/4;position:sticky;top:58px}.mstage .poster,.mctl{width:min(100%,calc((100vh - 250px)*.8))}.mp{grid-template-columns:repeat(6,minmax(0,1fr))}.mctl .sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 </style>
-<main class="view" id="vm" data-view="mood">
+<div class="view" id="vm" data-view="mood" hidden>
 <section class="band" id="feel"><div class="in mh">
- <h1>氛围实验室</h1>
+ <h2 class="vh">18 种情绪，从这些广告里拆出来</h2>
  <div class="mstage"><div class="poster"><canvas id="mc" role="img" aria-label="当前情绪的动态画面，点一下暂停或继续"></canvas></div>
   <div class="mctl"><div class="row" style="margin-top:4px"><button id="ms" aria-pressed="false">打开声音</button><button id="mpz">暂停</button><span id="arcnow"></span></div>
    <div class="sl"><label><span>冷暖</span><input type="range" id="a-warm" min="-1" max="1" step=".02" value="0"></label><label><span>浓淡</span><input type="range" id="a-deep" min="0" max="1" step=".02" value=".5"></label><label><span>快慢</span><input type="range" id="a-pace" min=".15" max="2.5" step=".05" value="1"></label></div></div></div>
@@ -107,7 +142,7 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
   <div class="row" style="margin-top:14px"><button id="ar-film">用它做短片</button><button id="ar-play">只看情绪</button><button id="ar-cp">复制弧线方案</button></div></div>
  <div><h2>情绪地图</h2><p class="lede" style="margin-bottom:16px">离得近的可以慢慢过渡，离得远的用来制造落差。</p><div class="map" id="map"><i style="left:8px;top:50%">平静</i><i style="right:8px;top:50%">激动</i><i style="left:50%;top:4px;margin-left:6px">暖</i><i style="left:50%;bottom:4px;margin-left:6px">冷</i></div></div>
 </div><div class="in"><p class="lede" style="font-size:14px;margin-top:28px;max-width:52em">一项覆盖 30 个国家、4598 人的研究发现，颜色引起的情绪联想在各国之间高度相似，但仍有地区差异。所以这里的配方可以当起点，换一个市场要重新试。<a href="https://www.psychologicalscience.org/journals/psychological-science/0956797620948810/" target="_blank" rel="noopener">Psychological Science，2020</a>。配方和弧线是我们的创作判断，还没有用观众测试验证。画面和声音全部由代码生成。</p></div></section>
-</main>
+</div>
 
 <style>
 .fl{display:grid;gap:22px clamp(24px,5vw,64px)}
@@ -293,11 +328,29 @@ import {createMoods} from "./mood.js";
 import {moodSynth} from "./synth.js";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-const [R,C,FIT,MD]=await Promise.all([get("./data/recipes.json"),get("./data/cases.json"),get("./data/fit.json"),get("./data/moods.json")]);
+const [R,C,FIT,MD,AD]=await Promise.all(["recipes","cases","fit","moods","ads"].map(f=>get(`./data/${f}.json`)));
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
-let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0},view:"mood",mood:"dew",warm:0,deep:.5,pace:1,arc:0,film:null};
+let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0},view:"ads",ad:"surfer",acat:"能直接看",mood:"dew",warm:0,deep:.5,pace:1,arc:0,film:null};
+
+/* 广告库 */
+const ads=AD.map(a=>{const [k,i]=(a.ref||"").split(":"),c=k==="craft"?cas[i]:a.item||mby[k].cases[+i]; return{...a,craft:k==="craft"?i:null,brand:c.brand,work:c.work.replace(/^《|》$/g,""),year:c.year,facts:c.facts,point:c.point||c.headline,why:a.why||c.read,take:a.take||c.take,link:a.link||(c.film?{u:c.film,n:"介绍页"}:null),page:k==="craft"?c.page:mby[a.mood].page}}), aby=Object.fromEntries(ads.map(a=>[a.id,a]));
+const SITE={vimeo:"Vimeo",youtube:"YouTube",bili:"哔哩哔哩"}, mmss=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"), inApp=/claude/.test(location.hostname);
+const vurl=v=>v.p==="vimeo"?"https://vimeo.com/"+v.id:v.p==="youtube"?"https://www.youtube.com/watch?v="+v.id:`https://www.bilibili.com/video/${v.id}/`, vat=(v,t)=>vurl(v)+(v.p==="vimeo"?`#t=${t}s`:v.p==="youtube"?`&t=${t}s`:`?t=${t}`);
+const vemb=(v,t)=>v.p==="vimeo"?`https://player.vimeo.com/video/${v.id}?autoplay=1&dnt=1&n=${Date.now()}#t=${t}s`:v.p==="youtube"?`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&start=${t}`:`https://player.bilibili.com/player.html?bvid=${v.id}&autoplay=1&danmaku=0&t=${t}`;
+function aface(){ const a=aby[S.ad],v=a.video,h=`<span>${esc(a.brand)}，${esc(a.year)}</span><b>${esc(a.work)}</b>`, u=v?vurl(v):a.link?.u; $("a-play").innerHTML=v&&!inApp?`<button id="a-face">${h}<i>${v.making?"播放制作花絮":"播放原片"}${v.sec?"，"+mmss(v.sec):""}</i></button>`:u?`<a id="a-face" href="${esc(u)}" target="_blank" rel="noopener">${h}<i>${v||/youtube|vimeo|bilibili/.test(u)?"打开原片":"看作品介绍"}</i></a>`:`<div id="a-face">${h}</div>`; if(v&&!inApp)$("a-face").onclick=()=>aplay(0);
+  $("a-by").innerHTML=v?`${v.making?"原片是网页互动影片，这里放制作花絮。":""}上传：${esc(v.by)}。<a href="${esc(vurl(v))}" target="_blank" rel="noopener">放不出来就去${v.p==="bili"?"哔哩哔哩":" "+SITE[v.p]+" "}看</a>`:a.link?`来源：${esc(a.link.n)}，会打开新页面`:"这个案例没有片子，资料在下方。" }
+function aplay(t){ const v=aby[S.ad].video; if(inApp){open(vat(v,t),"_blank","noopener");return} $("a-play").innerHTML=`<iframe src="${vemb(v,t)}" title="${esc(aby[S.ad].work)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` }
+function adshow(id){ S.ad=id; const a=aby[id]; if(S.view==="ads")paintTheme(a.page); aface(); $("a-who").innerHTML=`${esc(a.brand)}《${esc(a.work)}》<span>${esc(a.year)}，${esc(a.cat)}</span>`; $("a-h").textContent=a.point; $("a-why").textContent=a.why; $("a-take").textContent=a.take;
+  $("a-sh").innerHTML=a.shots?`<h3 style="margin-top:20px;font-size:20px">看这几秒</h3><ul class="sh">${a.shots.map(s=>`<li><button data-t="${s[0]}"><b>${mmss(s[0])}</b><span>${esc(s[1])}</span></button></li>`).join("")}</ul>`:"";
+  $("a-f").innerHTML=a.facts.map(f=>`<li>${esc(f.t)} <a href="${esc(f.s)}" target="_blank" rel="noopener">${esc(f.n)}</a></li>`).join(""); $("a-mood").textContent="情绪："+mby[a.mood].name; $("a-craft").hidden=!a.craft; if(a.craft)$("a-craft").textContent="手法："+cas[a.craft].name; document.querySelectorAll("#a-list button").forEach(b=>press(b,b.dataset.id===id)) }
+const AC=["能直接看","全部",...new Set(ads.map(a=>a.cat))];
+function adlist(){ const L=ads.filter(a=>S.acat==="全部"||(S.acat==="能直接看"?a.video:a.cat===S.acat)); $("a-cat").querySelectorAll("button").forEach(b=>press(b,b.textContent===S.acat)); $("a-list").innerHTML=L.map(a=>`<button data-id="${a.id}" aria-pressed="${a.id===S.ad}"><small>${esc(a.brand)}《${esc(a.work)}》${esc(a.year)}</small><em>${a.video?(a.video.making?"花絮":"原片"):""}</em><strong>${esc(a.point)}</strong></button>`).join("") }
+$("a-n").textContent=`收了 ${ads.length} 个，其中 ${ads.filter(a=>a.video).length} 个能在这里直接播放。`; $("a-cat").innerHTML=AC.map(c=>`<button>${c}</button>`).join(""); $("a-cat").onclick=e=>{const b=e.target.closest("button");if(b){S.acat=b.textContent;adlist()}};
+$("a-list").onclick=e=>{const b=e.target.closest("button");if(b){adshow(b.dataset.id);scrollTo({top:0})}}; $("a-sh").onclick=e=>{const b=e.target.closest("button");if(b){aplay(+b.dataset.t);if(!inApp)$("a-play").scrollIntoView({block:"nearest"})}};
+$("a-mood").onclick=()=>{feel(aby[S.ad].mood);jump("mood")}; $("a-craft").onclick=()=>{pick(aby[S.ad].craft);jump("craft")};
+const goad=id=>{adshow(id);jump("ads")};
 
 /* 情绪 */
 const MO=createMoods(), mc=$("mc"); let fT=20,fplay=!calm,fvis=false,fq=1,fslow=0,run=null,SY=null; new IntersectionObserver(e=>fvis=e[0].isIntersecting).observe(mc);
@@ -310,8 +363,9 @@ function hum(id){ if(AU?.x.state!=="running"){return} SY??=moodSynth(AU.x,AU.bus
 function paintTheme(p){ const s=document.documentElement.style; s.setProperty("--bg",p.bg); s.setProperty("--ink",p.ink); s.colorScheme=p.mode }
 function feel(id,keep){ S.mood=id; if(!keep)run=null; const m=mby[id]; if(S.view==="mood")paintTheme(m.page); $("m-title").textContent=m.name; $("m-sense").textContent=m.sense+"。"; $("m-art").textContent=m.art; $("m-artwhy").textContent=m.artwhy; $("m-use").textContent=m.use; $("m-over").textContent=m.over;
   $("m-form").innerHTML=Object.entries(m.formula).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-  $("m-cases").innerHTML=m.cases.map(c=>`<div class="cs"><p class="who">${esc(c.cat)}，${esc(c.brand)}《${esc(c.work)}》<span>${esc(c.year)}</span></p><h3>${esc(c.point)}</h3><ul class="facts">${c.facts.map(f=>`<li>${esc(f.t)} <a href="${esc(f.s)}" target="_blank" rel="noopener">${esc(f.n)}</a></li>`).join("")}</ul></div>`).join("");
+  $("m-cases").innerHTML=m.cases.map(c=>`<div class="cs"><p class="who">${esc(c.cat)}，${esc(c.brand)}《${esc(c.work.replace(/^《|》$/g,""))}》<span>${esc(c.year)}</span></p><h3>${esc(c.point)}</h3><ul class="facts">${c.facts.map(f=>`<li>${esc(f.t)} <a href="${esc(f.s)}" target="_blank" rel="noopener">${esc(f.n)}</a></li>`).join("")}</ul>${(x=>x?`<button data-ad="${x.id}" style="margin-top:12px">${x.video?"看原片和拆解":"看拆解"}</button>`:"")(ads.find(a=>a.brand===c.brand&&c.work.includes(a.work)))}</div>`).join("");
   document.querySelectorAll("#mp button,#map button").forEach(b=>press(b,b.dataset.id===id)); $("arcnow").textContent=run?`${MD.arcs[S.arc].cat}弧线，第 ${run.i+1} 段`:""; fslow=0; hum(); if(!fplay)fdraw(true) }
+$("m-cases").onclick=e=>{const b=e.target.closest("[data-ad]");if(b)goad(b.dataset.ad)};
 const fgo=v=>{fplay=v;$("mpz").textContent=v?"暂停":"播放";hum();if(!v)fdraw(true)};
 $("mpz").onclick=mc.onclick=()=>fgo(!fplay);
 for(const k of["warm","deep","pace"])$("a-"+k).oninput=e=>{S[k]=+e.target.value;if(!fplay)fdraw(true)};
@@ -344,7 +398,6 @@ $("f-seg").addEventListener("input",e=>{const i=e.target.dataset.i;if(i===undefi
 $("f-name").oninput=e=>{S.film.name=e.target.value;if(!fpl)fldraw(true)};
 async function product(){ if(!ffile)return; $("f-msg").textContent="正在处理照片"; try{ const p=await loadProduct(ffile,$("f-cut").checked); fimg=p.img; $("f-noimg").hidden=false; $("f-msg").textContent=!$("f-cut").checked||p.removed?"照片会在最后一段出现。":"背景不是纯色，没有去掉。白底图或透明 PNG 效果最好。"; ft=2*SEG+3; flgo(false); flhud() }catch{ $("f-msg").textContent="这张照片打不开，换 JPG 或 PNG 试试。" } }
 $("f-img").onchange=e=>{ffile=e.target.files[0]||null;e.target.value="";product()}; $("f-cut").onchange=product; $("f-noimg").onclick=()=>{fimg=ffile=null;$("f-noimg").hidden=true;$("f-msg").textContent="";fldraw(true)};
-const inApp=/claude/.test(location.hostname);
 $("f-ex").onclick=async()=>{ const out=$("f-out"); if(rec1){rec1.cancel();return} if(inApp){out.innerHTML='这个窗口里不能下载。请到<a href="https://bluesky-rgb.github.io/atmosphere-lab/#film" target="_blank" rel="noopener">公开网页</a>导出，内容要重新填一次。';return}
   const type=videoType(); if(!type||!fc.captureStream){out.textContent="这个浏览器不能录制视频，请换最新版的 Chrome 或 Safari。";return}
   try{ if(!AU)AU=audio(); AU.on=true; await AU.x.resume(); sbtn(); const r=RATIOS[S.film.ratio]; ft=0; fsg=-1; flq=1; rec1={w:r<1?1280:r===1?900:720}; const tap=AU.x.createMediaStreamDestination(); AU.bus.connect(tap); fldraw(); const st=fc.captureStream(30); tap.stream.getAudioTracks().forEach(t=>st.addTrack(t)); const mr=new MediaRecorder(st,{mimeType:type,videoBitsPerSecond:9e6}),parts=[]; let keep=true; const end=()=>{if(mr.state!=="inactive")mr.stop()}; rec1.done=()=>{rec1.done=()=>{};fpl=false;setTimeout(end,350)}; rec1.cancel=()=>{keep=false;end()};
@@ -353,9 +406,9 @@ $("f-ex").onclick=async()=>{ const out=$("f-out"); if(rec1){rec1.cancel();return
 $("f-snd").onclick=()=>$("ms").click();
 
 /* 页面切换 */
-const VW=["mood","film","craft","make","tune","rules"];
-function route(v){ if(rec1)rec1.cancel(); if(!VW.includes(v))v=VW.includes(S.view)?S.view:"mood"; const ch=v!==S.view; S.view=v; document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  paintTheme(v==="mood"?mby[S.mood].page:v==="film"?mby[S.film.steps[segAt(ft)]].page:v==="craft"?cas[S.id].page:v==="make"?{bg:"#141414",ink:"#fff",mode:"dark"}:v==="tune"?cas[S.rid].page:{bg:"#fff",ink:"#141414",mode:"light"}); if(ch)scrollTo({top:0,behavior:"instant"}); hum(); ambient(); fdraw(true); if(v==="film"){flui();fldraw(true)} if(v==="craft")frame(true); if(v==="make")mdraw(true); if(v==="tune")draw() }
+const VW=["ads","mood","film","craft","make","tune","rules"];
+function route(v){ if(rec1)rec1.cancel(); if(!VW.includes(v))v=VW.includes(S.view)?S.view:"ads"; const ch=v!==S.view; S.view=v; document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  paintTheme(v==="ads"?aby[S.ad].page:v==="mood"?mby[S.mood].page:v==="film"?mby[S.film.steps[segAt(ft)]].page:v==="craft"?cas[S.id].page:v==="make"?{bg:"#141414",ink:"#fff",mode:"dark"}:v==="tune"?cas[S.rid].page:{bg:"#fff",ink:"#141414",mode:"light"}); if(ch)scrollTo({top:0,behavior:"instant"}); hum(); ambient(); fdraw(true); if(v==="ads")aface();else $("a-play").innerHTML=""; if(v==="film"){flui();fldraw(true)} if(v==="craft")frame(true); if(v==="make")mdraw(true); if(v==="tune")draw() }
 addEventListener("hashchange",()=>route(location.hash.slice(1))); const jump=v=>{if(location.hash!=="#"+v)location.hash=v;route(v)};
 
 /* 播放器 */
@@ -448,7 +501,7 @@ const copy=(b,f)=>b.onclick=async()=>{const t=b.dataset.t||(b.dataset.t=b.textCo
 copy($("m-copy"),()=>{const x=W3[S.m.way];return toPlan(brand(),x,DUR[x.c.id],FIT.needs.find(n=>n.id===S.m.need).name,FIT.moods.find(n=>n.id===S.m.mood).name,mby[FIT.moods.find(n=>n.id===S.m.mood).base])}); copy($("m-cp"),()=>toMoodPrompt(mby[S.mood])); copy($("f-cp"),()=>toFilmPlan(S.film,mby,S.film.ratio)); copy($("ar-cp"),()=>toArcPrompt(MD.arcs[S.arc],mby)); copy($("cv"),()=>toVideoPrompt(cas[S.id],SUBJECTS[S.sub].name,DUR[S.id])); copy($("cp"),()=>$("out").textContent); copy($("cj"),()=>JSON.stringify({...S.cur,subject:SUBJECTS[S.sub].name},null,1));
 let lw=innerWidth; addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;frame(true);draw(true);fdraw(true);fldraw(true)}});
 
-function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); if(S.film&&!S.film.steps?.every(i=>mby[i]))S.film=null; if(!MD.arcs[S.arc])S.arc=0; if(!mby[S.mood])S.mood="dew"; for(const k of["warm","deep","pace"])$("a-"+k).value=S[k]; S.film??=fromArc(0); feel(S.mood); arcs(); flui(); $("f-pp").textContent=fpl?"暂停":"播放"; flhud(); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true); $("mpz").textContent=fplay?"暂停":"播放"; route(location.hash.slice(1));
+function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); if(S.film&&!S.film.steps?.every(i=>mby[i]))S.film=null; if(!MD.arcs[S.arc])S.arc=0; if(!mby[S.mood])S.mood="dew"; for(const k of["warm","deep","pace"])$("a-"+k).value=S[k]; S.film??=fromArc(0); if(!aby[S.ad])S.ad="surfer"; if(!AC.includes(S.acat))S.acat="能直接看"; adshow(S.ad); adlist(); feel(S.mood); arcs(); flui(); $("f-pp").textContent=fpl?"暂停":"播放"; flhud(); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true); $("mpz").textContent=fplay?"暂停":"播放"; route(location.hash.slice(1));
   if(!eng||!MO)document.querySelectorAll(".poster").forEach(p=>p.insertAdjacentHTML("beforeend",'<div style="inset:40% 8% auto;font-size:16px;color:var(--ink)">这个浏览器没有开启 WebGL2，画面无法渲染。换用较新的浏览器即可看到。</div>'));
   requestAnimationFrame(t=>{last=t;loop(t)}); setTimeout(mthumbs,60); setTimeout(thumbs,2500);
   const all=[...new Set("剩下的，留给你。今天没有大新闻。只是这一个，我们多做了三遍。第一遍不够好，第二遍也不够。第三遍就是你看到的。再来一次慢慢漂会到傍晚六点四十风停了亮看只很近远转说废话梨杯茶瓶香拍全退步还是差就把耳朵凑"+ML.map(m=>m.name).join("")+MD.arcs.flatMap(a=>[a.name,...a.lines]).join(""))].join("");

@@ -35,4 +35,17 @@ for m in X["moods"]:
 bad += [f"弧线 {a['cat']}: 需要三种情绪和三句话" for a in X["arcs"] if len(a["steps"]) != 3 or len(a["lines"]) != 3 or not a["name"]]
 bad += [f"情绪 {m['id']}: 缺文字样式" for m in X["moods"] if m.get("type", {}).get("font") not in ("serif", "sans", "hand")]
 bad += [f"弧线 {a['cat']}: 有不存在的情绪" for a in X["arcs"] if set(a["steps"]) - mid]
-print("\n".join(bad) or f"通过：{len(C)} 个案例，{len(R)} 套配方，{len(X['moods'])} 种情绪，{len(X['arcs'])} 条弧线"); sys.exit(bool(bad))
+A = json.loads((D / "ads.json").read_text("utf-8")); MC = {m["id"]: m["cases"] for m in X["moods"]}; used = set()
+for a in A:
+    k, _, i = a.get("ref", "").partition(":"); used.add(a.get("ref"))
+    if a["mood"] not in mid: bad.append(f"广告 {a['id']}: 情绪不存在")
+    if k == "craft": ok = i in cids
+    elif k: ok = k in MC and int(i) < len(MC[k])
+    else: ok = bool(a.get("item", {}).get("facts"))
+    if not ok: bad.append(f"广告 {a['id']}: 找不到案例 {a.get('ref')}"); continue
+    if k != "craft" and not (a.get("why") and a.get("take")): bad.append(f"广告 {a['id']}: 缺判读")
+    v = a.get("video")
+    if v and (v["p"] not in ("vimeo", "youtube", "bili") or not v["by"]): bad.append(f"广告 {a['id']}: 视频要写平台和上传者")
+    if a.get("shots") and (not v or any(v["sec"] and t >= v["sec"] for t, _ in a["shots"])): bad.append(f"广告 {a['id']}: 时间点超出片长")
+bad += [f"案例 {r} 没有进广告库" for r in {f"craft:{c}" for c in cids} | {f"{m}:{i}" for m, cs in MC.items() for i in range(len(cs))} if r not in used]
+print("\n".join(bad) or f"通过：{len(A)} 支广告，{len(C)} 个手法，{len(R)} 套配方，{len(X['moods'])} 种情绪，{len(X['arcs'])} 条弧线"); sys.exit(bool(bad))
