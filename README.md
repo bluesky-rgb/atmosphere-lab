@@ -10,9 +10,10 @@
 |---|---|
 | `docs/data/cases.json` | 案例：事实（带来源）、判读、可以拿走的做法、容易学歪的地方、时间轴 |
 | `docs/data/recipes.json` | 五套静态氛围配方：16 个旋钮、配色、文字排版 |
+| `docs/data/fit.json` | 匹配规则：哪类卖点、哪种情绪适合哪种手法，以及理由（第一版判断，未经投放验证） |
 | `docs/motion.js` | 13 段动画和声音事件，名字和案例的 `id` 一一对应 |
 | `docs/engine.js` | 渲染引擎：把配方实时画成画面（WebGL2） |
-| `docs/prompt.js` | 把配方写成图像提示词，把案例写成视频提示词 |
+| `docs/prompt.js` | 把配方写成图像提示词，把案例写成视频提示词；按卖点匹配手法并写成完整方案 |
 | `docs/index.html` | 播放、调试、展示的网页 |
 | `method/拆解模板.md` | 新增案例时照着填 |
 | `.claude/skills/atmosphere/SKILL.md` | 让 Claude 直接使用这个库的说明 |

@@ -21,4 +21,9 @@ for c in C:
     if not c["facts"] or any(not f["s"].startswith("https://") for f in c["facts"]): bad.append(f"案例 {c['id']}: 有事实缺来源")
     bad += [f"案例 {c['id']}: 缺 {k}" for k in ("name", "angle", "look", "headline", "read", "take", "avoid", "film") if not c.get(k)]
 bad += [f"配方 {r['id']}: 来源案例 {r['from']} 不存在" for r in R if r["from"] not in cids]
+F = json.loads((D / "fit.json").read_text("utf-8")); N = {n["id"] for n in F["needs"]}; M = {m["id"] for m in F["moods"]}
+if set(F["rules"]) != cids: bad.append(f"匹配规则和案例对不上: {set(F['rules']) ^ cids}")
+for i, r in F["rules"].items():
+    if set(r["needs"]) - N or set(r["moods"]) - M: bad.append(f"匹配规则 {i}: 有不认识的卖点或情绪")
+bad += [f"卖点 {n}: 可选手法不足三种" for n in N if sum(n in r["needs"] for r in F["rules"].values()) < 3]
 print("\n".join(bad) or f"通过：{len(C)} 个案例，{len(R)} 套配方"); sys.exit(bool(bad))

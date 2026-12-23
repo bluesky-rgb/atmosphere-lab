@@ -46,3 +46,16 @@ export function toVideoPrompt(c, subject, dur) {
   const b = c.beats.map(([t, s], i) => `${t}–${c.beats[i + 1]?.[0] ?? dur} 秒：${s}。`);
   return [`竖版 4:5 视频，${dur} 秒，主体是一只${subject}。`, `手法：${c.look}。`, "时间轴：", ...b, `要点：${c.take}`, `避免：${c.avoid}`, "不要出现任何品牌标志、水印、可辨认的真人。文字后期再加。"].join("\n");
 }
+
+// 匹配：按卖点类型和情绪给手法打分，返回三条不同角度的方向
+export function match(fit, cases, need, mood) {
+  const rows = cases.map(c => { const r = fit.rules[c.id], n = r.needs[need] || [0, ""]; return { c, score: n[0] * 2 + (r.moods[mood] || 0), why: n[1], need: n[0] }; }).filter(x => x.need > 0).sort((a, b) => b.score - a.score || b.need - a.need);
+  const out = [], seen = new Set(); for (const x of rows) if (!seen.has(x.c.angle) && out.length < 3) { out.push(x); seen.add(x.c.angle); }
+  for (const x of rows) if (out.length < 3 && !out.includes(x)) out.push(x); return out;
+}
+
+// 一条方向的完整方案：给团队看，也能直接交给视频模型
+export function toPlan(p, x, dur, needName, moodName) {
+  const c = x.c, b = c.beats.map(([t, s], i) => `${t}–${c.beats[i + 1]?.[0] ?? dur} 秒：${s}`);
+  return [`产品：${p.name}`, `只说一件事：${p.point}`, `卖点类型：${needName}；情绪：${moodName}`, "", `手法：${c.name}（参考 ${c.brand}《${c.work}》的手法，不参考画面）`, `为什么是它：${x.why}`, "", `画面：竖版 4:5，${dur} 秒，${c.look}，主体换成${p.name}，主色 ${p.a}`, "分镜：", ...b, `片尾：出现产品名“${p.name}”`, "", `做的时候守住：${c.take}`, `避开：${c.avoid}`, "不要出现其他品牌的标志、水印、可辨认的真人。"].join("\n");
+}

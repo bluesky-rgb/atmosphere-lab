@@ -23,6 +23,7 @@ button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color
 @media(hover:hover){button:hover{background:var(--ink);color:var(--bg)}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .lede{max-width:36em;margin-top:8px;color:var(--dim)}
+#cp,#cv,#m-copy{font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
@@ -53,7 +54,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:28px;background:var(--ink)
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.stage{grid-row:1/4;position:sticky;top:20px}.stage .poster{width:min(100%,calc((100vh - 170px)*.8))}.ctl,.opt{width:min(100%,calc((100vh - 170px)*.8))}.picks{grid-template-columns:repeat(7,minmax(0,1fr))}}
 </style>
 <section class="band" id="top"><div class="in hero">
- <div><h1>氛围实验室</h1><p class="lede">13 支好广告，拆成 13 种能播放的手法。全都用同一只梨重做，差别就只剩手法本身。</p></div>
+ <div><h1>氛围实验室</h1><p class="lede">13 支好广告，拆成 13 种能播放的手法。全都用同一只梨重做，差别就只剩手法本身。<a href="#make">拿你的产品试一次</a></p></div>
  <div class="stage"><div class="poster"><canvas id="play" role="img" aria-label="正在播放的手法动画，点一下暂停或继续"></canvas></div>
   <div class="ctl"><button id="pp">暂停</button><input type="range" id="scrub" min="0" max="8" step=".01" value="0" aria-label="播放进度"><output id="tm"></output></div>
   <div class="row opt"><button id="slow" aria-pressed="false">慢放</button><button id="auto" aria-pressed="false">连播</button><button id="snd" aria-pressed="false">声音</button><span class="row subs" role="group" aria-label="选择主体"></span></div></div>
@@ -79,6 +80,36 @@ input[type=range]::-moz-range-thumb{width:14px;height:28px;background:var(--ink)
 <section class="band" id="case"><div class="in case">
  <div class="take"><div><h3>我们的判读</h3><p id="c-read"></p></div><div><h3>可以拿走的做法</h3><p id="c-take"></p></div><div><h3>容易学歪的地方</h3><p id="c-avoid"></p></div><div><h3>事实和来源</h3><ul class="facts" id="c-f"></ul></div></div>
 </div></section>
+
+<style>
+#make{--bg:#141414;--ink:#fff;color-scheme:dark}
+.mk{display:grid;gap:26px clamp(24px,5vw,64px);margin-top:22px}
+.mk label>span,.mk legend{display:block;font-size:14px;color:var(--dim);padding:0;margin-bottom:4px}
+.mk input[type=text]{width:100%;height:48px;border:1.5px solid var(--ink);background:none;color:inherit;font:inherit;padding:0 12px;border-radius:0}
+.mk fieldset{border:0;margin:0;padding:0}.form{display:grid;gap:16px;align-content:start}
+.mk .chips{display:flex;flex-wrap:wrap;gap:8px}.mk .chips button{padding:0 12px;font-size:15px}
+#m-color{width:64px;height:44px;border:1.5px solid var(--ink);background:none;padding:3px;border-radius:0;cursor:pointer}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ways button{padding:6px 2px;margin-left:-1.5px;line-height:1.35}.ways button:first-child{margin-left:0}.ways small{display:block;font-size:13px}
+#m-why{font-size:20px;line-height:1.5;font-weight:700;margin:14px 0}
+.mv{display:grid;gap:14px}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;list-style:none;margin:0;padding:0}
+#board li{font-size:13px;line-height:1.5;cursor:pointer}#board canvas{width:100%;aspect-ratio:4/5;display:block;background:var(--line);margin-bottom:5px}#board b{display:block}
+@media(max-width:560px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}#board li{font-size:14px}}
+@media(min-width:900px){#m-see{display:none}.mk{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.mv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="make"><div class="in"><h2>拿你的产品试一次</h2><p class="lede">说清楚一件事，它会挑三种手法，马上播成预演片。先看方向对不对，再花钱做成片。</p>
+<div class="mk"><div class="form">
+ <div class="chips" id="m-eg" role="group" aria-label="示例"></div>
+ <label><span>产品名</span><input type="text" id="m-name" maxlength="12" autocomplete="off"></label>
+ <label><span>只让人记住一句话</span><input type="text" id="m-point" maxlength="36" autocomplete="off"></label>
+ <fieldset><legend>这句话说的是</legend><div class="chips" id="m-need"></div></fieldset>
+ <fieldset><legend>看完应该觉得</legend><div class="chips" id="m-mood"></div></fieldset>
+ <fieldset><legend>形状和主色</legend><div class="chips"><span class="chips" id="m-kind"></span><input type="color" id="m-color" aria-label="主色"></div></fieldset>
+ <button id="m-see">看三条方向</button>
+</div><div><div class="ways" id="m-ways" role="group" aria-label="三条方向"></div><p id="m-why"></p>
+ <div class="mv"><div class="poster"><canvas id="m-play" role="img" aria-label="预演片，点一下暂停或继续"></canvas></div><ol id="board"></ol></div>
+ <div class="row" style="margin-top:16px"><button id="m-copy">复制完整方案</button><a id="m-ref" href="#top">看这个手法的拆解</a></div>
+ <p class="lede" style="font-size:14px">预演片用的是代替形状，不是你的产品实拍。匹配规则是第一版判断，还没有用真实投放验证过。</p></div></div></div></section>
 
 <style>
 #angles{--bg:#fff;--ink:#141414;color-scheme:light}
@@ -141,14 +172,14 @@ input[type=range]::-moz-range-thumb{width:14px;height:28px;background:var(--ink)
 
 <script type="module">
 import {createEngine,KNOBS,SUBJECTS} from "./engine.js";
-import {createMotion,DUR,STILL,HITS} from "./motion.js";
-import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt} from "./prompt.js";
+import {createMotion,DUR,STILL,HITS,shade} from "./motion.js";
+import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan} from "./prompt.js";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-const [R,C]=await Promise.all([get("./data/recipes.json"),get("./data/cases.json")]);
+const [R,C,FIT]=await Promise.all([get("./data/recipes.json"),get("./data/cases.json"),get("./data/fit.json")]);
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
-let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null};
+let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0}};
 
 /* 播放器 */
 const cv=$("play"); let q=1, last=0, slowN=0, vis=true, AU=null;
@@ -156,7 +187,7 @@ const size=()=>Math.min(860,Math.round(cv.clientWidth*Math.min(devicePixelRatio|
 const frame=still=>mo&&mo.draw(cv,S.id,Math.min(S.t,DUR[S.id]-.001),size(),S.sub,{quality:still?1:q,level:AU?.level});
 let beat=-1;
 function hud(){ const d=DUR[S.id]; $("scrub").value=S.t; $("tm").textContent=S.t.toFixed(1)+" / "+d+" 秒"; const b=cas[S.id].beats.findLastIndex(x=>x[0]<=S.t+.01); if(b!==beat){beat=b;[...$("c-b").children].forEach((l,i)=>l.classList.toggle("on",i===b))} }
-function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.1,(now-last)/1000); last=now; if(!S.play||!vis||document.hidden||!mo)return;
+function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.1,(now-last)/1000); last=now; if(mvis&&!vis)mstep(dt); if(!S.play||!vis||document.hidden||!mo)return;
   if(dt>.034){if(++slowN>12&&q>.4){q-=.12;slowN=0}}else slowN=Math.max(0,slowN-.25);
   const t0=S.t; S.t+=dt*(S.slow?.25:1); hits(t0,S.t); if(S.t>=DUR[S.id]){ if(S.auto){const i=C.findIndex(c=>c.id===S.id);pick(C[(i+1)%C.length].id);return} S.t=0 } frame(); hud(); }
 function toggle(v){ S.play=v; $("pp").textContent=v?"暂停":"播放"; if(!v)frame(true) }
@@ -180,6 +211,30 @@ $("ang").innerHTML=AN.map(a=>`<div><b>${a}</b><span>${C.filter(c=>c.angle===a).m
 $("ang").onclick=e=>{const b=e.target.closest("button");if(b){pick(b.dataset.id);toggle(true);$("top").scrollIntoView()}};
 function thumbs(){ const list=[...C],tmp=document.createElement("canvas"); const go=()=>{const c=list.shift(); if(!c){window.__ready=1;return} mo.draw(tmp,c.id,STILL[c.id],200,S.sub,{aa:1}); const k=document.querySelector(`#picks [data-id="${c.id}"] canvas`); k.width=200;k.height=250;k.getContext("2d").drawImage(tmp,0,0); setTimeout(go,16)}; if(mo)go() }
 
+/* 拿产品试：匹配三条方向，播成预演片 */
+const mv=$("m-play"); let mvis=false,mt=0,mplay=!calm,mq=1,mslow=0,W3=[],mjob=0; new IntersectionObserver(e=>mvis=e[0].isIntersecting).observe(mv);
+const brand=()=>({name:S.m.name.trim()||"产品名",point:S.m.point.trim()||"只说一件事",a:S.m.a,b:shade(S.m.a)}), mw=()=>Math.min(720,Math.round(mv.clientWidth*Math.min(devicePixelRatio||1,2)))||480;
+const mdraw=still=>mo&&mo.draw(mv,W3[S.m.way].c.id,Math.min(mt,DUR[W3[S.m.way].c.id]-.001),mw(),S.m.kind,{quality:still?1:mq,brand:brand()});
+function mstep(dt){ if(!mplay||document.hidden||!mo)return; if(dt>.034){if(++mslow>12&&mq>.4){mq-=.12;mslow=0}}else mslow=Math.max(0,mslow-.25); const id=W3[S.m.way].c.id,t0=mt; mt+=dt; hits(t0,mt,id); if(mt>=DUR[id])mt=0; mdraw() }
+mv.onclick=()=>{mplay=!mplay;mdraw(!mplay)};
+function board(){ const id=W3[S.m.way].c.id,bt=W3[S.m.way].c.beats,D=DUR[id],pts=[...bt.map((b,i)=>[b[0],Math.min(b[0]+Math.min(.9,((bt[i+1]?.[0]??D)-b[0])*.55),D-.3),b[1]])];
+  if(pts.at(-1)[1]<D-1)pts.push([Math.round((D-1.4)*10)/10,D-.7,"片尾出现产品名"]); if(pts.length>4){const keep=[0,Math.round((pts.length-1)/3),Math.round((pts.length-1)*2/3),pts.length-1];pts.splice(0,pts.length,...keep.map(i=>pts[i]))}
+  $("board").innerHTML=pts.map(p=>`<li data-t="${p[1]}"><canvas></canvas><b>${p[0]} 秒</b>${esc(p[2])}</li>`).join(""); if(!mo)return; const job=++mjob,tmp=document.createElement("canvas"),cs=[...$("board").querySelectorAll("canvas")]; let i=0;
+  const go=()=>{if(job!==mjob||i>=cs.length)return; mo.draw(tmp,id,pts[i][1],260,S.m.kind,{brand:brand()}); const k=cs[i++]; k.width=260;k.height=325;k.getContext("2d").drawImage(tmp,0,0); setTimeout(go,16)}; go() }
+$("board").onclick=e=>{const l=e.target.closest("li");if(l){mt=+l.dataset.t;mplay=false;mdraw(true)}};
+function mk(keep){ W3=match(FIT,C,S.m.need,S.m.mood); if(!keep||S.m.way>=W3.length)S.m.way=0; $("m-ways").innerHTML=W3.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===S.m.way}">${esc(x.c.name)}<small>${esc(x.c.angle)}</small></button>`).join("");
+  for(const[id,k]of[["m-need","need"],["m-mood","mood"],["m-kind","kind"]])$(id).querySelectorAll("button").forEach(b=>press(b,b.dataset.v===String(S.m[k])));
+  $("m-why").textContent=W3[S.m.way].why+"。"; mt=0; mdraw(true); board() }
+$("m-ways").onclick=e=>{const b=e.target.closest("button");if(b){S.m.way=+b.dataset.i;mplay=true;mk(true)}};
+$("m-need").innerHTML=FIT.needs.map(n=>`<button data-v="${n.id}">${n.name}</button>`).join(""); $("m-mood").innerHTML=FIT.moods.map(n=>`<button data-v="${n.id}">${n.name}</button>`).join(""); $("m-kind").innerHTML=SUBJECTS.map(n=>`<button data-v="${n.id}">${n.name}</button>`).join("");
+for(const[id,k]of[["m-need","need"],["m-mood","mood"]])$(id).onclick=e=>{const b=e.target.closest("button");if(b){S.m[k]=b.dataset.v;mplay=true;mk()}};
+$("m-kind").onclick=e=>{const b=e.target.closest("button");if(b){S.m.kind=+b.dataset.v;mk(true)}};
+let mtm=0; const mlate=()=>{clearTimeout(mtm);mtm=setTimeout(()=>{mdraw(!mplay);board()},260)};
+$("m-name").oninput=e=>{S.m.name=e.target.value;mlate()}; $("m-point").oninput=e=>{S.m.point=e.target.value;mlate()}; $("m-color").oninput=e=>{S.m.a=e.target.value;mlate()};
+const EG=[["示例：冷萃茶",{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b"}],["手工杯",{name:"歪一点",point:"没有两只是一样的",need:"craft",mood:"warm",kind:1,a:"#3f7f93"}],["驱蚊水",{name:"别烦我",point:"睡觉这件事，不该有配乐",need:"solve",mood:"fun",kind:2,a:"#3f9a5a"}]];
+$("m-eg").innerHTML=EG.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join(""); const mfill=()=>{$("m-name").value=S.m.name;$("m-point").value=S.m.point;$("m-color").value=S.m.a}; $("m-eg").onclick=e=>{const b=e.target.closest("button");if(b){S.m={...EG[b.dataset.i][1],way:0};mplay=true;mfill();mk()}};
+$("m-see").onclick=()=>{mplay=true;$("m-ways").scrollIntoView()}; $("m-ref").onclick=e=>{e.preventDefault();pick(W3[S.m.way].c.id);toggle(true);$("top").scrollIntoView()};
+
 /* 声音：全部实时合成 */
 function audio(){ const x=new (window.AudioContext||window.webkitAudioContext)(), out=x.createGain(); out.gain.value=.5; out.connect(x.destination);
   const nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
@@ -191,7 +246,7 @@ function audio(){ const x=new (window.AudioContext||window.webkitAudioContext)()
   const bird=()=>{ if(amb.gain.value>.05&&S.play){const f=2300+Math.random()*1700,t=x.currentTime; for(let i=0;i<2+Math.random()*4;i++){const o=x.createOscillator(),g=x.createGain(),s=t+i*.13;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*(1.2+Math.random()*.3),s+.07);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.35,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.1);o.connect(g).connect(amb);o.start(s);o.stop(s+.12)}} setTimeout(bird,700+Math.random()*1900)}; bird();
   const bins=new Uint8Array(128); return {x,P,amb,an,bins}; }
 function ambient(){ if(!AU)return; const on=AU.x.state==="running"&&S.id==="sound"; AU.amb.gain.setTargetAtTime(on?.7:0,AU.x.currentTime,.3); AU.level=on?a=>{ if(a<.6)AU.an.getByteFrequencyData(AU.bins); const i=Math.round(2+a*14); return .12+1.1*Math.max(AU.bins[i],AU.bins[i+18]||0)/255 }:undefined }
-function hits(a,b){ if(AU?.x.state!=="running")return; for(const[t,k]of HITS[S.id]||[])if(t>=a&&t<b)AU.P[k]() }
+function hits(a,b,id=S.id){ if(AU?.x.state!=="running")return; for(const[t,k]of HITS[id]||[])if(t>=a&&t<b)AU.P[k]() }
 $("snd").onclick=async e=>{ const b=e.currentTarget; try{ if(!AU)AU=audio(); if(b.getAttribute("aria-pressed")==="true"){await AU.x.suspend();press(b,false)}else{await AU.x.resume();press(b,true)} ambient() }catch{b.textContent="声音打不开"} };
 
 /* 调参 */
@@ -212,14 +267,14 @@ $("reset").onclick=()=>choose(S.rid);
 const subs=()=>document.querySelectorAll(".subs button").forEach(b=>press(b,+b.dataset.s===S.sub));
 document.querySelectorAll(".subs").forEach(el=>{el.innerHTML=SUBJECTS.map(s=>`<button data-s="${s.id}">${s.name}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;S.sub=+b.dataset.s;subs();text();frame(true);draw();setTimeout(thumbs,120)}});
 const copy=(b,f)=>b.onclick=async()=>{const t=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(f());b.textContent="已复制"}catch{b.textContent="没复制上"}setTimeout(()=>b.textContent=t,1600)};
-copy($("cv"),()=>toVideoPrompt(cas[S.id],SUBJECTS[S.sub].name,DUR[S.id])); copy($("cp"),()=>$("out").textContent); copy($("cj"),()=>JSON.stringify({...S.cur,subject:SUBJECTS[S.sub].name},null,1));
+copy($("m-copy"),()=>{const x=W3[S.m.way];return toPlan(brand(),x,DUR[x.c.id],FIT.needs.find(n=>n.id===S.m.need).name,FIT.moods.find(n=>n.id===S.m.mood).name)}); copy($("cv"),()=>toVideoPrompt(cas[S.id],SUBJECTS[S.sub].name,DUR[S.id])); copy($("cp"),()=>$("out").textContent); copy($("cj"),()=>JSON.stringify({...S.cur,subject:SUBJECTS[S.sub].name},null,1));
 let lw=innerWidth; addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;frame(true);draw(true)}});
 
-function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play);
+function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true);
   if(!eng)document.querySelectorAll(".poster").forEach(p=>p.insertAdjacentHTML("beforeend",'<div style="inset:40% 8% auto;font-size:16px;color:var(--ink)">这个浏览器没有开启 WebGL2，画面无法渲染。换用较新的浏览器即可看到。</div>'));
   requestAnimationFrame(t=>{last=t;loop(t)}); setTimeout(thumbs,250);
   const all=[...new Set("剩下的，留给你。今天没有大新闻。只是这一个，我们多做了三遍。第一遍不够好，第二遍也不够。第三遍就是你看到的。再来一次慢慢漂会到傍晚六点四十风停了亮看只很近远转说废话梨杯茶瓶香拍全退步还是差就把耳朵凑")].join("");
-  Promise.all(['900 40px "Noto Sans SC"','700 40px "Noto Sans SC"','500 40px "Noto Sans SC"','400 40px "Noto Sans SC"','400 40px "Noto Serif SC"','400 40px "Long Cang"'].map(f=>document.fonts.load(f,all))).then(()=>{if(!S.play)frame(true);thumbs()},()=>{}); }
-window.__set=(id,t)=>{pick(id,t);toggle(false)};
+  Promise.all(['900 40px "Noto Sans SC"','700 40px "Noto Sans SC"','500 40px "Noto Sans SC"','400 40px "Noto Sans SC"','400 40px "Noto Serif SC"','400 40px "Long Cang"'].map(f=>document.fonts.load(f,all))).then(()=>{if(!S.play)frame(true);thumbs();board()},()=>{}); }
+window.__set=(id,t)=>{pick(id,t);toggle(false)}; window.__mk=(o,t)=>{Object.assign(S.m,o);mfill();mk(true);mplay=false;mt=t;mdraw(true);return W3.map(x=>x.c.id)};
 const hot=window.claude?.hot; hot?.snapshot?.(()=>S); hot?.ready?hot.ready(start):start(hot?.data);
 </script></body></html>
