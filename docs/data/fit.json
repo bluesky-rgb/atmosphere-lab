@@ -12,7 +12,7 @@
   {"id":"many","name":"适合很多种人"}
  ],
  "moods": [
-  {"id":"calm","name":"安静"},{"id":"hype","name":"兴奋"},{"id":"fun","name":"好笑"},{"id":"lux","name":"高级"},{"id":"warm","name":"温暖"}
+  {"id":"calm","base":"still","name":"安静"},{"id":"hype","base":"awe","name":"兴奋"},{"id":"fun","base":"joy","name":"好笑"},{"id":"lux","base":"noble","name":"高级"},{"id":"warm","base":"memory","name":"温暖"}
  ],
  "rules": {
   "hand": {"moods":{"warm":3,"fun":2,"calm":1},"needs":{"craft":[3,"手工感直接画给人看，比说“匠心”可信"],"look":[2,"限定几个颜色平涂，外观会变得很好认"],"feel":[1,"手绘的抖动自带温度"]}},

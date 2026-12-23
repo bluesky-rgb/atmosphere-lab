@@ -26,4 +26,11 @@ if set(F["rules"]) != cids: bad.append(f"匹配规则和案例对不上: {set(F[
 for i, r in F["rules"].items():
     if set(r["needs"]) - N or set(r["moods"]) - M: bad.append(f"匹配规则 {i}: 有不认识的卖点或情绪")
 bad += [f"卖点 {n}: 可选手法不足三种" for n in N if sum(n in r["needs"] for r in F["rules"].values()) < 3]
-print("\n".join(bad) or f"通过：{len(C)} 个案例，{len(R)} 套配方"); sys.exit(bool(bad))
+X = json.loads((D / "moods.json").read_text("utf-8")); mid = {m["id"] for m in X["moods"]}; SH = (D.parent / "mood.js").read_text("utf-8"); SY = (D.parent / "synth.js").read_text("utf-8")
+for m in X["moods"]:
+    if not re.search(rf"^{m['id']}: ", SH, re.M): bad.append(f"情绪 {m['id']}: mood.js 里没有画面")
+    if not re.search(rf"^    {m['sound']}: s =>", SY, re.M): bad.append(f"情绪 {m['id']}: synth.js 里没有声音 {m['sound']}")
+    if list(m["formula"]) != ["光", "色", "质", "动", "构图", "声"]: bad.append(f"情绪 {m['id']}: 配方不完整")
+    if any(not f["s"].startswith("https://") for c in m["cases"] for f in c["facts"]) or not m["cases"]: bad.append(f"情绪 {m['id']}: 案例缺来源")
+bad += [f"弧线 {a['cat']}: 有不存在的情绪" for a in X["arcs"] if set(a["steps"]) - mid]
+print("\n".join(bad) or f"通过：{len(C)} 个案例，{len(R)} 套配方，{len(X['moods'])} 种情绪，{len(X['arcs'])} 条弧线"); sys.exit(bool(bad))

@@ -1,0 +1,678 @@
+{
+ "note": "情绪的配方和弧线来自对案例与艺术史的判读，属于创作假设，还没有用观众测试验证。axis 是 [平静到激动, 冷到暖]，范围 -1 到 1。",
+ "moods": [
+  {
+   "id": "dew",
+   "name": "润泽",
+   "axis": [-0.26, 0.27],
+   "page": {
+    "bg": "#f0c3b2",
+    "ink": "#4a1f16",
+    "mode": "light"
+   },
+   "sense": "皮肤刚喝饱水，指尖一碰会弹回来",
+   "formula": {
+    "光": "左上方一束柔光，每颗水珠都有一个清楚的高光点",
+    "色": "桃色、奶白，不出现纯白和冷灰",
+    "质": "饱满、鼓起、边缘透亮，影子很近",
+    "动": "几乎不动，水珠慢慢变大",
+    "构图": "贴得很近，小到看不见是谁的皮肤",
+    "声": "偶尔一滴水，间隔不规则"
+   },
+   "art": "十七世纪荷兰静物画",
+   "artwhy": "画家在花瓣和果皮上点一颗露珠，用来证明这一刻是新鲜的。水珠很小，却让整张画活了。",
+   "cases": [
+    {
+     "cat": "护肤",
+     "brand": "Bodidoc",
+     "work": "身体油短视频",
+     "year": "2026",
+     "point": "不靠口播，靠看得见的触感",
+     "facts": [
+      {
+       "t": "整支短视频没有一句口播，靠画面让人感到舒服。",
+       "n": "AdsTurbo",
+       "s": "https://adsturbo.cn/explore/416"
+      },
+      {
+       "t": "开头不给产品，先给阳光下按摩小腿和真实的皮肤纹理。",
+       "n": "AdsTurbo",
+       "s": "https://adsturbo.cn/explore/416"
+      }
+     ]
+    }
+   ],
+   "use": "精华、面霜、身体乳、水果、饮料",
+   "over": "水珠太多太圆，会变成塑料。",
+   "sound": "drop"
+  },
+  {
+   "id": "cream",
+   "name": "柔软",
+   "axis": [-0.62, 0.42],
+   "page": {
+    "bg": "#f3e2d6",
+    "ink": "#4b2c22",
+    "mode": "light"
+   },
+   "sense": "一勺挖下去，没有声音，边缘慢慢塌下来",
+   "formula": {
+    "光": "大面积软光，影子是暖粉色，没有黑",
+    "色": "奶油、杏仁、浅可可，彼此只差一点点",
+    "质": "厚、绵、有褶，像布又像奶油",
+    "动": "很慢的旋转，没有开始和结束",
+    "构图": "从中心一圈圈展开，填满画面",
+    "声": "低声、气声，靠近耳朵"
+   },
+   "art": "巴洛克雕塑的衣褶",
+   "artwhy": "雕塑家把坚硬的大理石刻成会陷下去的布。柔软不是画出来的，是靠褶皱和渐变骗过眼睛的。",
+   "cases": [
+    {
+     "cat": "食品",
+     "brand": "玛莎百货",
+     "work": "This is not just food",
+     "year": "2004",
+     "point": "把吃拍成一种触觉",
+     "facts": [
+      {
+       "t": "慢动作特写加上低声旁白，拍流心和淋下的酱汁。",
+       "n": "The Drum",
+       "s": "https://www.thedrum.com/news/2019/04/03/ms-revives-food-porn-ads-with-modern-twist"
+      },
+      {
+       "t": "首支拍的是流心巧克力布丁，玛莎自己说几周内这款销量涨了 3000%。",
+       "n": "M&S",
+       "s": "https://www.marksandspencer.com/ie/c/style-and-living/archive-history-food-trends"
+      }
+     ]
+    }
+   ],
+   "use": "面霜、甜品、母婴、家纺、内衣",
+   "over": "褶皱太碎会显得脏。只留一个大的走向。",
+   "sound": "breath"
+  },
+  {
+   "id": "clear",
+   "name": "清透",
+   "axis": [0.08, -0.2],
+   "page": {
+    "bg": "#bfe6e4",
+    "ink": "#0c3b40",
+    "mode": "light"
+   },
+   "sense": "深吸一口气，胸口忽然空出来",
+   "formula": {
+    "光": "光从背后穿过来，在底面留下光斑",
+    "色": "薄荷、浅水蓝、大量的白",
+    "质": "透明，有厚度，边缘比中间深",
+    "动": "缓慢上浮、相遇、融合",
+    "构图": "物体很少，间距很大",
+    "声": "高而干净的泛音，尾音很长"
+   },
+   "art": "加州光与空间运动",
+   "artwhy": "六十年代的一批艺术家不再做物件，只摆弄光、玻璃和树脂，让人看见“看”这件事本身。",
+   "cases": [
+    {
+     "cat": "护肤",
+     "brand": "倩碧",
+     "work": "Irving Penn 静物广告摄影",
+     "year": "多年合作",
+     "point": "只拍瓶子，像拍一件雕塑",
+     "facts": [
+      {
+       "t": "倩碧是摄影师 Irving Penn 的长期广告客户之一。",
+       "n": "Wikipedia",
+       "s": "https://www.Wikipedia.com/wiki/Irving_Penn"
+      },
+      {
+       "t": "他的静物稀疏而严谨，靠线条和体积说话。",
+       "n": "Wikipedia",
+       "s": "https://www.Wikipedia.com/wiki/Irving_Penn"
+      },
+      {
+       "t": "有评论说，他善于用“缺席”来勾起欲望。",
+       "n": "The Art Story",
+       "s": "https://theartstory.org/amp/artist/penn-irving/"
+      }
+     ]
+    }
+   ],
+   "use": "精华、洁面、矿泉水、隐形眼镜、科技产品",
+   "over": "只有蓝和白会变成药品。要留一点点暖的光。",
+   "sound": "glass"
+  },
+  {
+   "id": "still",
+   "name": "静定",
+   "axis": [-0.86, -0.14],
+   "page": {
+    "bg": "#d9d4c9",
+    "ink": "#25241f",
+    "mode": "light"
+   },
+   "sense": "走进一个地方，不自觉放轻了脚步",
+   "formula": {
+    "光": "低而斜的侧光，让纹理自己显形",
+    "色": "沙、灰、墨，一个颜色也不多",
+    "质": "粗粝和光滑并置：沙与石",
+    "动": "一道线慢慢画过去，然后停住",
+    "构图": "重心偏一侧，留出大片没有内容的地方",
+    "声": "风，和很久一次的钵声"
+   },
+   "art": "日本枯山水",
+   "artwhy": "没有水，却用沙纹让人看见水。每天重新耙一遍，做的过程就是静下来的过程。",
+   "cases": [
+    {
+     "cat": "护肤",
+     "brand": "伊索 Aesop",
+     "work": "门店与空间",
+     "year": "持续至今",
+     "point": "不打广告，让人走进去",
+     "facts": [
+      {
+       "t": "在传统广告上几乎不花钱，靠门店体验、文字和口碑生长。",
+       "n": "Brand Vision",
+       "s": "https://www.brandvm.com/post/aesop-marketing-strategy"
+      },
+      {
+       "t": "门店被设计成闹市里的避难所，从处理声音、视线和气味的干扰开始。",
+       "n": "KORRES",
+       "s": "https://de.korres.com/blogs/korres/seed-to-skin-and-back-sustainable-farming"
+      },
+      {
+       "t": "每家店都不同，但瓶子永远是棕瓶黑盖。",
+       "n": "The Unpublished",
+       "s": "https://theunpublished.substack.com/p/anti-marketing-aesop"
+      }
+     ]
+    }
+   ],
+   "use": "护肤、茶、香、家具、酒店、冥想",
+   "over": "什么都没有不等于静。要有一处很用力的细节。",
+   "sound": "bowl"
+  },
+  {
+   "id": "desire",
+   "name": "欲念",
+   "axis": [0.4, 0.68],
+   "page": {
+    "bg": "#3a060c",
+    "ink": "#ffe3dc",
+    "mode": "dark"
+   },
+   "sense": "屏住呼吸，知道不该再靠近一步",
+   "formula": {
+    "光": "一束光在黑里移动，永远不照全",
+    "色": "深红、黑，只有高光处透出一点橘",
+    "质": "丝绒和绸缎，吞光又反光",
+    "动": "慢，但每一下都有方向",
+    "构图": "只给局部，剩下的让人猜",
+    "声": "低频的弦，心跳的速度"
+   },
+   "art": "卡拉瓦乔的明暗法",
+   "artwhy": "把大部分画面沉进黑暗，只让一束光碰到最要紧的地方。看不见的部分，才是想象力工作的地方。",
+   "cases": [
+    {
+     "cat": "香水",
+     "brand": "香奈儿 N°5",
+     "work": "Share the Fantasy",
+     "year": "1979",
+     "point": "不说气味，只说幻想",
+     "facts": [
+      {
+       "t": "Ridley Scott 执导，一个泳池，一男一女，分不清是真是幻。",
+       "n": "FilmAffinity",
+       "s": "https://m.filmaffinity.com/en/film207958.html"
+      },
+      {
+       "t": "1979 到 1990 年，他为这个系列一共拍了四支。",
+       "n": "Українська правда",
+       "s": "https://life.pravda.com.ua/culture/chanel-no-5-istoriya-kultovogo-aromatu-ta-kinorevolyuciji-u-reklami-314794/"
+      },
+      {
+       "t": "有法国媒体说，从此泳池成了香水广告绕不开的场景。",
+       "n": "Slate.fr",
+       "s": "https://www.slate.fr/story/174561/piscine-eau-bleu-decor-pub-luxe-parfum-bijoux-publicite"
+      }
+     ]
+    }
+   ],
+   "use": "香水、口红、酒、巧克力、内衣、跑车",
+   "over": "给得太多。看清楚的那一刻，欲望就结束了。",
+   "sound": "string"
+  },
+  {
+   "id": "dream",
+   "name": "梦游",
+   "axis": [-0.3, 0.02],
+   "page": {
+    "bg": "#e8c9e6",
+    "ink": "#38245c",
+    "mode": "light"
+   },
+   "sense": "明知道不对劲，却一点也不想醒",
+   "formula": {
+    "光": "没有明确光源，天空自己在发光",
+    "色": "粉紫、蜜桃、淡蓝，像黄昏又像清晨",
+    "质": "云是实的，球是虹彩的，门是软的",
+    "动": "漂浮，没有重量，也没有目的地",
+    "构图": "熟悉的东西放在不该在的地方",
+    "声": "倒着播的钢琴，混响很长"
+   },
+   "art": "超现实主义",
+   "artwhy": "用最写实的画法，画不可能的事。越具体，越像梦。",
+   "cases": [
+    {
+     "cat": "护肤",
+     "brand": "兰蔻",
+     "work": "《时间》",
+     "year": "2024",
+     "point": "用黑洞讲“慢一点变老”",
+     "facts": [
+      {
+       "t": "郭帆监制、倪妮主演，讲研究员在黑洞旁一次次尝试逆转时间。",
+       "n": "中国广告网",
+       "s": "https://cnad.com/index.php?act=view&mod=case&titleId=344566"
+      },
+      {
+       "t": "全片只在结尾露出产品：黑洞化成了那只小黑瓶。",
+       "n": "中国广告网",
+       "s": "https://cnad.com/index.php?act=view&mod=case&titleId=344566"
+      },
+      {
+       "t": "评价两极：有人觉得像电影，有人说没看懂。",
+       "n": "界面新闻",
+       "s": "https://www.jiemian.com/article/11931798.html"
+      }
+     ]
+    }
+   ],
+   "use": "香水、夜间护肤、床品、游戏、旅行",
+   "over": "怪东西堆太多。一幅画里只违反一条常识。",
+   "sound": "reverse"
+  },
+  {
+   "id": "noble",
+   "name": "华贵",
+   "axis": [0.22, 0.36],
+   "page": {
+    "bg": "#15204f",
+    "ink": "#f6dc9a",
+    "mode": "dark"
+   },
+   "sense": "抬起头，脖子不自觉地伸直了",
+   "formula": {
+    "光": "一束光缓慢扫过，每一小块依次亮起",
+    "色": "金为主，群青和绛红只做镶边",
+    "质": "小块、坚硬、角度各不相同",
+    "动": "物不动，光在动",
+    "构图": "中心对称，一圈圈向外",
+    "声": "钟和合唱，来自很高的地方"
+   },
+   "art": "拜占庭金色马赛克",
+   "artwhy": "工匠故意把每一小块金箔玻璃贴得不平。人一走动，整面墙就跟着闪，像是活的。",
+   "cases": [
+    {
+     "cat": "珠宝",
+     "brand": "卡地亚",
+     "work": "L’Odyssée de Cartier",
+     "year": "2012",
+     "point": "把一百六十五年拍成一场远征",
+     "facts": [
+      {
+       "t": "一只钻石豹从橱窗里活过来，走遍世界。",
+       "n": "Shots",
+       "s": "https://shots.net/news/view/bruno-aveillanulls-l-odyssee-for-cartier-dazzles"
+      },
+      {
+       "t": "Bruno Aveillan 执导，三分半钟，做了两年。",
+       "n": "Campaign Asia",
+       "s": "https://www.campaignasia.com/Video/293521,cartier-launches-worldwide-short-film-recounting-its-history.aspx"
+      },
+      {
+       "t": "导演说，片子的魔力在于真的和一头活豹合作。",
+       "n": "Interview",
+       "s": "https://www.interviewmagazine.com/fashion/world-travelers"
+      }
+     ]
+    }
+   ],
+   "use": "珠宝、腕表、白酒、礼盒、酒店",
+   "over": "满屏都金就廉价了。金需要黑来托。",
+   "sound": "choir"
+  },
+  {
+   "id": "memory",
+   "name": "怀念",
+   "axis": [-0.46, 0.76],
+   "page": {
+    "bg": "#e2b98a",
+    "ink": "#3b1d10",
+    "mode": "light"
+   },
+   "sense": "闻到一个味道，忽然站在小时候的房间里",
+   "formula": {
+    "光": "下午四点的斜阳，穿过窗格和树叶",
+    "色": "蜂蜜、旧木、褪了色的红",
+    "质": "墙有颗粒，光里有灰尘",
+    "动": "树影轻轻晃，其余都停着",
+    "构图": "人不在画面里，只有他待过的地方",
+    "声": "远处的钢琴，隔着一堵墙"
+   },
+   "art": "哈默修伊的室内画",
+   "artwhy": "他反复画自己家里空空的房间，一扇窗，一块落在墙上的光。没有人，却全是有人住过的痕迹。",
+   "cases": [
+    {
+     "cat": "香氛",
+     "brand": "观夏",
+     "work": "昆仑煮雪、颐和金桂",
+     "year": "2019 起",
+     "point": "卖的是一段记忆",
+     "facts": [
+      {
+       "t": "“赤道也能开出雪花”这一句，让昆仑煮雪出了圈。",
+       "n": "数英",
+       "s": "https://www.digitaling.com/articles/1329929.html"
+      },
+      {
+       "t": "颐和金桂让北方人想起故宫的秋天，西溪桃花让江浙人想起春水。",
+       "n": "网易",
+       "s": "https://c.m.163.com/news/a/KP4F17K905178JAN.html"
+      }
+     ]
+    },
+    {
+     "cat": "出行",
+     "brand": "JR 东海",
+     "work": "Christmas Express",
+     "year": "1989",
+     "point": "让人想起自己也这样等过",
+     "facts": [
+      {
+       "t": "女孩怕迟到，在车站里一路跑去接男友。",
+       "n": "机核",
+       "s": "https://www.gcores.com/articles/132208"
+      },
+      {
+       "t": "刻意选很年轻的演员，让观众回到自己中学时的心情。",
+       "n": "现代ビジネス",
+       "s": "https://gendai.media/articles/-/69391"
+      }
+     ]
+    }
+   ],
+   "use": "香氛、节日、老字号、相机、铁路、家乡食物",
+   "over": "旧滤镜不等于怀念。要有一个只属于那时的细节。",
+   "sound": "piano"
+  },
+  {
+   "id": "fresh",
+   "name": "鲜活",
+   "axis": [0.66, 0.28],
+   "page": {
+    "bg": "#ffe14a",
+    "ink": "#3a2a00",
+    "mode": "light"
+   },
+   "sense": "咬下去那一下，汁水溅到手上",
+   "formula": {
+    "光": "从背后打亮，果肉自己在发光",
+    "色": "高饱和的橙、柠檬黄、青绿",
+    "质": "多汁、有气泡、边缘清脆",
+    "动": "一直往上冒，停不下来",
+    "构图": "切面朝你，满到画面边上",
+    "声": "气泡、开瓶、咔嚓一声"
+   },
+   "art": "波普艺术",
+   "artwhy": "把日常的东西放大、提亮、平涂。不解释它好在哪，只让你看见它有多响亮。",
+   "cases": [
+    {
+     "cat": "护肤",
+     "brand": "理肤泉",
+     "work": "随时随地，发现温泉水愈力",
+     "year": "2016",
+     "point": "把喷雾的声音变成节奏",
+     "facts": [
+      {
+       "t": "收集不同人按喷雾时的“呲呲”声，串成一支有律动的片子。",
+       "n": "数英",
+       "s": "https://www.digitaling.com/projects/17584.html"
+      },
+      {
+       "t": "满屏清新的蓝白，配上人玩水时的笑。",
+       "n": "数英",
+       "s": "https://www.digitaling.com/projects/17584.html"
+      }
+     ]
+    }
+   ],
+   "use": "饮料、水果、牙膏、喷雾、防晒、运动",
+   "over": "颜色全开会吵。让一个颜色当主角。",
+   "sound": "fizz"
+  },
+  {
+   "id": "awe",
+   "name": "敬畏",
+   "axis": [0.7, -0.42],
+   "page": {
+    "bg": "#2d323a",
+    "ink": "#f5e3b8",
+    "mode": "dark"
+   },
+   "sense": "忽然觉得自己很小，却不想走开",
+   "formula": {
+    "光": "光从风暴中间破开，逆着你来",
+    "色": "铅灰、焦褐，只有一处是金的",
+    "质": "厚重、翻滚、边界全是糊的",
+    "动": "巨大的东西缓慢地动",
+    "构图": "人或船极小，天和海占满",
+    "声": "持续的低鸣，没有旋律"
+   },
+   "art": "透纳的风暴海景",
+   "artwhy": "他把船画得几乎看不见，把光和水汽画满整张画布。恐惧和美，原来是同一种感觉。",
+   "cases": [
+    {
+     "cat": "啤酒",
+     "brand": "健力士",
+     "work": "Surfer",
+     "year": "1999",
+     "point": "把等一杯酒拍成等一道浪",
+     "facts": [
+      {
+       "t": "巨浪打来时，浪花变成了奔马，灵感来自 Walter Crane 1893 年的画《海神的马》。",
+       "n": "Creative Bloq",
+       "s": "https://www.creativebloq.com/creative-inspiration/advertising/best-guinness-adverts"
+      },
+      {
+       "t": "Jonathan Glazer 执导，在夏威夷拍了九天，黑白。",
+       "n": "Wikipedia",
+       "s": "https://en.wikipedia.org/wiki/Surfer_(advertisement)"
+      },
+      {
+       "t": "当时的调研结果并不好，团队凭直觉把它放了出去。",
+       "n": "Creative Salon",
+       "s": "https://creative.salon/articles/features/guinness-surfer-learnings-qotw"
+      }
+     ]
+    }
+   ],
+   "use": "烈酒、户外、汽车、手表、纪录片、公益",
+   "over": "只有大没有小。没有那只船，海就不大。",
+   "sound": "drone"
+  },
+  {
+   "id": "lonely",
+   "name": "孤独",
+   "axis": [-0.55, -0.72],
+   "page": {
+    "bg": "#0b1530",
+    "ink": "#ffd9a3",
+    "mode": "dark"
+   },
+   "sense": "末班车上，所有人都在看手机",
+   "formula": {
+    "光": "夜里只有一扇窗亮着",
+    "色": "深蓝压到底，留一点橘",
+    "质": "隔着玻璃，一切都失焦",
+    "动": "水珠往下滑，偶尔两颗碰到一起",
+    "构图": "看得见温暖，但在很远的地方",
+    "声": "雨声，和一个不肯结束的长音"
+   },
+   "art": "霍普的夜窗",
+   "artwhy": "他画深夜的餐馆和亮着灯的房间。灯越亮，人越孤单，因为你站在外面。",
+   "cases": [
+    {
+     "cat": "音乐",
+     "brand": "网易云音乐",
+     "work": "乐评专列",
+     "year": "2017",
+     "point": "把陌生人的心事印进地铁",
+     "facts": [
+      {
+       "t": "从点赞最高的 5000 条评论里筛选，印满杭州地铁 1 号线和江陵路站。",
+       "n": "数英",
+       "s": "https://www.digitaling.com/projects/21147.html"
+      },
+      {
+       "t": "36 氪说，它的秘密是把孤独感当成了靶子。",
+       "n": "36氪",
+       "s": "https://www.36kr.com/p/1721431212033"
+      },
+      {
+       "t": "地铁本来就是容易让人感到孤单和疲惫的地方，所以这些话正好落在这里。",
+       "n": "人人都是产品经理",
+       "s": "https://www.woshipm.com/operate/755126.html"
+      }
+     ]
+    }
+   ],
+   "use": "音乐、外卖、宠物、社交、便利店、保险",
+   "over": "只给孤独不给出口。那扇亮着的窗不能省。",
+   "sound": "rain"
+  },
+  {
+   "id": "joy",
+   "name": "欢喜",
+   "axis": [0.86, 0.6],
+   "page": {
+    "bg": "#f03d2b",
+    "ink": "#fff6e0",
+    "mode": "dark"
+   },
+   "sense": "音乐一响，肩膀先动了",
+   "formula": {
+    "光": "均匀明亮，不要阴影来讲道理",
+    "色": "红、蓝、黄、粉、绿，全部平涂",
+    "质": "纸的边缘，剪得不太准",
+    "动": "跟着拍子一顿一顿地转",
+    "构图": "铺满，没有主角，也没有角落",
+    "声": "拍手、木琴，一拍不落"
+   },
+   "art": "马蒂斯的剪纸",
+   "artwhy": "他晚年拿不稳画笔，就用剪刀直接在颜色里“画”。手抖的边缘，反而让人高兴。",
+   "cases": [
+    {
+     "cat": "香水",
+     "brand": "Kenzo",
+     "work": "Kenzo World",
+     "year": "2016",
+     "point": "优雅坐了十年，忽然站起来跳",
+     "facts": [
+      {
+       "t": "Margaret Qualley 从一场沉闷的晚宴里溜出来，开始疯狂跳舞。",
+       "n": "SlashFilm",
+       "s": "https://www.slashfilm.com/546283/spike-jonze-perfume-ad-kenzo-world/"
+      },
+      {
+       "t": "Spike Jonze 执导，Ryan Heffington 编舞。",
+       "n": "Dazed",
+       "s": "https://www.dazeddigital.com/fashion/article/32593/1/watch-spike-jonze-electrifying-short-film-for-kenzo"
+      },
+      {
+       "t": "它把香水广告的老套路全部扔掉了。",
+       "n": "W Magazine",
+       "s": "https://www.wmagazine.com/beauty/kenzos-first-perfume-commercial-is-a-parody-of-every-other-perfume-commerical"
+      }
+     ]
+    }
+   ],
+   "use": "饮料、玩具、节日、快时尚、零食",
+   "over": "每一秒都高兴会累。先憋一下，再放开。",
+   "sound": "clap"
+  }
+ ],
+ "arcs": [
+  {
+   "cat": "护肤",
+   "steps": [
+    "lonely",
+    "dew",
+    "clear"
+   ],
+   "why": "先承认疲惫，再给触感，最后才给效果。跳过第一步，后面就只剩广告腔。"
+  },
+  {
+   "cat": "香水",
+   "steps": [
+    "still",
+    "desire",
+    "dream"
+   ],
+   "why": "气味拍不出来，只能拍它把人带去哪里。先安静，欲望才听得见。"
+  },
+  {
+   "cat": "珠宝",
+   "steps": [
+    "desire",
+    "noble",
+    "memory"
+   ],
+   "why": "想要、拥有、留给下一个人。最后一步让价格变成了意义。"
+  },
+  {
+   "cat": "食品饮料",
+   "steps": [
+    "fresh",
+    "cream",
+    "joy"
+   ],
+   "why": "先叫醒眼睛，再骗过舌头，最后让人想和谁一起吃。"
+  },
+  {
+   "cat": "酒",
+   "steps": [
+    "awe",
+    "still",
+    "desire"
+   ],
+   "why": "先把世界放大，再把杯子放在面前。中间那段安静是给第一口留的。"
+  },
+  {
+   "cat": "家居",
+   "steps": [
+    "lonely",
+    "memory",
+    "cream"
+   ],
+   "why": "卖的不是沙发，是推开门那一刻有人开着灯。"
+  },
+  {
+   "cat": "出行",
+   "steps": [
+    "memory",
+    "awe",
+    "joy"
+   ],
+   "why": "从想念出发，经过很大的风景，到达一个人面前。"
+  },
+  {
+   "cat": "科技",
+   "steps": [
+    "awe",
+    "clear",
+    "joy"
+   ],
+   "why": "先让人觉得不可能，再让它变得简单，最后变成自己的。"
+  }
+ ]
+}

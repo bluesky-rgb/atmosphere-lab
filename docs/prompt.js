@@ -55,7 +55,17 @@ export function match(fit, cases, need, mood) {
 }
 
 // 一条方向的完整方案：给团队看，也能直接交给视频模型
-export function toPlan(p, x, dur, needName, moodName) {
+export function toPlan(p, x, dur, needName, moodName, base) {
   const c = x.c, b = c.beats.map(([t, s], i) => `${t}–${c.beats[i + 1]?.[0] ?? dur} 秒：${s}`);
-  return [`产品：${p.name}`, `只说一件事：${p.point}`, `卖点类型：${needName}；情绪：${moodName}`, "", `手法：${c.name}（参考 ${c.brand}《${c.work}》的手法，不参考画面）`, `为什么是它：${x.why}`, "", `画面：竖版 4:5，${dur} 秒，${c.look}，主体换成${p.name}，主色 ${p.a}`, "分镜：", ...b, `片尾：出现产品名“${p.name}”`, "", `做的时候守住：${c.take}`, `避开：${c.avoid}`, "不要出现其他品牌的标志、水印、可辨认的真人。"].join("\n");
+  return [`产品：${p.name}`, `只说一件事：${p.point}`, `卖点类型：${needName}；情绪：${moodName}`, "", `手法：${c.name}（参考 ${c.brand}《${c.work}》的手法，不参考画面）`, `为什么是它：${x.why}`, "", `画面：竖版 4:5，${dur} 秒，${c.look}，主体换成${p.name}，主色 ${p.a}`, "分镜：", ...b, `片尾：出现产品名“${p.name}”`, "", ...(base ? [`情绪底色：${base.name}（${base.sense}）`, ...Object.entries(base.formula).map(([k, v]) => `- ${k}：${v}`), ""] : []), `做的时候守住：${c.take}`, `避开：${c.avoid}`, "不要出现其他品牌的标志、水印、可辨认的真人。"].join("\n");
+}
+
+// 情绪提示词：一种情绪的完整配方
+export function toMoodPrompt(m) {
+  return [`情绪：${m.name}。看的人应该感到：${m.sense}。`, "", ...Object.entries(m.formula).map(([k, v]) => `${k}：${v}。`), "", `艺术参照：${m.art}。取它的方法，不临摹具体作品。`, `避免：${m.over}`, "画面里不要出现品牌标志、水印和文字。"].join("\n");
+}
+
+// 情绪弧线：三种情绪接成一支片子
+export function toArcPrompt(a, by) {
+  return [`品类：${a.cat}`, `情绪弧线：${a.steps.map(i => by[i].name).join(" → ")}`, `为什么这样走：${a.why}`, "", ...a.steps.flatMap((id, i) => [`第 ${i + 1} 段，${by[id].name}：${by[id].sense}`, `  ${Object.entries(by[id].formula).map(([k, v]) => k + "，" + v).join("；")}`]), "", "段与段之间慢慢化开，不要硬切；声音先变，画面后变。"].join("\n");
 }
