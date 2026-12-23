@@ -1,0 +1,48 @@
+[
+ {"id":"vw","brand":"大众","work":"Think Small","year":"1959","recipe":"small",
+  "headline":"把车缩小，信任反而变大",
+  "facts":[
+   {"t":"DDB 为甲壳虫做的平面广告，美术指导 Helmut Krone，文案 Julian Koenig。","s":"https://en.wikipedia.org/wiki/Think_Small","n":"Wikipedia"},
+   {"t":"版面大部分是空白，车很小，说明文字集中在页面底部。","s":"https://www.wikipedia.org/wiki/Think_Small","n":"Wikipedia"},
+   {"t":"Krone 自己说，版式并不新：三分之二图、三分之一文，中间夹标题。新的是把它用在汽车上。","s":"https://www.fontsinuse.com/uses/1976/volkswagen-of-america-ads-1960-68","n":"Fonts In Use"}],
+  "read":"空白在这里不是优雅，是语气。所有同行都在喊的时候，压低声音的人显得更可信。",
+  "take":"主体占画面不到两成，标题只说一句反常识的短话，正文负责把道理讲完。",
+  "avoid":"只学留白、不学文案。没有那句话，空白就只是空。"},
+ {"id":"muji","brand":"无印良品","work":"地平线","year":"2003","recipe":"quiet",
+  "headline":"不描述产品，只留出位置",
+  "facts":[
+   {"t":"原研哉担任艺术指导，画面里只有大地、地平线和人。","s":"https://www.muji.com/kr/flagship/huaihai755/archive/hara.html","n":"MUJI"},
+   {"t":"团队去了玻利维亚盐湖和蒙古草原，由摄影师藤井保拍摄。","s":"https://www.imprintlab.com/?p=135","n":"Imprint Lab"},
+   {"t":"原研哉把广告比作一只空的容器，由观看的人放入自己的想法。","s":"https://issuu.com/ediman3d/docs/graphic_design_theory/12","n":"Graphic Design Theory"}],
+  "read":"大众的空白在衬托一个东西，这里的空白就是内容本身。低反差让视线没有落点，人只好停下来。",
+  "take":"一条地平线，一个极小的主体，天地颜色接近到快要融在一起，光要软。",
+  "avoid":"往里加卖点。加到第二句，容器就满了。"},
+ {"id":"nike","brand":"耐克","work":"So Win","year":"2025","recipe":"hard",
+  "headline":"拿掉颜色，只剩力气",
+  "facts":[
+   {"t":"耐克 27 年来第一支超级碗广告。","s":"https://www.dandad.org/work/d-ad-awards-archive/you-cant-win-so-win","n":"D&AD"},
+   {"t":"主角是改变各自项目的女运动员。Wieden+Kennedy 波特兰创意，Kim Gehrig 执导。","s":"https://www.adweek.com/brand-marketing/super-bowl-instant-replay-nike-made-the-best-big-game-ad-of-the-year/","n":"Adweek"},
+   {"t":"全片 60 秒黑白，在一堆彩色的超级碗广告里很容易认出来。","s":"https://www.mediashower.com/blog/?p=23271","n":"Media Shower"}],
+  "read":"黑白首先是一次避让：别人都是彩色，它就成了唯一。硬光和颗粒再把皮肤、汗、布料推到眼前。",
+  "take":"去掉颜色，侧面硬光，主体大到出画，标题两到四个字，字和主体一样重。",
+  "avoid":"四平八稳的构图。力气来自被切掉的那部分。"},
+ {"id":"hermes","brand":"爱马仕","work":"Venture Beyond 官网插画","year":"2026","recipe":"hand",
+  "headline":"让人看见手，就看见了工艺",
+  "facts":[
+   {"t":"2026 年 1 月换上法国插画师 Linda Merad 手绘的海洋主题官网。","s":"https://domusweb.it/en/news/2026/01/07/herms-new-website.html","n":"Domus"},
+   {"t":"画风接近石版印刷，画中元素和产品互相嬉戏。","s":"https://www.domusweb.it/en/news/2026/01/07/herms-new-website.amp.html","n":"Domus"},
+   {"t":"一共 12 幅，分别对应网站的主要栏目。","s":"https://lustermagazine.com/?p=114688","n":"Luster"},
+   {"t":"之后由另一位艺术家 Sarah Martinon 接手，换人不换路线。","s":"https://www.nssmag.com/en/fashion/46500/hermes-artist-website-illustration-ai","n":"nss magazine"}],
+  "read":"在到处都是光滑渲染图的时候，不完美成了稀缺品。产品不摆拍，而是住进一个故事里。",
+  "take":"限定三到四个颜色，线条带抖动，色块和线稿故意错开一点，让主体在画里做一件事。",
+  "avoid":"套一个手绘滤镜。没有情节的手绘只是纹理。"},
+ {"id":"apple","brand":"苹果","work":"Shot on iPhone","year":"2015 至今","recipe":"dusk",
+  "headline":"结果就是证据，不用再解释",
+  "facts":[
+   {"t":"2015 年初为 iPhone 6 的相机推出，把用户照片放上户外广告牌。","s":"https://muse.jhu.edu/article/797069","n":"Project MUSE"},
+   {"t":"由 TBWA\\Media Arts Lab 制作，2025 年获戛纳创意实效全场大奖。","s":"https://www.macrumors.com/2025/06/19/apples-shot-on-iphone-campaign-wins-award/","n":"MacRumors"},
+   {"t":"文案和品牌露出都压到最低，所以能在全球反复使用。","s":"https://thebrandhopper.com/case-studies/a-case-study-on-apples-shot-on-iphone-brand-campaign/?nonamp=1","n":"The Brand Hopper"}],
+  "read":"它本质是产品演示，只是把演示过程藏了起来。画面越好，那行小字越有力。",
+  "take":"整幅出血的实景，低角度逆光拉出层次，文字缩到角落，只交代一件事。",
+  "avoid":"画面不够强时用这一招。小字会显得心虚。"}
+]

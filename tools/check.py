@@ -1,0 +1,19 @@
+"""检查案例和配方：字段齐全、旋钮不越界、案例指向的配方存在。"""
+import json, pathlib, re, sys
+D = pathlib.Path(__file__).resolve().parent.parent / "docs" / "data"
+R, C = (json.loads((D / f).read_text("utf-8")) for f in ("recipes.json", "cases.json"))
+LIM = dict(size=(.06, 1.3), x=(0, 1), y=(.1, .9), horizon=(.1, .95), az=(-180, 180), el=(4, 85))
+KNOBS = "size x y horizon az el soft fill contrast melt pool glow land sat grain ink".split()
+bad = []
+for r in R:
+    for k in KNOBS:
+        lo, hi = LIM.get(k, (0, 1)); v = r["knob"].get(k)
+        if v is None or not lo <= v <= hi: bad.append(f"配方 {r['id']}: {k}={v}，应在 {lo} 到 {hi}")
+    bad += [f"配方 {r['id']}: 颜色 {k}={v} 格式不对" for k, v in r["color"].items() if not re.fullmatch(r"#[0-9a-fA-F]{6}", v)]
+ids = {r["id"] for r in R}; cids = {c["id"] for c in C}
+for c in C:
+    if c["recipe"] not in ids: bad.append(f"案例 {c['id']}: 找不到配方 {c['recipe']}")
+    if not c["facts"] or any(not f["s"].startswith("https://") for f in c["facts"]): bad.append(f"案例 {c['id']}: 有事实缺来源")
+    bad += [f"案例 {c['id']}: 缺 {k}" for k in ("headline", "read", "take", "avoid") if not c.get(k)]
+bad += [f"配方 {r['id']}: 来源案例 {r['from']} 不存在" for r in R if r["from"] not in cids]
+print("\n".join(bad) or f"通过：{len(C)} 个案例，{len(R)} 套配方"); sys.exit(bool(bad))

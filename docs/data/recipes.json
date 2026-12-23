@@ -1,0 +1,52 @@
+[
+ {
+  "id": "quiet",
+  "name": "空寂",
+  "feel": "安静、辽阔、等人走进来",
+  "from": "muji",
+  "page": {"bg": "#cfd6d2", "ink": "#1f2927", "dim": "#4c5a56", "line": "#a9b5b0", "mode": "light"},
+  "color": {"sky": "#c3cdca", "low": "#e9ebe6", "ground": "#dcded8", "a": "#b9b27a", "b": "#a98f62", "light": "#fff6e6", "ink": "#2b3230"},
+  "knob": {"size": 0.13, "x": 0.5, "y": 0.36, "horizon": 0.5, "az": -70, "el": 28, "soft": 0.7, "fill": 0.55, "contrast": 0.08, "melt": 0.85, "pool": 0, "glow": 0, "land": 0, "sat": 0.7, "grain": 0.12, "ink": 0},
+  "type": {"title": "剩下的，留给你。", "body": "", "font": "serif", "size": 3.6, "weight": 400, "x": 50, "y": 82, "align": "center", "color": "#2b3230", "body_size": 2.6}
+ },
+ {
+  "id": "small",
+  "name": "小声",
+  "feel": "诚实、机智、不急着推销",
+  "from": "vw",
+  "page": {"bg": "#ffffff", "ink": "#111111", "dim": "#555555", "line": "#d5d5d5", "mode": "light"},
+  "color": {"sky": "#fbfbfa", "low": "#fbfbfa", "ground": "#fbfbfa", "a": "#c7b23c", "b": "#b3702d", "light": "#ffffff", "ink": "#111111"},
+  "knob": {"size": 0.17, "x": 0.7, "y": 0.62, "horizon": 0.9, "az": -48, "el": 48, "soft": 0.45, "fill": 0.6, "contrast": 0.15, "melt": 1, "pool": 0, "glow": 0, "land": 0, "sat": 0.95, "grain": 0.05, "ink": 0},
+  "type": {"title": "今天没有大新闻。", "body": "只是这一个，我们多做了三遍。\n第一遍不够好，第二遍也不够。\n第三遍就是你看到的。", "font": "sans", "size": 6.4, "weight": 700, "x": 8, "y": 70, "align": "left", "color": "#111111", "body_size": 3.1}
+ },
+ {
+  "id": "hard",
+  "name": "硬光",
+  "feel": "紧绷、直接、不解释",
+  "from": "nike",
+  "page": {"bg": "#0c0c0c", "ink": "#f4f4f4", "dim": "#ababab", "line": "#3a3a3a", "mode": "dark"},
+  "color": {"sky": "#4a4a4a", "low": "#4a4a4a", "ground": "#3a3a3a", "a": "#d2cda0", "b": "#8f7d5a", "light": "#ffffff", "ink": "#000000"},
+  "knob": {"size": 0.92, "x": 0.66, "y": 0.52, "horizon": 0.6, "az": 60, "el": 28, "soft": 0.08, "fill": 0.08, "contrast": 0.4, "melt": 1, "pool": 0.8, "glow": 0, "land": 0, "sat": 0, "grain": 0.5, "ink": 0},
+  "type": {"title": "再来\n一次", "body": "", "font": "sans", "size": 19, "weight": 900, "x": 6, "y": 63, "align": "left", "color": "#ffffff", "body_size": 2.8}
+ },
+ {
+  "id": "hand",
+  "name": "手痕",
+  "feel": "有体温、天真、慢",
+  "from": "hermes",
+  "page": {"bg": "#f2b8b0", "ink": "#1c2560", "dim": "#434a7c", "line": "#d3909a", "mode": "light"},
+  "color": {"sky": "#f7d3c8", "low": "#f7d3c8", "ground": "#8fb9c9", "a": "#f0c23a", "b": "#e2603f", "light": "#ffffff", "ink": "#1c2560"},
+  "knob": {"size": 0.55, "x": 0.52, "y": 0.5, "horizon": 0.5, "az": -55, "el": 42, "soft": 0.6, "fill": 0.45, "contrast": 0.1, "melt": 0, "pool": 0, "glow": 0, "land": 0, "sat": 1, "grain": 0.18, "ink": 1},
+  "type": {"title": "慢慢漂，会到的", "body": "", "font": "hand", "size": 10.5, "weight": 400, "x": 50, "y": 7, "align": "center", "color": "#1c2560", "body_size": 3}
+ },
+ {
+  "id": "dusk",
+  "name": "实景",
+  "feel": "可信、壮阔、画面自己说话",
+  "from": "apple",
+  "page": {"bg": "#e9925a", "ink": "#2a0f16", "dim": "#5a2822", "line": "#c06d42", "mode": "light"},
+  "color": {"sky": "#5b5f8f", "low": "#ffb56b", "ground": "#9a5f48", "a": "#d8bd58", "b": "#c0532f", "light": "#ffd09a", "ink": "#2a0f16"},
+  "knob": {"size": 0.38, "x": 0.36, "y": 0.27, "horizon": 0.42, "az": 163, "el": 16, "soft": 0.3, "fill": 0.75, "contrast": 0.25, "melt": 0.25, "pool": 0, "glow": 0.9, "land": 0.75, "sat": 1, "grain": 0.1, "ink": 0},
+  "type": {"title": "傍晚六点四十，风停了。", "body": "", "font": "sans", "size": 3.3, "weight": 500, "x": 6, "y": 6, "align": "left", "color": "#ffffff", "body_size": 2.4}
+ }
+]
