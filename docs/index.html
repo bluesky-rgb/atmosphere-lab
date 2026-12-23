@@ -42,7 +42,7 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 .view[hidden]{display:none}
 .vh{grid-column:1/-1}
 </style></head><body>
-<nav aria-label="页面"><div><a href="#ads">广告</a><a href="#compare">对比</a><a href="#mood">情绪</a><a href="#craft">手法</a><a href="#rules">规律</a><a href="#film">做短片</a><a href="#make">配手法</a><a href="#tune">调海报</a></div></nav>
+<nav aria-label="页面"><div><a href="#ads">广告</a><a href="#compare">对比</a><a href="#product">产品</a><a href="#mood">情绪</a><a href="#craft">手法</a><a href="#rules">规律</a><a href="#film">做短片</a><a href="#make">配手法</a><a href="#tune">调海报</a></div></nav>
 
 <style>
 #ads{padding-top:clamp(12px,2vw,28px)}
@@ -108,6 +108,35 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 @media(min-width:900px){.dm{grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}.dm video{position:sticky;top:76px;max-height:calc(100vh - 100px);width:auto;max-width:100%}.cb{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 clamp(24px,5vw,72px);align-items:start}.cn{border-top:3px solid var(--ink)}}
 </style>
 <div class="view" data-view="compare" hidden><section class="band" id="cmp"><div class="in"><h2>放在一起看</h2><p class="lede">一支广告只能看出它好，几支摆在一起，才看得出为什么。点一行看那支广告。看完规律，我们照着做了三支示范片：<button class="go4" data-dm="松">《松》</button><button class="go4" data-dm="余">《余》</button><button class="go4" data-dm="焖">《焖》</button>。</p><div id="cmp-l"></div></div></section></div>
+
+<style>
+#prd{--bg:#ecebe9;--ink:#27303f;--dim:#565c68;--line:#c2bfbb;color-scheme:light}
+#prd h2 b{display:block;font-size:clamp(84px,16vw,176px);line-height:1;font-weight:900}#prd figure{margin:0}#prd img{display:block;width:100%;height:auto}
+.kd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:15px;line-height:1.5;margin:0 0 8px}.kd b{display:block;font-size:17px}.kd span{color:var(--dim);font-size:14px}
+.pf{display:grid;gap:26px;padding:clamp(34px,5vw,72px) 0}.pf video{display:block;width:min(100%,360px);aspect-ratio:9/16;background:#4d7396;margin:0 auto}.pf h3,.pk h3,.ps h3,.pn h3{font-size:clamp(24px,3vw,34px);line-height:1.3;font-weight:900;text-wrap:balance;margin:0 0 12px}
+.pf ol,.pn ul{list-style:none;margin:18px 0 0;padding:0}.pf li,.pn li{border-top:1px solid var(--line);padding:12px 0;line-height:1.65}.pf li b{display:block}
+.pk{display:grid;gap:18px;padding-bottom:clamp(34px,5vw,72px)}.pk dl{margin:0}.pk dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:10px 0}.pk dt{color:var(--dim)}.pk dd{margin:0;font-weight:700;text-align:right}
+.pg{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,320px);gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}.pg figure{scroll-snap-align:start}
+@media(min-width:900px){.pf{grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.pk .x{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}.kd{font-size:16px}}
+</style>
+<div class="view" data-view="product" hidden><section class="band" id="prd"><div class="in">
+<h2><b>解</b>一周七结，泡脚浴盐</h2>
+<p class="lede">没有真产品，就按真产品的要求自己造一个。品牌是虚构的。每颗盐压成一个绳结，放进热水，它自己松开。下面的数字是绳子交叉了几次，一天比一天少。</p>
+<figure><img src="media/jie/lineup.jpg" width="1600" height="393" alt="七颗浴盐从深蓝的七个交叉的结，一路变到杏色的圆圈"></figure>
+<div class="kd"><div><b>周一</b><span>七个</span></div><div><b>周二</b><span>六个</span></div><div><b>周三</b><span>五个</span></div><div><b>周四</b><span>四个</span></div><div><b>周五</b><span>三个</span></div><div><b>周六</b><span>一个</span></div><div><b>周日</b><span>没有结</span></div></div>
+<div class="pf"><video src="media/jie.mp4" poster="media/jie.jpg" controls playsinline preload="none"></video><div><h3>白天打的结，晚上泡开。</h3><p>前几支片子都在替产品找替身。这次倒过来：先让产品自己就会从紧到松，广告只要把它拍下来。</p><ol>
+<li><b>给谁</b>下班很晚、一个人住、没有浴缸，只有一只泡脚盆的人。</li>
+<li><b>卖什么</b>不卖功效，卖一个动作：把今天的结放进水里，看它松开。</li>
+<li><b>为什么是七种结</b>周一最难，一天少几个交叉。周六那个看着像结，其实一拉就开。周日只剩一个圈。</li>
+<li><b>片子怎么走</b>周一的结在水里慢慢松，七个交叉变三个，变一个，最后没有。水也从夜里的蓝变成杏色。</li></ol></div></div>
+<div class="pk"><figure><img src="media/jie/pack.jpg" width="1600" height="634" loading="lazy" alt="七格连成一条的包装盒，周一那格已经撕下来"></figure><div class="x"><div><h3>每天撕掉一格</h3><p>七格连成一条，中间是撕线，每格单独密封防潮。盒子一天天变短，撕到周日，只剩最后一个圈。</p></div><dl><div><dt>整条</dt><dd>49.6 × 6.2 × 2.4 厘米，可对折</dd></div><div><dt>净含量</dt><dd>7 颗，每颗 32 克</dd></div><div><dt>气味</dt><dd>姜、橘皮、雪松</dd></div><div><dt>定价</dt><dd>79 元</dd></div></dl></div></div>
+<div class="ps"><h3>七张海报，一天一张</h3><div class="pg" tabindex="0" role="region" aria-label="七张海报，可以左右滑动"><figure><img src="media/jie/p0.jpg" width="720" height="960" loading="lazy" alt="周一：没完没了。"></figure><figure><img src="media/jie/p1.jpg" width="720" height="960" loading="lazy" alt="周二：话说到一半。"></figure><figure><img src="media/jie/p2.jpg" width="720" height="960" loading="lazy" alt="周三：卡在中间。"></figure><figure><img src="media/jie/p3.jpg" width="720" height="960" loading="lazy" alt="周四：快看见头了。"></figure><figure><img src="media/jie/p4.jpg" width="720" height="960" loading="lazy" alt="周五：就差一下。"></figure><figure><img src="media/jie/p5.jpg" width="720" height="960" loading="lazy" alt="周六：看着像结，一拉就开。"></figure><figure><img src="media/jie/p6.jpg" width="720" height="960" loading="lazy" alt="周日：今天没有结。"></figure></div></div>
+<div class="pn" style="padding-top:clamp(34px,5vw,72px)"><h3>真要做，先过这几关</h3><ul>
+<li>最细的地方大约 8 毫米，压出来会不会断，要打样才知道。</li>
+<li>多久能化开还没有测。片子里的几秒是加快的，不能写成承诺。</li>
+<li>成分、备案和“解”这个名字能不能用，都要先查。</li>
+<li>79 元是照市面上同类产品估的，没有算过成本。</li></ul></div>
+</div></section></div>
 
 <div class="view" id="vm" data-view="mood" hidden>
 <section class="band" id="feel"><div class="in mh">
@@ -428,8 +457,8 @@ $("f-ex").onclick=async()=>{ const out=$("f-out"); if(rec1){rec1.cancel();return
 $("f-snd").onclick=()=>$("ms").click();
 
 /* 页面切换 */
-const VW=["ads","compare","mood","film","craft","make","tune","rules"];
-function route(v){ if(rec1)rec1.cancel(); if(!VW.includes(v))v=VW.includes(S.view)?S.view:"ads"; const ch=v!==S.view; S.view=v; document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+const VW=["ads","compare","product","mood","film","craft","make","tune","rules"];
+function route(v){ if(rec1)rec1.cancel(); if(!VW.includes(v))v=VW.includes(S.view)?S.view:"ads"; const ch=v!==S.view; S.view=v; if(ch)document.querySelectorAll("video").forEach(e=>e.pause()); document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   paintTheme(v==="ads"?aby[S.ad].page:v==="mood"?mby[S.mood].page:v==="film"?mby[S.film.steps[segAt(ft)]].page:v==="craft"?cas[S.id].page:v==="make"?{bg:"#141414",ink:"#fff",mode:"dark"}:v==="tune"?cas[S.rid].page:{bg:"#fff",ink:"#141414",mode:"light"}); if(ch)scrollTo({top:0,behavior:"instant"}); hum(); ambient(); fdraw(true); if(v==="ads")aface();else $("a-play").innerHTML=""; if(v==="film"){flui();fldraw(true)} if(v==="craft")frame(true); if(v==="make")mdraw(true); if(v==="tune")draw() }
 addEventListener("hashchange",()=>route(location.hash.slice(1))); const jump=v=>{if(location.hash!=="#"+v)location.hash=v;route(v)};
 
