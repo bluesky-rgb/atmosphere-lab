@@ -1,6 +1,6 @@
 // 情绪的声音：每种情绪一段无尽的合成声景，切换时交叉淡入淡出。
 // 各段响度校正，让切换时听感一致
-const LEVEL = { drop: 3, breath: .85, glass: 1.4, bowl: 2.4, string: .85, reverse: .95, choir: 1.15, piano: 2, fizz: 2.2, drone: .42, rain: 1, clap: 2.2 };
+const LEVEL = { drop: 3, breath: .85, glass: 1.4, bowl: 2.4, string: .85, reverse: .95, choir: 1.15, piano: 2, fizz: 2.2, drone: .42, rain: 1, clap: 2.2, qin: 2, box: 1.9, rush: .5, fire: 1.5, deep: .9, dawn: .9 };
 
 export function moodSynth(x, out) {
   const dest = x.createDynamicsCompressor(); dest.threshold.value = -14; dest.ratio.value = 5; dest.connect(out);
@@ -32,6 +32,12 @@ export function moodSynth(x, out) {
     fizz: s => { s.wash("highpass", 6000, .018, .3); s.every(.03, .16, () => s.hiss("bandpass", R(3000, 8500), .025, R(.05, .20))); s.every(1.6, 3.2, () => { const f = R(380, 800); s.tone(f, f * 2.1, .003, .07, .20); }); },
     drone: s => { s.pad([41.2, 55, 61.7, 82.4], "sawtooth", .13, 190, .06); s.wash("lowpass", 420, .30, .10, .8); s.wash("bandpass", 900, .05, .17, .9); },
     rain: s => { s.wash("highpass", 1500, .035, .09, .3); s.wash("lowpass", 500, .05); s.pad([164.8, 246.9, 329.6], "sine", .035, 800, .05); s.every(.05, .32, () => s.hiss("bandpass", R(1800, 5200), .03, R(.03, .12))); },
+    qin: s => { s.wash("lowpass", 420, .035, .06); const N = [98, 110, 130.8, 146.8, 164.8, 196, 220]; s.every(1.3, 4.2, () => { const f = pick(N), g = Math.random() < .4 ? 1.122 : 1; s.tone(f * g, f, .004, 3.4, .15, "triangle"); s.tone(f * 2 * g, f * 2, .003, 1.7, .05); s.tone(f * 3.01, f * 3, .002, .5, .025); s.hiss("bandpass", 1800, .02, .06); }); },
+    box: s => { s.pad([174.6, 261.6, 349.2], "sine", .022, 1400, .08); const N = [698.5, 784, 880, 1046.5, 1174.7, 1396.9]; s.every(.36, 1.1, () => { const f = pick(N); s.tone(f, f, .002, 1.3, .055); s.tone(f * 4.1, f * 4.1, .001, .18, .012); }); s.every(1.15, 1.15, () => { s.tone(66, 44, .006, .16, .15); s.tone(60, 40, .006, .18, .10, "sine", .27); }); },
+    rush: s => { s.pad([55, 82.4, 110], "sawtooth", .14, 420, .9); s.wash("bandpass", 900, .22, .55, .8, .8); s.every(.23, .23, () => s.tone(110, 55, .003, .09, .22, "triangle")); s.every(1.2, 2.6, () => s.hiss("bandpass", R(700, 2600), .55, .30)); },
+    fire: s => { s.pad([130.8, 196, 246.9], "sine", .035, 700, .07); s.wash("lowpass", 300, .09, .4, .4); s.every(.05, .5, () => s.hiss("bandpass", R(900, 3600), R(.01, .05), R(.05, .26))); },
+    deep: s => { s.pad([55, 82.4, 123.5], "sine", .10, 300, .05); s.wash("lowpass", 240, .20, .06, .7); s.every(4, 8, () => { const f = R(170, 300); s.tone(f, f * R(.6, 1.6), 1.2, 2.2, .07); }, 1); s.every(.7, 2.4, () => { const f = R(300, 700); s.tone(f, f * 1.6, .01, .12, .035); }); },
+    dawn: s => { s.pad([146.8, 220, 293.7, 440], "sine", .05, 1600, .055); s.pad([587.3, 880], "sine", .010, 3000, .08); s.wash("lowpass", 600, .03, .07); s.every(2.4, 6, () => { const f = R(2400, 3400); for (let i = 0; i < 3; i++) s.tone(f, f * 1.18, .01, .07, .022, "sine", i * .13); }, 1.5); },
     clap: s => { const N = [392, 440, 523.3, 587.3, 659.3, 784]; let i = 0; const beat = 1 / 1.05 / 2; s.every(beat, beat, () => { const b = i++ % 8; if (b % 2 === 0) s.tone(120, 48, .003, .16, .34); if (b % 4 === 2) { s.hiss("bandpass", 1500, .10, .5); s.hiss("bandpass", 1700, .08, .3, .018); } if (Math.random() < .8) { const f = pick(N); s.tone(f, f, .003, .28, .13); s.tone(f * 4, f * 4, .002, .06, .03); } }); }
   };
   return { set(name) { if (cur?.name === name) return; cur?.s.stop(); cur = null; if (!name || !B[name]) return; const s = group(); B[name](s); s.g.gain.setTargetAtTime(LEVEL[name], x.currentTime, .6); cur = { name, s }; } };

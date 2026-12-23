@@ -32,5 +32,7 @@ for m in X["moods"]:
     if not re.search(rf"^    {m['sound']}: s =>", SY, re.M): bad.append(f"情绪 {m['id']}: synth.js 里没有声音 {m['sound']}")
     if list(m["formula"]) != ["光", "色", "质", "动", "构图", "声"]: bad.append(f"情绪 {m['id']}: 配方不完整")
     if any(not f["s"].startswith("https://") for c in m["cases"] for f in c["facts"]) or not m["cases"]: bad.append(f"情绪 {m['id']}: 案例缺来源")
+bad += [f"弧线 {a['cat']}: 需要三种情绪和三句话" for a in X["arcs"] if len(a["steps"]) != 3 or len(a["lines"]) != 3 or not a["name"]]
+bad += [f"情绪 {m['id']}: 缺文字样式" for m in X["moods"] if m.get("type", {}).get("font") not in ("serif", "sans", "hand")]
 bad += [f"弧线 {a['cat']}: 有不存在的情绪" for a in X["arcs"] if set(a["steps"]) - mid]
 print("\n".join(bad) or f"通过：{len(C)} 个案例，{len(R)} 套配方，{len(X['moods'])} 种情绪，{len(X['arcs'])} 条弧线"); sys.exit(bool(bad))

@@ -44,7 +44,12 @@
    ],
    "use": "精华、面霜、身体乳、水果、饮料",
    "over": "水珠太多太圆，会变成塑料。",
-   "sound": "drop"
+   "sound": "drop",
+   "type": {
+    "font": "serif",
+    "color": "#4a1f16",
+    "light": false
+   }
   },
   {
    "id": "cream",
@@ -89,7 +94,12 @@
    ],
    "use": "面霜、甜品、母婴、家纺、内衣",
    "over": "褶皱太碎会显得脏。只留一个大的走向。",
-   "sound": "breath"
+   "sound": "breath",
+   "type": {
+    "font": "serif",
+    "color": "#4f2c20",
+    "light": false
+   }
   },
   {
    "id": "clear",
@@ -139,7 +149,12 @@
    ],
    "use": "精华、洁面、矿泉水、隐形眼镜、科技产品",
    "over": "只有蓝和白会变成药品。要留一点点暖的光。",
-   "sound": "glass"
+   "sound": "glass",
+   "type": {
+    "font": "sans",
+    "color": "#0b3a40",
+    "light": false
+   }
   },
   {
    "id": "still",
@@ -189,7 +204,114 @@
    ],
    "use": "护肤、茶、香、家具、酒店、冥想",
    "over": "什么都没有不等于静。要有一处很用力的细节。",
-   "sound": "bowl"
+   "sound": "bowl",
+   "type": {
+    "font": "serif",
+    "color": "#26241e",
+    "light": false,
+    "y": 0.49
+   }
+  },
+  {
+   "id": "ink",
+   "name": "诗意",
+   "axis": [-0.56, -0.38],
+   "page": {
+    "bg": "#e2dbca",
+    "ink": "#1f2224",
+    "mode": "light"
+   },
+   "sense": "话说到一半停住了，剩下的他自己懂",
+   "formula": {
+    "光": "没有光源，只有雾的浓和淡",
+    "色": "墨分五色，全画只有一点朱红",
+    "质": "湿的边缘，干的笔触，纸自己有纹理",
+    "动": "云在走，山不动，船慢得像没动",
+    "构图": "山压在远处，近处全空着",
+    "声": "古琴，一个音等下一个音"
+   },
+   "art": "宋代山水画",
+   "artwhy": "画家不画云，只把纸留白，看的人就看见了云。留出来的地方，是请观众自己走进去的。",
+   "cases": [
+    {
+     "cat": "金融公益",
+     "brand": "中国银联",
+     "work": "诗歌 POS 机",
+     "year": "2019",
+     "point": "付一块钱，打印出来的是一首诗",
+     "facts": [
+      {
+       "t": "上海陆家嘴地铁站里摆了 15 台会吐诗的 POS 机，诗是留守儿童写的。",
+       "n": "数英",
+       "s": "https://www.digitaling.com/projects/77888.html"
+      },
+      {
+       "t": "第一年装进机器的有 805 首诗，之后每年换一种形式继续做。",
+       "n": "数英",
+       "s": "https://www.digitaling.com/articles/833622.html"
+      }
+     ]
+    }
+   ],
+   "use": "茶、白酒、文旅、书、文具、公益",
+   "over": "毛笔字加祥云不等于东方。先学会空着。",
+   "sound": "qin",
+   "type": {
+    "font": "serif",
+    "color": "#1d2022",
+    "light": false,
+    "y": 0.18
+   }
+  },
+  {
+   "id": "relief",
+   "name": "释然",
+   "axis": [-0.3, -0.17],
+   "page": {
+    "bg": "#f8ecd8",
+    "ink": "#4a2c1c",
+    "mode": "light"
+   },
+   "sense": "把包放下，才发现肩膀一直是紧的",
+   "formula": {
+    "光": "均匀的晨光，没有影子",
+    "色": "杏色、米黄、天蓝，边界是化开的",
+    "质": "颜料一层层很薄，底下的颜色透上来",
+    "动": "几乎看不出在动，像呼吸",
+    "构图": "三块颜色，上重下轻慢慢调过来",
+    "声": "一个和弦慢慢张开，有鸟"
+   },
+   "art": "色域绘画",
+   "artwhy": "战后的画家去掉所有形象，只留下大块的颜色。人站在前面，不需要看懂，情绪自己会来。",
+   "cases": [
+    {
+     "cat": "内衣",
+     "brand": "内外 NEIWAI",
+     "work": "NO BODY IS NOBODY",
+     "year": "2020",
+     "point": "不再教人变好看",
+     "facts": [
+      {
+       "t": "请来六位年龄、身材完全不同的女性，由摄影师罗洋拍摄。",
+       "n": "数英",
+       "s": "https://www.digitaling.com/projects/102752.html"
+      },
+      {
+       "t": "镜头没有避开疤痕和赘肉，让她们说出和身体和解的过程。",
+       "n": "界面新闻",
+       "s": "https://www.jiemian.com/article/4078494.html"
+      }
+     ]
+    }
+   ],
+   "use": "内衣、护肤、心理服务、旅行、理财、床品",
+   "over": "什么问题都没有，就没有释然。先让人看见紧的那一刻。",
+   "sound": "dawn",
+   "type": {
+    "font": "serif",
+    "color": "#4a2c1c",
+    "light": false
+   }
   },
   {
    "id": "desire",
@@ -239,7 +361,12 @@
    ],
    "use": "香水、口红、酒、巧克力、内衣、跑车",
    "over": "给得太多。看清楚的那一刻，欲望就结束了。",
-   "sound": "string"
+   "sound": "string",
+   "type": {
+    "font": "serif",
+    "color": "#ffe6df",
+    "light": true
+   }
   },
   {
    "id": "dream",
@@ -289,57 +416,119 @@
    ],
    "use": "香水、夜间护肤、床品、游戏、旅行",
    "over": "怪东西堆太多。一幅画里只违反一条常识。",
-   "sound": "reverse"
+   "sound": "reverse",
+   "type": {
+    "font": "serif",
+    "color": "#3a2463",
+    "light": false,
+    "y": 0.8
+   }
   },
   {
-   "id": "noble",
-   "name": "华贵",
-   "axis": [0.22, 0.36],
+   "id": "abyss",
+   "name": "神秘",
+   "axis": [0.26, -0.74],
    "page": {
-    "bg": "#15204f",
-    "ink": "#f6dc9a",
+    "bg": "#070b26",
+    "ink": "#d9d4ff",
     "mode": "dark"
    },
-   "sense": "抬起头，脖子不自觉地伸直了",
+   "sense": "水越来越深，你却没有往回游",
    "formula": {
-    "光": "一束光缓慢扫过，每一小块依次亮起",
-    "色": "金为主，群青和绛红只做镶边",
-    "质": "小块、坚硬、角度各不相同",
-    "动": "物不动，光在动",
-    "构图": "中心对称，一圈圈向外",
-    "声": "钟和合唱，来自很高的地方"
+    "光": "没有外来的光，是它自己在发亮",
+    "色": "深蓝到黑，紫和青在边缘闪",
+    "质": "透明、柔软、说不清是花还是动物",
+    "动": "一收一放，像在呼吸",
+    "构图": "主体悬在中间，四周什么都没有",
+    "声": "很低的长音，远处有东西在叫"
    },
-   "art": "拜占庭金色马赛克",
-   "artwhy": "工匠故意把每一小块金箔玻璃贴得不平。人一走动，整面墙就跟着闪，像是活的。",
+   "art": "象征主义，雷东的梦",
+   "artwhy": "雷东画漂在半空的眼睛和海底的花。他说不清那是什么，正因为说不清，你才一直看。",
    "cases": [
     {
-     "cat": "珠宝",
-     "brand": "卡地亚",
-     "work": "L’Odyssée de Cartier",
-     "year": "2012",
-     "point": "把一百六十五年拍成一场远征",
+     "cat": "彩妆",
+     "brand": "资生堂",
+     "work": "The Party Bus",
+     "year": "2018",
+     "point": "让脸上的妆自己动起来",
      "facts": [
       {
-       "t": "一只钻石豹从橱窗里活过来，走遍世界。",
-       "n": "Shots",
-       "s": "https://shots.net/news/view/bruno-aveillanulls-l-odyssee-for-cartier-dazzles"
+       "t": "女主角落泪那一刻时间停住，脸上的彩妆活过来，在皮肤上起舞。",
+       "n": "LBB",
+       "s": "https://lbbonline.com/news/shiseidos-beautifully-ghoulish-romance-from-japan-takes-a-twist"
       },
       {
-       "t": "Bruno Aveillan 执导，三分半钟，做了两年。",
-       "n": "Campaign Asia",
-       "s": "https://www.campaignasia.com/Video/293521,cartier-launches-worldwide-short-film-recounting-its-history.aspx"
+       "t": "那段动画用了将近两千张定格拍摄。",
+       "n": "Arab Ad",
+       "s": "https://www.pressreader.com/bahrain/arabad/20181101/283961768621159"
       },
       {
-       "t": "导演说，片子的魔力在于真的和一头活豹合作。",
-       "n": "Interview",
-       "s": "https://www.interviewmagazine.com/fashion/world-travelers"
+       "t": "柳泽翔执导，拿下 Epica 影片类全场大奖。",
+       "n": "SoraNews24",
+       "s": "https://soranews24.com/2018/11/30/shiseido-japans-same-sex-kiss-ad-wins-gold-in-epica-advertising-awards/"
       }
      ]
     }
    ],
-   "use": "珠宝、腕表、白酒、礼盒、酒店",
-   "over": "满屏都金就廉价了。金需要黑来托。",
-   "sound": "choir"
+   "use": "彩妆、香水、游戏、酒吧、夜间护理",
+   "over": "全藏起来就没人看了。要有一处特别清楚。",
+   "sound": "deep",
+   "type": {
+    "font": "serif",
+    "color": "#e6e2ff",
+    "light": true,
+    "y": 0.84
+   }
+  },
+  {
+   "id": "flutter",
+   "name": "心动",
+   "axis": [0.14, 0.66],
+   "page": {
+    "bg": "#f7b9b9",
+    "ink": "#5a1230",
+    "mode": "light"
+   },
+   "sense": "他看过来的时候，你假装在看别处",
+   "formula": {
+    "光": "逆光，所有边缘都在发亮",
+    "色": "樱粉、桃、一点点嫩绿",
+    "质": "花瓣薄得透光，背景全化成光斑",
+    "动": "飘，转，忽快忽慢，跟着心跳",
+    "构图": "前景有东西挡着，像是偷看",
+    "声": "八音盒，下面藏着心跳"
+   },
+   "art": "洛可可绘画",
+   "artwhy": "十八世纪的画家爱画花园、秋千和飞起来的裙角。轻，是为了把“喜欢”画出来，又不说破。",
+   "cases": [
+    {
+     "cat": "零食",
+     "brand": "Extra 口香糖",
+     "work": "The Story of Sarah & Juan",
+     "year": "2015",
+     "point": "最小的东西，装下最大的事",
+     "facts": [
+      {
+       "t": "男孩把每次重要时刻的口香糖纸都画成小画，最后一张是求婚。",
+       "n": "MediaPost",
+       "s": "https://www.mediapost.com/publications/article/260064/new-extra-gums-story-of-sarah-and-juan-will-ma.html"
+      },
+      {
+       "t": "上线头 48 小时有 4000 万次观看，总计超过 1.1 亿。",
+       "n": "Love the Work",
+       "s": "https://www.lovethework.com/work-awards/campaigns/give-extra-get-extra-43653"
+      }
+     ]
+    }
+   ],
+   "use": "彩妆、甜品、花、饰品、节日礼物、交友",
+   "over": "只有粉色和花瓣会腻。要有一点不敢。",
+   "sound": "box",
+   "type": {
+    "font": "hand",
+    "color": "#7a1838",
+    "light": false
+   }
   },
   {
    "id": "memory",
@@ -403,7 +592,69 @@
    ],
    "use": "香氛、节日、老字号、相机、铁路、家乡食物",
    "over": "旧滤镜不等于怀念。要有一个只属于那时的细节。",
-   "sound": "piano"
+   "sound": "piano",
+   "type": {
+    "font": "serif",
+    "color": "#fff1da",
+    "light": true,
+    "y": 0.86
+   }
+  },
+  {
+   "id": "hearth",
+   "name": "温情",
+   "axis": [-0.2, 0.92],
+   "page": {
+    "bg": "#2b130a",
+    "ink": "#ffe2b8",
+    "mode": "dark"
+   },
+   "sense": "冬天进门，眼镜一下子起了雾",
+   "formula": {
+    "光": "火光，从下往上，照亮很小一圈",
+    "色": "琥珀、蜡黄、深棕",
+    "质": "蜡是半透明的，光从里面透出来",
+    "动": "火苗会晃，但不会灭",
+    "构图": "几个人靠得很近，外面是黑的",
+    "声": "木柴噼啪，有人在隔壁小声说话"
+   },
+   "art": "拉图尔的烛光画",
+   "artwhy": "他整幅画只点一支蜡烛，人脸从黑里慢慢显出来。光越小，靠在一起的人就越近。",
+   "cases": [
+    {
+     "cat": "保险",
+     "brand": "泰国人寿",
+     "work": "Unsung Hero",
+     "year": "2014",
+     "point": "拍一个什么也没得到的好人",
+     "facts": [
+      {
+       "t": "三分钟，跟着一个年轻人，看他每天做没人注意的小事。",
+       "n": "The Drum",
+       "s": "https://www.thedrum.com/news/2022/06/14/world-s-best-ads-ever-16-thai-life-pulls-heartstrings-with-unsung-hero"
+      },
+      {
+       "t": "奥美曼谷创意，Thanonchai Sornsriwichai 执导。",
+       "n": "The Drum",
+       "s": "https://www.thedrum.com/news/2022/06/14/world-s-best-ads-ever-16-thai-life-pulls-heartstrings-with-unsung-hero"
+      },
+      {
+       "t": "也有批评：当地媒体说，这类催泪广告让人感动，却没有真的改变什么。",
+       "n": "Chiang Mai Citylife",
+       "s": "https://www.chiangmaicitylife.com/citynews/features/thai-sob-story-ads-make-the-world-sniffle-not-change"
+      }
+     ]
+    }
+   ],
+   "use": "保险、母婴、家电、火锅、年货、养老",
+   "over": "催泪是捷径。要让人暖，不要让人哭完就忘。",
+   "sound": "fire",
+   "type": {
+    "font": "hand",
+    "color": "#ffe7c4",
+    "light": true,
+    "y": 0.13
+   }
   },
   {
    "id": "fresh",
@@ -448,107 +699,13 @@
    ],
    "use": "饮料、水果、牙膏、喷雾、防晒、运动",
    "over": "颜色全开会吵。让一个颜色当主角。",
-   "sound": "fizz"
-  },
-  {
-   "id": "awe",
-   "name": "敬畏",
-   "axis": [0.7, -0.42],
-   "page": {
-    "bg": "#2d323a",
-    "ink": "#f5e3b8",
-    "mode": "dark"
-   },
-   "sense": "忽然觉得自己很小，却不想走开",
-   "formula": {
-    "光": "光从风暴中间破开，逆着你来",
-    "色": "铅灰、焦褐，只有一处是金的",
-    "质": "厚重、翻滚、边界全是糊的",
-    "动": "巨大的东西缓慢地动",
-    "构图": "人或船极小，天和海占满",
-    "声": "持续的低鸣，没有旋律"
-   },
-   "art": "透纳的风暴海景",
-   "artwhy": "他把船画得几乎看不见，把光和水汽画满整张画布。恐惧和美，原来是同一种感觉。",
-   "cases": [
-    {
-     "cat": "啤酒",
-     "brand": "健力士",
-     "work": "Surfer",
-     "year": "1999",
-     "point": "把等一杯酒拍成等一道浪",
-     "facts": [
-      {
-       "t": "巨浪打来时，浪花变成了奔马，灵感来自 Walter Crane 1893 年的画《海神的马》。",
-       "n": "Creative Bloq",
-       "s": "https://www.creativebloq.com/creative-inspiration/advertising/best-guinness-adverts"
-      },
-      {
-       "t": "Jonathan Glazer 执导，在夏威夷拍了九天，黑白。",
-       "n": "Wikipedia",
-       "s": "https://en.wikipedia.org/wiki/Surfer_(advertisement)"
-      },
-      {
-       "t": "当时的调研结果并不好，团队凭直觉把它放了出去。",
-       "n": "Creative Salon",
-       "s": "https://creative.salon/articles/features/guinness-surfer-learnings-qotw"
-      }
-     ]
-    }
-   ],
-   "use": "烈酒、户外、汽车、手表、纪录片、公益",
-   "over": "只有大没有小。没有那只船，海就不大。",
-   "sound": "drone"
-  },
-  {
-   "id": "lonely",
-   "name": "孤独",
-   "axis": [-0.55, -0.72],
-   "page": {
-    "bg": "#0b1530",
-    "ink": "#ffd9a3",
-    "mode": "dark"
-   },
-   "sense": "末班车上，所有人都在看手机",
-   "formula": {
-    "光": "夜里只有一扇窗亮着",
-    "色": "深蓝压到底，留一点橘",
-    "质": "隔着玻璃，一切都失焦",
-    "动": "水珠往下滑，偶尔两颗碰到一起",
-    "构图": "看得见温暖，但在很远的地方",
-    "声": "雨声，和一个不肯结束的长音"
-   },
-   "art": "霍普的夜窗",
-   "artwhy": "他画深夜的餐馆和亮着灯的房间。灯越亮，人越孤单，因为你站在外面。",
-   "cases": [
-    {
-     "cat": "音乐",
-     "brand": "网易云音乐",
-     "work": "乐评专列",
-     "year": "2017",
-     "point": "把陌生人的心事印进地铁",
-     "facts": [
-      {
-       "t": "从点赞最高的 5000 条评论里筛选，印满杭州地铁 1 号线和江陵路站。",
-       "n": "数英",
-       "s": "https://www.digitaling.com/projects/21147.html"
-      },
-      {
-       "t": "36 氪说，它的秘密是把孤独感当成了靶子。",
-       "n": "36氪",
-       "s": "https://www.36kr.com/p/1721431212033"
-      },
-      {
-       "t": "地铁本来就是容易让人感到孤单和疲惫的地方，所以这些话正好落在这里。",
-       "n": "人人都是产品经理",
-       "s": "https://www.woshipm.com/operate/755126.html"
-      }
-     ]
-    }
-   ],
-   "use": "音乐、外卖、宠物、社交、便利店、保险",
-   "over": "只给孤独不给出口。那扇亮着的窗不能省。",
-   "sound": "rain"
+   "sound": "fizz",
+   "type": {
+    "font": "sans",
+    "color": "#3a2600",
+    "light": false,
+    "y": 0.86
+   }
   },
   {
    "id": "joy",
@@ -598,7 +755,236 @@
    ],
    "use": "饮料、玩具、节日、快时尚、零食",
    "over": "每一秒都高兴会累。先憋一下，再放开。",
-   "sound": "clap"
+   "sound": "clap",
+   "type": {
+    "font": "sans",
+    "color": "#141414",
+    "light": false,
+    "plate": "#fff6e0"
+   }
+  },
+  {
+   "id": "rush",
+   "name": "疾驰",
+   "axis": [0.92, -0.12],
+   "page": {
+    "bg": "#0b0d16",
+    "ink": "#ffe9dc",
+    "mode": "dark"
+   },
+   "sense": "背被座椅按住，嘴角却往上翘",
+   "formula": {
+    "光": "光被拉成线，全部从一个点冲出来",
+    "色": "黑底，红、白、蓝三种光",
+    "质": "没有实体，只有轨迹",
+    "动": "向你冲过来，永远不减速",
+    "构图": "所有线条指向同一个消失点",
+    "声": "引擎的低频，风从耳边擦过"
+   },
+   "art": "意大利未来主义",
+   "artwhy": "二十世纪初，一群画家不再画物体，改画速度本身：一只狗有二十条腿，一辆车只剩下线。",
+   "cases": [
+    {
+     "cat": "汽车",
+     "brand": "本田",
+     "work": "The Other Side",
+     "year": "2014",
+     "point": "按住一个键，看见另一个他",
+     "facts": [
+      {
+       "t": "观众按住 R 键，就在白天接孩子和夜里飙车两条故事线之间切换。",
+       "n": "W+K London",
+       "s": "https://wklondon.com/blog/page/355/"
+      },
+      {
+       "t": "两条线的镜头一一对应，切换时严丝合缝。",
+       "n": "Shots",
+       "s": "https://shots.net/news/view/85564-honda-the-other-side"
+      },
+      {
+       "t": "车型页面流量翻了一倍。",
+       "n": "Love the Work",
+       "s": "https://www.lovethework.com/work-awards/campaigns/the-other-side-238306"
+      }
+     ]
+    }
+   ],
+   "use": "汽车、运动、游戏、手机、能量饮料",
+   "over": "从头快到尾就没有快了。前面要先静三秒。",
+   "sound": "rush",
+   "type": {
+    "font": "sans",
+    "color": "#ffffff",
+    "light": true
+   }
+  },
+  {
+   "id": "awe",
+   "name": "敬畏",
+   "axis": [0.7, -0.42],
+   "page": {
+    "bg": "#2d323a",
+    "ink": "#f5e3b8",
+    "mode": "dark"
+   },
+   "sense": "忽然觉得自己很小，却不想走开",
+   "formula": {
+    "光": "光从风暴中间破开，逆着你来",
+    "色": "铅灰、焦褐，只有一处是金的",
+    "质": "厚重、翻滚、边界全是糊的",
+    "动": "巨大的东西缓慢地动",
+    "构图": "人或船极小，天和海占满",
+    "声": "持续的低鸣，没有旋律"
+   },
+   "art": "透纳的风暴海景",
+   "artwhy": "他把船画得几乎看不见，把光和水汽画满整张画布。恐惧和美，原来是同一种感觉。",
+   "cases": [
+    {
+     "cat": "啤酒",
+     "brand": "健力士",
+     "work": "Surfer",
+     "year": "1999",
+     "point": "把等一杯酒拍成等一道浪",
+     "facts": [
+      {
+       "t": "巨浪打来时，浪花变成了奔马，灵感来自 Walter Crane 1893 年的画《海神的马》。",
+       "n": "Creative Bloq",
+       "s": "https://www.creativebloq.com/creative-inspiration/advertising/best-guinness-adverts"
+      },
+      {
+       "t": "Jonathan Glazer 执导，在夏威夷拍了九天，黑白。",
+       "n": "Wikipedia",
+       "s": "https://en.wikipedia.org/wiki/Surfer_(advertisement)"
+      },
+      {
+       "t": "当时的调研结果并不好，团队凭直觉把它放了出去。",
+       "n": "Creative Salon",
+       "s": "https://creative.salon/articles/features/guinness-surfer-learnings-qotw"
+      }
+     ]
+    }
+   ],
+   "use": "烈酒、户外、汽车、手表、纪录片、公益",
+   "over": "只有大没有小。没有那只船，海就不大。",
+   "sound": "drone",
+   "type": {
+    "font": "serif",
+    "color": "#fff6e2",
+    "light": true,
+    "y": 0.8
+   }
+  },
+  {
+   "id": "noble",
+   "name": "华贵",
+   "axis": [0.22, 0.36],
+   "page": {
+    "bg": "#15204f",
+    "ink": "#f6dc9a",
+    "mode": "dark"
+   },
+   "sense": "抬起头，脖子不自觉地伸直了",
+   "formula": {
+    "光": "一束光缓慢扫过，每一小块依次亮起",
+    "色": "金为主，群青和绛红只做镶边",
+    "质": "小块、坚硬、角度各不相同",
+    "动": "物不动，光在动",
+    "构图": "中心对称，一圈圈向外",
+    "声": "钟和合唱，来自很高的地方"
+   },
+   "art": "拜占庭金色马赛克",
+   "artwhy": "工匠故意把每一小块金箔玻璃贴得不平。人一走动，整面墙就跟着闪，像是活的。",
+   "cases": [
+    {
+     "cat": "珠宝",
+     "brand": "卡地亚",
+     "work": "L’Odyssée de Cartier",
+     "year": "2012",
+     "point": "把一百六十五年拍成一场远征",
+     "facts": [
+      {
+       "t": "一只钻石豹从橱窗里活过来，走遍世界。",
+       "n": "Shots",
+       "s": "https://shots.net/news/view/bruno-aveillanulls-l-odyssee-for-cartier-dazzles"
+      },
+      {
+       "t": "Bruno Aveillan 执导，三分半钟，做了两年。",
+       "n": "Campaign Asia",
+       "s": "https://www.campaignasia.com/Video/293521,cartier-launches-worldwide-short-film-recounting-its-history.aspx"
+      },
+      {
+       "t": "导演说，片子的魔力在于真的和一头活豹合作。",
+       "n": "Interview",
+       "s": "https://www.interviewmagazine.com/fashion/world-travelers"
+      }
+     ]
+    }
+   ],
+   "use": "珠宝、腕表、白酒、礼盒、酒店",
+   "over": "满屏都金就廉价了。金需要黑来托。",
+   "sound": "choir",
+   "type": {
+    "font": "serif",
+    "color": "#fff2cf",
+    "light": true,
+    "y": 0.82
+   }
+  },
+  {
+   "id": "lonely",
+   "name": "孤独",
+   "axis": [-0.55, -0.72],
+   "page": {
+    "bg": "#0b1530",
+    "ink": "#ffd9a3",
+    "mode": "dark"
+   },
+   "sense": "末班车上，所有人都在看手机",
+   "formula": {
+    "光": "夜里只有一扇窗亮着",
+    "色": "深蓝压到底，留一点橘",
+    "质": "隔着玻璃，一切都失焦",
+    "动": "水珠往下滑，偶尔两颗碰到一起",
+    "构图": "看得见温暖，但在很远的地方",
+    "声": "雨声，和一个不肯结束的长音"
+   },
+   "art": "霍普的夜窗",
+   "artwhy": "他画深夜的餐馆和亮着灯的房间。灯越亮，人越孤单，因为你站在外面。",
+   "cases": [
+    {
+     "cat": "音乐",
+     "brand": "网易云音乐",
+     "work": "乐评专列",
+     "year": "2017",
+     "point": "把陌生人的心事印进地铁",
+     "facts": [
+      {
+       "t": "从点赞最高的 5000 条评论里筛选，印满杭州地铁 1 号线和江陵路站。",
+       "n": "数英",
+       "s": "https://www.digitaling.com/projects/21147.html"
+      },
+      {
+       "t": "36 氪说，它的秘密是把孤独感当成了靶子。",
+       "n": "36氪",
+       "s": "https://www.36kr.com/p/1721431212033"
+      },
+      {
+       "t": "地铁本来就是容易让人感到孤单和疲惫的地方，所以这些话正好落在这里。",
+       "n": "人人都是产品经理",
+       "s": "https://www.woshipm.com/operate/755126.html"
+      }
+     ]
+    }
+   ],
+   "use": "音乐、外卖、宠物、社交、便利店、保险",
+   "over": "只给孤独不给出口。那扇亮着的窗不能省。",
+   "sound": "rain",
+   "type": {
+    "font": "serif",
+    "color": "#ffeacb",
+    "light": true,
+    "y": 0.6
+   }
   }
  ],
  "arcs": [
@@ -609,7 +995,28 @@
     "dew",
     "clear"
    ],
+   "lines": [
+    "今天也辛苦了",
+    "先让皮肤喝口水",
+    "明早见"
+   ],
+   "name": "晚安水",
    "why": "先承认疲惫，再给触感，最后才给效果。跳过第一步，后面就只剩广告腔。"
+  },
+  {
+   "cat": "彩妆",
+   "steps": [
+    "abyss",
+    "flutter",
+    "joy"
+   ],
+   "lines": [
+    "镜子里那个人",
+    "今天有点不一样",
+    "出门"
+   ],
+   "name": "第三个吻",
+   "why": "妆不是盖住谁，是放出谁。从看不清，到敢让人看。"
   },
   {
    "cat": "香水",
@@ -618,6 +1025,12 @@
     "desire",
     "dream"
    ],
+   "lines": [
+    "先别说话",
+    "靠近一点",
+    "天亮之前都算数"
+   ],
+   "name": "未眠",
    "why": "气味拍不出来，只能拍它把人带去哪里。先安静，欲望才听得见。"
   },
   {
@@ -627,7 +1040,28 @@
     "noble",
     "memory"
    ],
+   "lines": [
+    "想了很久",
+    "终于戴上",
+    "以后留给她"
+   ],
+   "name": "长相守",
    "why": "想要、拥有、留给下一个人。最后一步让价格变成了意义。"
+  },
+  {
+   "cat": "内衣服饰",
+   "steps": [
+    "cream",
+    "relief",
+    "joy"
+   ],
+   "lines": [
+    "别再吸气了",
+    "这样就很好",
+    "穿着它去跳舞"
+   ],
+   "name": "松一点",
+   "why": "先舒服，再放下，最后才是好看。顺序反过来就成了要求。"
   },
   {
    "cat": "食品饮料",
@@ -636,7 +1070,28 @@
     "cream",
     "joy"
    ],
+   "lines": [
+    "先听声音",
+    "再慢慢化开",
+    "叫上所有人"
+   ],
+   "name": "开饭了",
    "why": "先叫醒眼睛，再骗过舌头，最后让人想和谁一起吃。"
+  },
+  {
+   "cat": "茶",
+   "steps": [
+    "ink",
+    "still",
+    "relief"
+   ],
+   "lines": [
+    "水开了",
+    "等它慢慢沉下去",
+    "心里也清了"
+   ],
+   "name": "山间一壶",
+   "why": "茶卖的是等。片子敢慢，味道才出得来。"
   },
   {
    "cat": "酒",
@@ -645,6 +1100,12 @@
     "still",
     "desire"
    ],
+   "lines": [
+    "翻过今天这座山",
+    "坐下来",
+    "第一口"
+   ],
+   "name": "归山",
    "why": "先把世界放大，再把杯子放在面前。中间那段安静是给第一口留的。"
   },
   {
@@ -652,8 +1113,14 @@
    "steps": [
     "lonely",
     "memory",
-    "cream"
+    "hearth"
    ],
+   "lines": [
+    "这么晚了",
+    "钥匙转动的声音",
+    "有人给你留了灯"
+   ],
+   "name": "留灯",
    "why": "卖的不是沙发，是推开门那一刻有人开着灯。"
   },
   {
@@ -661,9 +1128,30 @@
    "steps": [
     "memory",
     "awe",
-    "joy"
+    "flutter"
    ],
+   "lines": [
+    "上次见面是去年",
+    "穿过一千公里",
+    "你站在出站口"
+   ],
+   "name": "下一站",
    "why": "从想念出发，经过很大的风景，到达一个人面前。"
+  },
+  {
+   "cat": "汽车",
+   "steps": [
+    "still",
+    "rush",
+    "relief"
+   ],
+   "lines": [
+    "先安静三秒",
+    "然后",
+    "开到没有人的地方"
+   ],
+   "name": "远山 01",
+   "why": "快要靠静来衬。最后停在没人的地方，人才知道为什么要快。"
   },
   {
    "cat": "科技",
@@ -672,7 +1160,43 @@
     "clear",
     "joy"
    ],
+   "lines": [
+    "以前做不到",
+    "现在很简单",
+    "轮到你了"
+   ],
+   "name": "一触",
    "why": "先让人觉得不可能，再让它变得简单，最后变成自己的。"
+  },
+  {
+   "cat": "保险",
+   "steps": [
+    "lonely",
+    "hearth",
+    "relief"
+   ],
+   "lines": [
+    "有些担心说不出口",
+    "有人替你记着",
+    "放心出门"
+   ],
+   "name": "安心计划",
+   "why": "不吓人。先说出那点担心，再把它接过去。"
+  },
+  {
+   "cat": "公益",
+   "steps": [
+    "lonely",
+    "ink",
+    "hearth"
+   ],
+   "lines": [
+    "山那边有个孩子",
+    "他写了一首诗",
+    "你来读给他听"
+   ],
+   "name": "一元一首诗",
+   "why": "不卖惨，先让人看见才华。伸手的那一步留给观众。"
   }
  ]
 }

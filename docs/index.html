@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>氛围实验室</title>
-<meta name="claude:search" content="情绪与艺术的商业创意库。12 种情绪各有一幅会动的画面和一段合成声音：润泽、柔软、清透、静定、欲念、梦游、华贵、怀念、鲜活、敬畏、孤独、欢喜，拆成光、色、质、动、构图、声，附艺术来源和护肤、香水、珠宝、食品等广告案例，并能按品类播放情绪弧线。另有 13 种广告手法动画、按卖点生成预演片、调海报。也可以叫情绪板、mood library、creative direction playground。">
+<meta name="claude:search" content="情绪与艺术的商业创意库。18 种情绪各有一幅会动的画面和一段合成声音，如润泽、诗意、欲念、神秘、温情、疾驰、敬畏、孤独，拆成光、色、质、动、构图、声，附艺术来源和护肤、香水、珠宝、食品等广告案例，并能把三种情绪接成 15 秒短片，配字、放产品照片、导出视频。另有 13 种广告手法动画、按卖点配手法、调海报。也可以叫情绪板、mood library、creative direction playground。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@400&display=swap">
@@ -41,7 +41,7 @@ nav a{flex:none;text-decoration:none;min-height:46px;display:flex;align-items:ce
 nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 .view[hidden]{display:none}
 </style></head><body>
-<nav aria-label="页面"><div><a href="#mood">情绪</a><a href="#craft">手法</a><a href="#make">试产品</a><a href="#tune">调海报</a><a href="#rules">规律</a></div></nav>
+<nav aria-label="页面"><div><a href="#mood">情绪</a><a href="#film">做短片</a><a href="#craft">手法</a><a href="#make">配手法</a><a href="#tune">调海报</a><a href="#rules">规律</a></div></nav>
 
 <style>
 #vm .band{transition:background-color .9s,color .9s}
@@ -50,7 +50,7 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 #mc{cursor:pointer}
 .mctl{display:grid;gap:0;margin-top:8px}.mctl .row{margin-bottom:2px}
 .mctl label{display:grid;grid-template-columns:3em minmax(0,1fr);gap:12px;align-items:center;min-height:44px}
-.mp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;align-content:start}
+.mp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px;align-content:start}
 .mp button{padding:0;border:0;background:none!important;color:inherit!important;min-height:0;line-height:1.4}
 .mp canvas{width:100%;aspect-ratio:1;display:block;background:var(--line)}
 .mp span{display:block;padding-top:5px}.mp button[aria-pressed=true]{font-weight:900}.mp button[aria-pressed=true] canvas{outline:3px solid var(--ink);outline-offset:2px}
@@ -102,12 +102,44 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 @media(min-width:900px){.aw{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 </style>
 <section class="band" id="arc"><div class="in aw">
- <div><h2>一支广告是三种情绪接起来的</h2><p class="lede">选一个品类，看它从哪里出发，在哪里停下。点播放，上面的画面和声音会一段段化过去。</p>
+ <div><h2>一支广告是三种情绪接起来的</h2><p class="lede">选一个品类，看它从哪里出发，在哪里停下。三段画面和声音会慢慢化过去。</p>
   <div class="ac" id="ac" role="group" aria-label="选择品类"></div><div class="st" id="st"></div><p style="margin-top:14px;font-weight:700" id="ar-why"></p>
-  <div class="row" style="margin-top:14px"><button id="ar-play">播放这条弧线</button><button id="ar-cp">复制弧线方案</button></div></div>
+  <div class="row" style="margin-top:14px"><button id="ar-film">用它做短片</button><button id="ar-play">只看情绪</button><button id="ar-cp">复制弧线方案</button></div></div>
  <div><h2>情绪地图</h2><p class="lede" style="margin-bottom:16px">离得近的可以慢慢过渡，离得远的用来制造落差。</p><div class="map" id="map"><i style="left:8px;top:50%">平静</i><i style="right:8px;top:50%">激动</i><i style="left:50%;top:4px;margin-left:6px">暖</i><i style="left:50%;bottom:4px;margin-left:6px">冷</i></div></div>
 </div><div class="in"><p class="lede" style="font-size:14px;margin-top:28px;max-width:52em">一项覆盖 30 个国家、4598 人的研究发现，颜色引起的情绪联想在各国之间高度相似，但仍有地区差异。所以这里的配方可以当起点，换一个市场要重新试。<a href="https://www.psychologicalscience.org/journals/psychological-science/0956797620948810/" target="_blank" rel="noopener">Psychological Science，2020</a>。配方和弧线是我们的创作判断，还没有用观众测试验证。画面和声音全部由代码生成。</p></div></section>
 </main>
+
+<style>
+.fl{display:grid;gap:22px clamp(24px,5vw,64px)}
+#fbox{position:relative;margin:auto;overflow:hidden;background:var(--line)}
+#fc{display:block;width:100%;height:auto;cursor:pointer}
+.fr{display:grid;gap:18px;align-content:start}
+.fr label>span,.fr .lb{display:block;font-size:14px;color:var(--dim);margin-bottom:4px}
+.fr input[type=text]{width:100%;height:48px;border:1.5px solid var(--ink);background:none;color:inherit;font:inherit;padding:0 12px;border-radius:0}
+.sg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sg canvas{width:64px;height:80px;display:block;background:var(--line);grid-row:1/3}
+.sg select{font:inherit;font-weight:700;font-size:18px;color:inherit;background:var(--bg);border:0;min-height:40px;padding:0;width:100%;border-radius:0}
+.sg select option{color:#141414;background:#fff}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 button{padding:0 13px}
+.up{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--ink);padding:0 16px;cursor:pointer}.up:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+#f-out video{display:block;max-width:100%;max-height:70vh;margin-top:12px}
+#f-ex{font-weight:700}
+@media(min-width:900px){.fl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fstage{position:sticky;top:60px;align-self:start}}
+</style>
+<div class="view" data-view="film" hidden>
+<section class="band" id="film"><div class="in"><h2 style="font-size:clamp(28px,4.4vw,44px)">做一支情绪短片</h2><p class="lede">选品类，改三句话，放上产品照片。15 秒，有画面，有声音，可以导出视频。</p>
+<div class="fl" style="margin-top:18px">
+ <div class="fstage"><div id="fbox"><canvas id="fc" role="img" aria-label="短片预览，点一下暂停或继续"></canvas></div>
+  <div class="ctl" style="width:100%"><button id="f-pp">暂停</button><input type="range" id="f-sc" min="0" max="15" step=".01" value="0" aria-label="短片进度"><output id="f-tm"></output></div>
+  <div class="row" style="margin-top:6px"><button id="f-snd" aria-pressed="false">打开声音</button><button id="f-ex">导出视频</button><button id="f-cp">复制短片方案</button></div><div id="f-out" role="status"></div></div>
+ <div class="fr"><div><span class="lb">品类</span><div class="chips2" id="f-cat"></div></div>
+  <label><span>产品名</span><input type="text" id="f-name" maxlength="16" autocomplete="off"></label>
+  <div id="f-seg"></div>
+  <div><span class="lb">产品照片，只在你的设备上处理，不会上传</span><div class="row"><label class="up">选照片<input type="file" id="f-img" accept="image/*"></label><button id="f-noimg" hidden>去掉照片</button><label class="row" style="gap:6px;min-height:44px"><input type="checkbox" id="f-cut" checked style="width:20px;height:20px;accent-color:var(--ink)">去掉纯色背景</label></div><p id="f-msg" style="font-size:14px" role="status"></p></div>
+  <div><span class="lb">画幅</span><div class="chips2" id="f-ra"></div></div>
+ </div></div></div></section></div>
+
 <div class="view" data-view="craft" hidden>
 
 <style>
@@ -255,7 +287,8 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 <script type="module">
 import {createEngine,KNOBS,SUBJECTS} from "./engine.js";
 import {createMotion,DUR,STILL,HITS,shade} from "./motion.js";
-import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt} from "./prompt.js";
+import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js";
+import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js";
 import {createMoods} from "./mood.js";
 import {moodSynth} from "./synth.js";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
@@ -264,7 +297,7 @@ const [R,C,FIT,MD]=await Promise.all([get("./data/recipes.json"),get("./data/cas
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
-let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0},view:"mood",mood:"dew",warm:0,deep:.5,pace:1,arc:0};
+let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0},view:"mood",mood:"dew",warm:0,deep:.5,pace:1,arc:0,film:null};
 
 /* 情绪 */
 const MO=createMoods(), mc=$("mc"); let fT=20,fplay=!calm,fvis=false,fq=1,fslow=0,run=null,SY=null; new IntersectionObserver(e=>fvis=e[0].isIntersecting).observe(mc);
@@ -273,7 +306,7 @@ function fdraw(still){ if(!MO||!mc.clientWidth)return; const w=fw(),h=Math.round
 function fstep(dt){ if(!fplay)return; if(dt>.036){if(++fslow>10&&fq>.35){fq-=.13;fslow=0}}else fslow=Math.max(0,fslow-.25); fT+=dt*S.pace;
   if(run){ run.t+=dt; const L=6.5,X=2; if(run.t>L-X){ const n=MD.arcs[S.arc].steps[(run.i+1)%3]; if(run.next!==n){run.next=n;hum(n)} const u=(run.t-L+X)/X; run.mixing=Math.min(1,u*u*(3-2*u)); if(run.t>=L){run.i=(run.i+1)%3;run.t=0;run.mixing=0;run.next=null;feel(MD.arcs[S.arc].steps[run.i],true)} } }
   fdraw() }
-function hum(id){ if(AU?.x.state!=="running"){return} SY??=moodSynth(AU.x,AU.x.destination); SY.set(S.view==="mood"&&fplay?mby[id||S.mood].sound:null) }
+function hum(id){ if(AU?.x.state!=="running"){return} SY??=moodSynth(AU.x,AU.bus); SY.set(S.view==="mood"&&fplay?mby[id||S.mood].sound:S.view==="film"&&fpl?mby[S.film.steps[segAt(Math.min(LEN-.01,ft+.5))]].sound:null) }
 function paintTheme(p){ const s=document.documentElement.style; s.setProperty("--bg",p.bg); s.setProperty("--ink",p.ink); s.colorScheme=p.mode }
 function feel(id,keep){ S.mood=id; if(!keep)run=null; const m=mby[id]; if(S.view==="mood")paintTheme(m.page); $("m-title").textContent=m.name; $("m-sense").textContent=m.sense+"。"; $("m-art").textContent=m.art; $("m-artwhy").textContent=m.artwhy; $("m-use").textContent=m.use; $("m-over").textContent=m.over;
   $("m-form").innerHTML=Object.entries(m.formula).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
@@ -288,13 +321,41 @@ $("map").insertAdjacentHTML("beforeend",ML.map(m=>`<button data-id="${m.id}" sty
 $("ac").innerHTML=MD.arcs.map((a,i)=>`<button data-i="${i}">${a.cat}</button>`).join("");
 const TH={}; function arcs(){ const a=MD.arcs[S.arc]; $("ac").querySelectorAll("button").forEach((b,i)=>press(b,i===S.arc)); $("st").innerHTML=a.steps.map(id=>`<button data-id="${id}"><canvas></canvas><b>${mby[id].name}</b><small>${esc(mby[id].sense)}</small></button>`).join(""); $("ar-why").textContent=a.why; a.steps.forEach((id,i)=>{const c=$("st").querySelectorAll("canvas")[i];if(TH[id]){c.width=TH[id].width;c.height=TH[id].height;c.getContext("2d").drawImage(TH[id],0,0)}}) }
 $("ac").onclick=e=>{const b=e.target.closest("button");if(b){S.arc=+b.dataset.i;arcs()}}; $("st").onclick=e=>{const b=e.target.closest("button");if(b){feel(b.dataset.id);fgo(true);scrollTo({top:0})}};
+$("ar-film").onclick=()=>{S.film=fromArc(S.arc);ft=0;fsg=-1;flui();jump("film");flgo(true)};
 $("ar-play").onclick=()=>{run={i:0,t:0,mixing:0,next:null};feel(MD.arcs[S.arc].steps[0],true);fgo(true);scrollTo({top:0})};
-function mthumbs(){ const L=[...ML],go=()=>{const m=L.shift();if(!m||!MO){arcs();window.__ready=1;return} const c=TH[m.id]=document.createElement("canvas");try{MO.draw(c,m.id,20,240,300)}catch(e){console.error(e)} const k=document.querySelector(`#mp [data-id="${m.id}"] canvas`);k.width=k.height=200;k.getContext("2d").drawImage(c,0,30,240,240,0,0,200,200);setTimeout(go,40)};go() }
+function mthumbs(){ const L=[...ML],go=()=>{const m=L.shift();if(!m||!MO){arcs();flth();window.__ready=1;return} const c=TH[m.id]=document.createElement("canvas");try{MO.draw(c,m.id,20,240,300)}catch(e){console.error(e)} const k=document.querySelector(`#mp [data-id="${m.id}"] canvas`);k.width=k.height=200;k.getContext("2d").drawImage(c,0,30,240,240,0,0,200,200);setTimeout(go,40)};go() }
+
+/* 短片 */
+const fc=$("fc"); let ft=0,fpl=!calm,flv=false,flq=1,fls=0,fimg=null,ffile=null,rec1=null,RK=null; new IntersectionObserver(e=>flv=e[0].isIntersecting).observe(fc);
+const fromArc=i=>{const a=MD.arcs[i];return{cat:i,steps:[...a.steps],lines:[...a.lines],name:a.name,ratio:S.film?.ratio||"9:16"}};
+const flw=()=>{const r=RATIOS[S.film.ratio],w=rec1?.w||Math.min(r<1?1100:720,Math.round(fc.clientWidth*Math.min(devicePixelRatio||1,2)))||360;return Math.round(w/2)*2};
+function fldraw(still){ if(!MO||!S.film||(!fc.clientWidth&&!rec1))return; drawFilm(fc,MO,mby,{...S.film,name:S.film.name.trim()||" ",img:fimg},Math.min(ft,LEN-.001),flw(),RATIOS[S.film.ratio],{quality:still?1:flq}) }
+let fsg=-1; function flhud(){ $("f-sc").value=ft; $("f-tm").textContent=ft.toFixed(1)+" / "+LEN+" 秒"; const g=segAt(Math.min(LEN-.01,ft+.5)); if(g!==fsg){fsg=g;fltheme();hum()} }
+const fltheme=()=>{if(S.view==="film")paintTheme(mby[S.film.steps[Math.max(0,segAt(ft))]].page)};
+function flstep(dt){ if(!fpl)return; if(dt>.036){if(++fls>(rec1?6:10)&&flq>(rec1?.55:.4)){flq-=.12;fls=0}}else fls=Math.max(0,fls-.25); const t0=ft; ft+=dt; if(t0<11.3&&ft>=11.3&&AU?.on)AU.P.bell(); if(ft>=LEN){ if(rec1){ft=LEN-.001;fldraw();rec1.done();fpl=false;return} ft=0 } fldraw(); flhud() }
+const flgo=v=>{fpl=v;$("f-pp").textContent=v?"暂停":"播放";hum();if(!v)fldraw(true)};
+$("f-pp").onclick=fc.onclick=()=>{if(!rec1)flgo(!fpl)}; $("f-sc").oninput=e=>{if(rec1)return;flgo(false);ft=+e.target.value;fldraw(true);flhud()};
+function flui(){ const f=S.film,r=RATIOS[f.ratio]; $("fbox").style.width=`min(100%, calc(${r>1?"62vh":"70vh"} / ${r}))`; fc.style.aspectRatio=1/r; $("f-name").value=f.name; $("f-cat").querySelectorAll("button").forEach((b,i)=>press(b,i===f.cat)); $("f-ra").querySelectorAll("button").forEach(b=>press(b,b.textContent===f.ratio));
+  $("f-seg").innerHTML=f.steps.map((id,i)=>`<div class="sg"><canvas></canvas><select id="f-m${i}" data-i="${i}" aria-label="第 ${i+1} 段情绪">${ML.map(m=>`<option value="${m.id}"${m.id===id?" selected":""}>${m.name}</option>`).join("")}</select><input type="text" id="f-l${i}" data-i="${i}" maxlength="28" aria-label="第 ${i+1} 段文字" value="${esc(f.lines[i])}"></div>`).join(""); flth() }
+function flth(){ S.film.steps.forEach((id,i)=>{const c=$("f-seg").querySelectorAll("canvas")[i];if(c&&TH[id]){c.width=128;c.height=160;c.getContext("2d").drawImage(TH[id],0,0,128,160)}}) }
+$("f-cat").innerHTML=MD.arcs.map((a,i)=>`<button data-i="${i}">${a.cat}</button>`).join(""); $("f-cat").onclick=e=>{const b=e.target.closest("button");if(b&&!rec1){S.film=fromArc(+b.dataset.i);ft=0;fsg=-1;flui();flgo(true);flhud()}};
+$("f-ra").innerHTML=Object.keys(RATIOS).map(k=>`<button>${k}</button>`).join(""); $("f-ra").onclick=e=>{const b=e.target.closest("button");if(b&&!rec1){S.film.ratio=b.textContent;flui();fldraw(true)}};
+$("f-seg").addEventListener("input",e=>{const i=e.target.dataset.i;if(i===undefined||rec1)return;if(e.target.tagName==="SELECT"){S.film.steps[i]=e.target.value;S.film.cat=-1;ft=i*SEG+.01;fsg=-1;flth();$("f-cat").querySelectorAll("button").forEach(b=>press(b,false));flgo(true);flhud()}else{S.film.lines[i]=e.target.value;if(!fpl)fldraw(true)}});
+$("f-name").oninput=e=>{S.film.name=e.target.value;if(!fpl)fldraw(true)};
+async function product(){ if(!ffile)return; $("f-msg").textContent="正在处理照片"; try{ const p=await loadProduct(ffile,$("f-cut").checked); fimg=p.img; $("f-noimg").hidden=false; $("f-msg").textContent=!$("f-cut").checked||p.removed?"照片会在最后一段出现。":"背景不是纯色，没有去掉。白底图或透明 PNG 效果最好。"; ft=2*SEG+3; flgo(false); flhud() }catch{ $("f-msg").textContent="这张照片打不开，换 JPG 或 PNG 试试。" } }
+$("f-img").onchange=e=>{ffile=e.target.files[0]||null;e.target.value="";product()}; $("f-cut").onchange=product; $("f-noimg").onclick=()=>{fimg=ffile=null;$("f-noimg").hidden=true;$("f-msg").textContent="";fldraw(true)};
+const inApp=/claude/.test(location.hostname);
+$("f-ex").onclick=async()=>{ const out=$("f-out"); if(rec1){rec1.cancel();return} if(inApp){out.innerHTML='这个窗口里不能下载。请到<a href="https://bluesky-rgb.github.io/atmosphere-lab/#film" target="_blank" rel="noopener">公开网页</a>导出，内容要重新填一次。';return}
+  const type=videoType(); if(!type||!fc.captureStream){out.textContent="这个浏览器不能录制视频，请换最新版的 Chrome 或 Safari。";return}
+  try{ if(!AU)AU=audio(); AU.on=true; await AU.x.resume(); sbtn(); const r=RATIOS[S.film.ratio]; ft=0; fsg=-1; flq=1; rec1={w:r<1?1280:r===1?900:720}; const tap=AU.x.createMediaStreamDestination(); AU.bus.connect(tap); fldraw(); const st=fc.captureStream(30); tap.stream.getAudioTracks().forEach(t=>st.addTrack(t)); const mr=new MediaRecorder(st,{mimeType:type,videoBitsPerSecond:9e6}),parts=[]; let keep=true; const end=()=>{if(mr.state!=="inactive")mr.stop()}; rec1.done=()=>{rec1.done=()=>{};fpl=false;setTimeout(end,350)}; rec1.cancel=()=>{keep=false;end()};
+    mr.ondataavailable=e=>e.data.size&&parts.push(e.data); mr.onstop=()=>{ AU.bus.disconnect(tap); st.getTracks().forEach(t=>t.stop()); rec1=null; $("f-ex").textContent="导出视频"; flgo(false); if(!keep){out.textContent="已取消导出。";return} const b=new Blob(parts,{type:type.split(";")[0]}),u=URL.createObjectURL(b),x=type.includes("mp4")?"mp4":"webm"; RK&&URL.revokeObjectURL(RK); RK=u; const nm=(S.film.name.trim()||"短片").replace(/[^\p{L}\p{N} _-]/gu,""); out.innerHTML=`<video controls playsinline src="${u}"></video><p style="margin-top:8px"><a href="${u}" download="${esc(nm)}.${x}">下载 ${x.toUpperCase()} 视频</a>，约 ${(b.size/1e6).toFixed(1)} MB</p>` };
+    mr.start(500); $("f-ex").textContent="取消导出"; out.textContent="正在录制，需要 15 秒，请不要切换页面。"; fpl=true; hum() }catch(e){ rec1=null; $("f-ex").textContent="导出视频"; out.textContent="导出没有成功，请刷新后再试。" } };
+$("f-snd").onclick=()=>$("ms").click();
 
 /* 页面切换 */
-const VW=["mood","craft","make","tune","rules"];
-function route(v){ if(!VW.includes(v))v=VW.includes(S.view)?S.view:"mood"; const ch=v!==S.view; S.view=v; document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  paintTheme(v==="mood"?mby[S.mood].page:v==="craft"?cas[S.id].page:v==="make"?{bg:"#141414",ink:"#fff",mode:"dark"}:v==="tune"?cas[S.rid].page:{bg:"#fff",ink:"#141414",mode:"light"}); if(ch)scrollTo({top:0,behavior:"instant"}); hum(); ambient(); fdraw(true); if(v==="craft")frame(true); if(v==="make")mdraw(true); if(v==="tune")draw() }
+const VW=["mood","film","craft","make","tune","rules"];
+function route(v){ if(rec1)rec1.cancel(); if(!VW.includes(v))v=VW.includes(S.view)?S.view:"mood"; const ch=v!==S.view; S.view=v; document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  paintTheme(v==="mood"?mby[S.mood].page:v==="film"?mby[S.film.steps[segAt(ft)]].page:v==="craft"?cas[S.id].page:v==="make"?{bg:"#141414",ink:"#fff",mode:"dark"}:v==="tune"?cas[S.rid].page:{bg:"#fff",ink:"#141414",mode:"light"}); if(ch)scrollTo({top:0,behavior:"instant"}); hum(); ambient(); fdraw(true); if(v==="film"){flui();fldraw(true)} if(v==="craft")frame(true); if(v==="make")mdraw(true); if(v==="tune")draw() }
 addEventListener("hashchange",()=>route(location.hash.slice(1))); const jump=v=>{if(location.hash!=="#"+v)location.hash=v;route(v)};
 
 /* 播放器 */
@@ -303,7 +364,7 @@ const size=()=>Math.min(860,Math.round(cv.clientWidth*Math.min(devicePixelRatio|
 const frame=still=>mo&&mo.draw(cv,S.id,Math.min(S.t,DUR[S.id]-.001),size(),S.sub,{quality:still?1:q,level:AU?.level});
 let beat=-1;
 function hud(){ const d=DUR[S.id]; $("scrub").value=S.t; $("tm").textContent=S.t.toFixed(1)+" / "+d+" 秒"; const b=cas[S.id].beats.findLastIndex(x=>x[0]<=S.t+.01); if(b!==beat){beat=b;[...$("c-b").children].forEach((l,i)=>l.classList.toggle("on",i===b))} }
-function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.1,(now-last)/1000); last=now; if(document.hidden)return; if(fvis){fstep(dt);return} if(mvis&&!vis)mstep(dt); if(!S.play||!vis||document.hidden||!mo)return;
+function loop(now){ requestAnimationFrame(loop); const dt=Math.min(rec1?.6:.1,(now-last)/1000); last=now; if(document.hidden)return; if(rec1||flv){flstep(dt);return} if(fvis){fstep(dt);return} if(mvis&&!vis)mstep(dt); if(!S.play||!vis||document.hidden||!mo)return;
   if(dt>.034){if(++slowN>12&&q>.4){q-=.12;slowN=0}}else slowN=Math.max(0,slowN-.25);
   const t0=S.t; S.t+=dt*(S.slow?.25:1); hits(t0,S.t); if(S.t>=DUR[S.id]){ if(S.auto){const i=C.findIndex(c=>c.id===S.id);pick(C[(i+1)%C.length].id);return} S.t=0 } frame(); hud(); }
 function toggle(v){ S.play=v; $("pp").textContent=v?"暂停":"播放"; if(!v)frame(true) }
@@ -352,7 +413,7 @@ $("m-eg").innerHTML=EG.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join
 $("m-see").onclick=()=>{mplay=true;$("m-ways").scrollIntoView()}; $("m-ref").onclick=e=>{e.preventDefault();pick(W3[S.m.way].c.id);toggle(true);jump("craft")};
 
 /* 声音：全部实时合成 */
-function audio(){ const x=new (window.AudioContext||window.webkitAudioContext)(), out=x.createGain(); out.gain.value=.5; out.connect(x.destination);
+function audio(){ const x=new (window.AudioContext||window.webkitAudioContext)(), out=x.createGain(); const bus=x.createGain(); bus.connect(x.destination); out.gain.value=.5; out.connect(bus);
   const nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   const env=(g,a,d,v)=>{const t=x.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0004,t+a+d)};
   const tone=(f0,f1,d,v,type="sine")=>{const o=x.createOscillator(),g=x.createGain(),t=x.currentTime;o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);env(g,.004,d,v);o.connect(g).connect(out);o.start();o.stop(t+d+.1)};
@@ -360,10 +421,10 @@ function audio(){ const x=new (window.AudioContext||window.webkitAudioContext)()
   const P={thump:()=>tone(150,45,.28,.9),boom:()=>{tone(95,30,1.1,1);noise(400,80,.5,.4)},tick:()=>noise(3200,2400,.05,.5,2),pop:()=>{const f=320+Math.random()*700;tone(f,f*1.7,.09,.16)},clack:()=>{noise(1500,900,.06,.9,3);tone(420,260,.08,.3,"triangle")},whoosh:()=>noise(300,2200,.34,.5),bell:()=>[880,1320,1760].forEach((f,i)=>tone(f,f*.998,1.3-i*.3,.22-i*.05)),hum:()=>{tone(110,220,2.2,.16,"triangle");noise(600,3800,1.9,.12,3)}};
   const amb=x.createGain(),an=x.createAnalyser(),wind=x.createBufferSource(),lp=x.createBiquadFilter(),lfo=x.createOscillator(),lg=x.createGain(); amb.gain.value=0; an.fftSize=256; wind.buffer=nb; wind.loop=true; lp.type="lowpass"; lp.frequency.value=520; lfo.frequency.value=.13; lg.gain.value=280; lfo.connect(lg).connect(lp.frequency); wind.connect(lp).connect(amb); amb.connect(an); amb.connect(out); wind.start(); lfo.start();
   const bird=()=>{ if(amb.gain.value>.05&&S.play){const f=2300+Math.random()*1700,t=x.currentTime; for(let i=0;i<2+Math.random()*4;i++){const o=x.createOscillator(),g=x.createGain(),s=t+i*.13;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*(1.2+Math.random()*.3),s+.07);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.35,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.1);o.connect(g).connect(amb);o.start(s);o.stop(s+.12)}} setTimeout(bird,700+Math.random()*1900)}; bird();
-  const bins=new Uint8Array(128); return {x,P,amb,an,bins}; }
+  const bins=new Uint8Array(128); return {x,P,amb,an,bins,bus}; }
 function ambient(){ if(!AU)return; const on=AU.x.state==="running"&&S.id==="sound"&&S.view==="craft"; AU.amb.gain.setTargetAtTime(on?.7:0,AU.x.currentTime,.3); AU.level=on?a=>{ if(a<.6)AU.an.getByteFrequencyData(AU.bins); const i=Math.round(2+a*14); return .12+1.1*Math.max(AU.bins[i],AU.bins[i+18]||0)/255 }:undefined }
 function hits(a,b,id=S.id){ if(AU?.x.state!=="running")return; for(const[t,k]of HITS[id]||[])if(t>=a&&t<b)AU.P[k]() }
-const sbtn=()=>{const on=!!AU?.on;press($("snd"),on);press($("ms"),on);$("ms").textContent=on?"关掉声音":"打开声音"};
+const sbtn=()=>{const on=!!AU?.on;press($("snd"),on);for(const k of["ms","f-snd"]){press($(k),on);$(k).textContent=on?"关掉声音":"打开声音"}};
 $("snd").onclick=$("ms").onclick=async e=>{ const b=e.currentTarget; try{ if(!AU)AU=audio(); AU.on=!AU.on; if(AU.on)await AU.x.resume(); else await AU.x.suspend(); sbtn(); ambient(); hum() }catch{b.textContent="声音打不开"} };
 
 /* 调参 */
@@ -384,14 +445,15 @@ $("reset").onclick=()=>choose(S.rid);
 const subs=()=>document.querySelectorAll(".subs button").forEach(b=>press(b,+b.dataset.s===S.sub));
 document.querySelectorAll(".subs").forEach(el=>{el.innerHTML=SUBJECTS.map(s=>`<button data-s="${s.id}">${s.name}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;S.sub=+b.dataset.s;subs();text();frame(true);draw();setTimeout(thumbs,120)}});
 const copy=(b,f)=>b.onclick=async()=>{const t=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(f());b.textContent="已复制"}catch{b.textContent="没复制上"}setTimeout(()=>b.textContent=t,1600)};
-copy($("m-copy"),()=>{const x=W3[S.m.way];return toPlan(brand(),x,DUR[x.c.id],FIT.needs.find(n=>n.id===S.m.need).name,FIT.moods.find(n=>n.id===S.m.mood).name,mby[FIT.moods.find(n=>n.id===S.m.mood).base])}); copy($("m-cp"),()=>toMoodPrompt(mby[S.mood])); copy($("ar-cp"),()=>toArcPrompt(MD.arcs[S.arc],mby)); copy($("cv"),()=>toVideoPrompt(cas[S.id],SUBJECTS[S.sub].name,DUR[S.id])); copy($("cp"),()=>$("out").textContent); copy($("cj"),()=>JSON.stringify({...S.cur,subject:SUBJECTS[S.sub].name},null,1));
-let lw=innerWidth; addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;frame(true);draw(true);fdraw(true)}});
+copy($("m-copy"),()=>{const x=W3[S.m.way];return toPlan(brand(),x,DUR[x.c.id],FIT.needs.find(n=>n.id===S.m.need).name,FIT.moods.find(n=>n.id===S.m.mood).name,mby[FIT.moods.find(n=>n.id===S.m.mood).base])}); copy($("m-cp"),()=>toMoodPrompt(mby[S.mood])); copy($("f-cp"),()=>toFilmPlan(S.film,mby,S.film.ratio)); copy($("ar-cp"),()=>toArcPrompt(MD.arcs[S.arc],mby)); copy($("cv"),()=>toVideoPrompt(cas[S.id],SUBJECTS[S.sub].name,DUR[S.id])); copy($("cp"),()=>$("out").textContent); copy($("cj"),()=>JSON.stringify({...S.cur,subject:SUBJECTS[S.sub].name},null,1));
+let lw=innerWidth; addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;frame(true);draw(true);fdraw(true);fldraw(true)}});
 
-function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); if(!mby[S.mood])S.mood="dew"; for(const k of["warm","deep","pace"])$("a-"+k).value=S[k]; feel(S.mood); arcs(); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true); $("mpz").textContent=fplay?"暂停":"播放"; route(location.hash.slice(1));
+function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); if(S.film&&!S.film.steps?.every(i=>mby[i]))S.film=null; if(!MD.arcs[S.arc])S.arc=0; if(!mby[S.mood])S.mood="dew"; for(const k of["warm","deep","pace"])$("a-"+k).value=S[k]; S.film??=fromArc(0); feel(S.mood); arcs(); flui(); $("f-pp").textContent=fpl?"暂停":"播放"; flhud(); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true); $("mpz").textContent=fplay?"暂停":"播放"; route(location.hash.slice(1));
   if(!eng||!MO)document.querySelectorAll(".poster").forEach(p=>p.insertAdjacentHTML("beforeend",'<div style="inset:40% 8% auto;font-size:16px;color:var(--ink)">这个浏览器没有开启 WebGL2，画面无法渲染。换用较新的浏览器即可看到。</div>'));
   requestAnimationFrame(t=>{last=t;loop(t)}); setTimeout(mthumbs,60); setTimeout(thumbs,2500);
-  const all=[...new Set("剩下的，留给你。今天没有大新闻。只是这一个，我们多做了三遍。第一遍不够好，第二遍也不够。第三遍就是你看到的。再来一次慢慢漂会到傍晚六点四十风停了亮看只很近远转说废话梨杯茶瓶香拍全退步还是差就把耳朵凑")].join("");
+  const all=[...new Set("剩下的，留给你。今天没有大新闻。只是这一个，我们多做了三遍。第一遍不够好，第二遍也不够。第三遍就是你看到的。再来一次慢慢漂会到傍晚六点四十风停了亮看只很近远转说废话梨杯茶瓶香拍全退步还是差就把耳朵凑"+ML.map(m=>m.name).join("")+MD.arcs.flatMap(a=>[a.name,...a.lines]).join(""))].join("");
   Promise.all(['900 40px "Noto Sans SC"','700 40px "Noto Sans SC"','500 40px "Noto Sans SC"','400 40px "Noto Sans SC"','400 40px "Noto Serif SC"','400 40px "Long Cang"'].map(f=>document.fonts.load(f,all))).then(()=>{if(!S.play)frame(true);thumbs();board()},()=>{}); }
 window.__set=(id,t)=>{pick(id,t);toggle(false)}; window.__feel=(id,t)=>{feel(id);fgo(false);fT=t;fdraw(true)}; window.__mk=(o,t)=>{Object.assign(S.m,o);mfill();mk(true);mplay=false;mt=t;mdraw(true);return W3.map(x=>x.c.id)};
-const hot=window.claude?.hot; hot?.snapshot?.(()=>S); hot?.ready?hot.ready(start):start(hot?.data);
+const hot=window.claude?.hot; hot?.snapshot?.(()=>S);
+window.__film=(i,t,ra)=>{S.film=fromArc(i);if(ra)S.film.ratio=ra;fsg=-1;ft=t;flui();flgo(false);flhud()}; hot?.ready?hot.ready(start):start(hot?.data);
 </script></body></html>

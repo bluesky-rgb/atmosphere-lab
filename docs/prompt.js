@@ -69,3 +69,9 @@ export function toMoodPrompt(m) {
 export function toArcPrompt(a, by) {
   return [`品类：${a.cat}`, `情绪弧线：${a.steps.map(i => by[i].name).join(" → ")}`, `为什么这样走：${a.why}`, "", ...a.steps.flatMap((id, i) => [`第 ${i + 1} 段，${by[id].name}：${by[id].sense}`, `  ${Object.entries(by[id].formula).map(([k, v]) => k + "，" + v).join("；")}`]), "", "段与段之间慢慢化开，不要硬切；声音先变，画面后变。"].join("\n");
 }
+
+// 短片方案：可以直接交给剪辑或视频模型
+export function toFilmPlan(f, by, ratio, seg = 5) {
+  const n = ["开头", "转折", "收尾"];
+  return [`情绪短片，${seg * 3} 秒，${ratio}，产品：${f.name}`, `情绪走向：${f.steps.map(i => by[i].name).join(" → ")}`, "", ...f.steps.flatMap((id, i) => [`${i * seg}–${(i + 1) * seg} 秒，${n[i]}，${by[id].name}`, `  感觉：${by[id].sense}`, `  文字：${f.lines[i] || "无"}${i === 2 ? `，配产品名“${f.name}”` : ""}`, ...Object.entries(by[id].formula).map(([k, v]) => `  ${k}：${v}`), `  艺术参照：${by[id].art}`, `  避免：${by[id].over}`, ""]), "段与段之间用 1.4 秒慢慢化开，声音比画面早半秒变。产品只在最后一段出现。"].join("\n");
+}
