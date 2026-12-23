@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>氛围实验室</title>
-<meta name="claude:search" content="真实广告案例库，可直接看原片，拆解每支广告为什么打动人、可以学走什么，覆盖耐克、健力士、卡地亚、香奈儿、内外、中国银联、泰国人寿等。另有从中沉淀的情绪与手法：18 种情绪各有一幅会动的画面和一段合成声音，如润泽、诗意、欲念、神秘、温情、疾驰、敬畏、孤独，拆成光、色、质、动、构图、声，附艺术来源和护肤、香水、珠宝、食品等广告案例，并能把三种情绪接成 15 秒短片，配字、放产品照片、导出视频。另有 13 种广告手法动画、按卖点配手法、调海报。也可以叫情绪板、mood library、creative direction playground。">
+<meta name="claude:search" content="真实广告案例库，可直接看原片，拆解每支广告为什么打动人、可以学走什么，覆盖瑞幸、珀莱雅、华为、苹果、耐克、健力士、卡地亚、香奈儿、内外、中国银联、泰国人寿等。另有从中沉淀的情绪与手法：18 种情绪各有一幅会动的画面和一段合成声音，如润泽、诗意、欲念、神秘、温情、疾驰、敬畏、孤独，拆成光、色、质、动、构图、声，附艺术来源和护肤、香水、珠宝、食品等广告案例，并能把三种情绪接成 15 秒短片，配字、放产品照片、导出视频。另有 13 种广告手法动画、按卖点配手法、调海报。也可以叫情绪板、mood library、creative direction playground。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@400&display=swap">
@@ -302,6 +302,9 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 @media(min-width:1100px){.rules{grid-template-columns:1fr 1fr 1fr}}
 </style>
 <section class="band" id="rules"><div class="in"><h2>我们沉淀的是情绪，不是样式</h2><p class="lede">样式会过时，人的感觉不会。做任何一支片子，都按这个顺序想：先定让人感觉到什么，再定走一条什么弧线，然后选艺术语言，最后才是手法和工具。</p><h2 style="margin-top:clamp(36px,5vw,64px)">案例里反复出现的规律</h2><ul class="rules">
+<li><h3>把话让给别人说</h3><p>瑞幸让隔壁烧饼店的老板娘当主角，内外让她们自己讲身体。品牌退到背景里，话才有人信。</p></li>
+<li><h3>承认难看的那一面</h3><p>珀莱雅拍藏起来的疲惫，Hornbach 拍装修时的崩溃。同行都修掉的地方，正是人觉得被懂的地方。</p></li>
+<li><h3>同一个符号，从反面拍</h3><p>马年都在拍奔跑，华为拍一匹原地转的木马。大家越熟的东西，翻过来越有力。</p></li>
 <li><h3>情绪有身体</h3><p>“高级”没法拍，“脖子不自觉伸直”可以拍。先写出身体的反应，再去找画面。</p></li>
 <li><h3>每种情绪都要一点反面</h3><p>金要黑来托，海要一只小船，孤独要一扇亮着的窗。纯粹的情绪会变成装饰。</p></li>
 <li><h3>艺术史是现成的情绪词典</h3><p>卡拉瓦乔解决了欲念，透纳解决了敬畏，霍普解决了孤独。学他们的方法，不临摹他们的画。</p></li>
@@ -332,7 +335,7 @@ const [R,C,FIT,MD,AD]=await Promise.all(["recipes","cases","fit","moods","ads"].
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
-let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0},view:"ads",ad:"surfer",acat:"能直接看",mood:"dew",warm:0,deep:.5,pace:1,arc:0,film:null};
+let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0},view:"ads",ad:"luckin",acat:"近两年",mood:"dew",warm:0,deep:.5,pace:1,arc:0,film:null};
 
 /* 广告库 */
 const ads=AD.map(a=>{const [k,i]=(a.ref||"").split(":"),c=k==="craft"?cas[i]:a.item||mby[k].cases[+i]; return{...a,craft:k==="craft"?i:null,brand:c.brand,work:c.work.replace(/^《|》$/g,""),year:c.year,facts:c.facts,point:c.point||c.headline,why:a.why||c.read,take:a.take||c.take,link:a.link||(c.film?{u:c.film,n:"介绍页"}:null),page:k==="craft"?c.page:mby[a.mood].page}}), aby=Object.fromEntries(ads.map(a=>[a.id,a]));
@@ -340,14 +343,14 @@ const SITE={vimeo:"Vimeo",youtube:"YouTube",bili:"哔哩哔哩"}, mmss=t=>Math.f
 const vurl=v=>v.p==="vimeo"?"https://vimeo.com/"+v.id:v.p==="youtube"?"https://www.youtube.com/watch?v="+v.id:`https://www.bilibili.com/video/${v.id}/`, vat=(v,t)=>vurl(v)+(v.p==="vimeo"?`#t=${t}s`:v.p==="youtube"?`&t=${t}s`:`?t=${t}`);
 const vemb=(v,t)=>v.p==="vimeo"?`https://player.vimeo.com/video/${v.id}?autoplay=1&dnt=1&n=${Date.now()}#t=${t}s`:v.p==="youtube"?`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&start=${t}`:`https://player.bilibili.com/player.html?bvid=${v.id}&autoplay=1&danmaku=0&t=${t}`;
 function aface(){ const a=aby[S.ad],v=a.video,h=`<span>${esc(a.brand)}，${esc(a.year)}</span><b>${esc(a.work)}</b>`, u=v?vurl(v):a.link?.u; $("a-play").innerHTML=v&&!inApp?`<button id="a-face">${h}<i>${v.making?"播放制作花絮":"播放原片"}${v.sec?"，"+mmss(v.sec):""}</i></button>`:u?`<a id="a-face" href="${esc(u)}" target="_blank" rel="noopener">${h}<i>${v||/youtube|vimeo|bilibili/.test(u)?"打开原片":"看作品介绍"}</i></a>`:`<div id="a-face">${h}</div>`; if(v&&!inApp)$("a-face").onclick=()=>aplay(0);
-  $("a-by").innerHTML=v?`${v.making?"原片是网页互动影片，这里放制作花絮。":""}上传：${esc(v.by)}。<a href="${esc(vurl(v))}" target="_blank" rel="noopener">放不出来就去${v.p==="bili"?"哔哩哔哩":" "+SITE[v.p]+" "}看</a>`:a.link?`来源：${esc(a.link.n)}，会打开新页面`:"这个案例没有片子，资料在下方。" }
+  $("a-by").innerHTML=v?`${v.making?"原片是网页互动影片，这里放制作花絮。":""}上传：${esc(v.by)}。<a href="${esc(vurl(v))}" target="_blank" rel="noopener">放不出来就去${v.p==="bili"?"哔哩哔哩":" "+SITE[v.p]+" "}看</a>${a.alt?`，或去<a href="${esc(a.alt.u)}" target="_blank" rel="noopener">${esc(a.alt.n)}</a>`:""}`:a.link?`来源：${esc(a.link.n)}，会打开新页面`:"这个案例没有片子，资料在下方。" }
 function aplay(t){ const v=aby[S.ad].video; if(inApp){open(vat(v,t),"_blank","noopener");return} $("a-play").innerHTML=`<iframe src="${vemb(v,t)}" title="${esc(aby[S.ad].work)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` }
 function adshow(id){ S.ad=id; const a=aby[id]; if(S.view==="ads")paintTheme(a.page); aface(); $("a-who").innerHTML=`${esc(a.brand)}《${esc(a.work)}》<span>${esc(a.year)}，${esc(a.cat)}</span>`; $("a-h").textContent=a.point; $("a-why").textContent=a.why; $("a-take").textContent=a.take;
   $("a-sh").innerHTML=a.shots?`<h3 style="margin-top:20px;font-size:20px">看这几秒</h3><ul class="sh">${a.shots.map(s=>`<li><button data-t="${s[0]}"><b>${mmss(s[0])}</b><span>${esc(s[1])}</span></button></li>`).join("")}</ul>`:"";
   $("a-f").innerHTML=a.facts.map(f=>`<li>${esc(f.t)} <a href="${esc(f.s)}" target="_blank" rel="noopener">${esc(f.n)}</a></li>`).join(""); $("a-mood").textContent="情绪："+mby[a.mood].name; $("a-craft").hidden=!a.craft; if(a.craft)$("a-craft").textContent="手法："+cas[a.craft].name; document.querySelectorAll("#a-list button").forEach(b=>press(b,b.dataset.id===id)) }
-const AC=["能直接看","全部",...new Set(ads.map(a=>a.cat))];
-function adlist(){ const L=ads.filter(a=>S.acat==="全部"||(S.acat==="能直接看"?a.video:a.cat===S.acat)); $("a-cat").querySelectorAll("button").forEach(b=>press(b,b.textContent===S.acat)); $("a-list").innerHTML=L.map(a=>`<button data-id="${a.id}" aria-pressed="${a.id===S.ad}"><small>${esc(a.brand)}《${esc(a.work)}》${esc(a.year)}</small><em>${a.video?(a.video.making?"花絮":"原片"):""}</em><strong>${esc(a.point)}</strong></button>`).join("") }
-$("a-n").textContent=`收了 ${ads.length} 个，其中 ${ads.filter(a=>a.video).length} 个能在这里直接播放。`; $("a-cat").innerHTML=AC.map(c=>`<button>${c}</button>`).join(""); $("a-cat").onclick=e=>{const b=e.target.closest("button");if(b){S.acat=b.textContent;adlist()}};
+const recent=a=>/^20(2[5-9])$/.test(a.year); const AC=["全部","能直接看","近两年","国内",...new Set(ads.map(a=>a.cat))];
+function adlist(){ const L=ads.filter(a=>S.acat==="全部"||(S.acat==="能直接看"?a.video:S.acat==="近两年"?recent(a):S.acat==="国内"?a.cn:a.cat===S.acat)); $("a-cat").querySelectorAll("button").forEach(b=>press(b,b.textContent===S.acat)); $("a-list").innerHTML=L.map(a=>`<button data-id="${a.id}" aria-pressed="${a.id===S.ad}"><small>${esc(a.brand)}《${esc(a.work)}》${esc(a.year)}</small><em>${a.video?(a.video.making?"花絮":"原片"):""}</em><strong>${esc(a.point)}</strong></button>`).join("") }
+$("a-n").textContent=`收了 ${ads.length} 个，其中 ${ads.filter(a=>a.video).length} 个能在这里直接播放，${ads.filter(recent).length} 个是近两年的。`; $("a-cat").innerHTML=AC.map(c=>`<button>${c}</button>`).join(""); $("a-cat").onclick=e=>{const b=e.target.closest("button");if(b){S.acat=b.textContent;adlist()}};
 $("a-list").onclick=e=>{const b=e.target.closest("button");if(b){adshow(b.dataset.id);scrollTo({top:0})}}; $("a-sh").onclick=e=>{const b=e.target.closest("button");if(b){aplay(+b.dataset.t);if(!inApp)$("a-play").scrollIntoView({block:"nearest"})}};
 $("a-mood").onclick=()=>{feel(aby[S.ad].mood);jump("mood")}; $("a-craft").onclick=()=>{pick(aby[S.ad].craft);jump("craft")};
 const goad=id=>{adshow(id);jump("ads")};
@@ -501,7 +504,7 @@ const copy=(b,f)=>b.onclick=async()=>{const t=b.dataset.t||(b.dataset.t=b.textCo
 copy($("m-copy"),()=>{const x=W3[S.m.way];return toPlan(brand(),x,DUR[x.c.id],FIT.needs.find(n=>n.id===S.m.need).name,FIT.moods.find(n=>n.id===S.m.mood).name,mby[FIT.moods.find(n=>n.id===S.m.mood).base])}); copy($("m-cp"),()=>toMoodPrompt(mby[S.mood])); copy($("f-cp"),()=>toFilmPlan(S.film,mby,S.film.ratio)); copy($("ar-cp"),()=>toArcPrompt(MD.arcs[S.arc],mby)); copy($("cv"),()=>toVideoPrompt(cas[S.id],SUBJECTS[S.sub].name,DUR[S.id])); copy($("cp"),()=>$("out").textContent); copy($("cj"),()=>JSON.stringify({...S.cur,subject:SUBJECTS[S.sub].name},null,1));
 let lw=innerWidth; addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;frame(true);draw(true);fdraw(true);fldraw(true)}});
 
-function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); if(S.film&&!S.film.steps?.every(i=>mby[i]))S.film=null; if(!MD.arcs[S.arc])S.arc=0; if(!mby[S.mood])S.mood="dew"; for(const k of["warm","deep","pace"])$("a-"+k).value=S[k]; S.film??=fromArc(0); if(!aby[S.ad])S.ad="surfer"; if(!AC.includes(S.acat))S.acat="能直接看"; adshow(S.ad); adlist(); feel(S.mood); arcs(); flui(); $("f-pp").textContent=fpl?"暂停":"播放"; flhud(); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true); $("mpz").textContent=fplay?"暂停":"播放"; route(location.hash.slice(1));
+function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); if(S.film&&!S.film.steps?.every(i=>mby[i]))S.film=null; if(!MD.arcs[S.arc])S.arc=0; if(!mby[S.mood])S.mood="dew"; for(const k of["warm","deep","pace"])$("a-"+k).value=S[k]; S.film??=fromArc(0); if(!aby[S.ad])S.ad="luckin"; if(!AC.includes(S.acat))S.acat="近两年"; adshow(S.ad); adlist(); feel(S.mood); arcs(); flui(); $("f-pp").textContent=fpl?"暂停":"播放"; flhud(); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true); $("mpz").textContent=fplay?"暂停":"播放"; route(location.hash.slice(1));
   if(!eng||!MO)document.querySelectorAll(".poster").forEach(p=>p.insertAdjacentHTML("beforeend",'<div style="inset:40% 8% auto;font-size:16px;color:var(--ink)">这个浏览器没有开启 WebGL2，画面无法渲染。换用较新的浏览器即可看到。</div>'));
   requestAnimationFrame(t=>{last=t;loop(t)}); setTimeout(mthumbs,60); setTimeout(thumbs,2500);
   const all=[...new Set("剩下的，留给你。今天没有大新闻。只是这一个，我们多做了三遍。第一遍不够好，第二遍也不够。第三遍就是你看到的。再来一次慢慢漂会到傍晚六点四十风停了亮看只很近远转说废话梨杯茶瓶香拍全退步还是差就把耳朵凑"+ML.map(m=>m.name).join("")+MD.arcs.flatMap(a=>[a.name,...a.lines]).join(""))].join("");
