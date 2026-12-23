@@ -50,6 +50,10 @@ for a in A:
 bad += [f"案例 {r} 没有进广告库" for r in {f"craft:{c}" for c in cids} | {f"{m}:{i}" for m, cs in MC.items() for i in range(len(cs))} if r not in used]
 CP = json.loads((D / "compare.json").read_text("utf-8")); aid = {a["id"] for a in A}
 bad += [f"对比 {g['id']}: 没有广告 {x['ad']}" for g in CP for x in g["rows"] if x["ad"] not in aid]
+for g in CP:
+    if dm := g.get("demo"):
+        bad += [f"示范 {dm['name']}: 找不到 {dm[k]}" for k in ("file", "poster") if not (D.parent / dm[k]).exists()]
+        bad += [f"示范 {dm['name']}: {t} 秒或参考 {x} 不对" for t, _, x in dm["cuts"] if t >= dm["sec"] or (x and x not in aid)]
 if len(aid) != len(A): bad.append("广告编号有重复")
 IH = (D.parent / "index.html").read_text("utf-8"); vs = set(re.findall(r"\?v=(\w+)", IH))
 import hashlib
