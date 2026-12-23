@@ -1030,6 +1030,46 @@
   "take": "一次只放一样东西，背景留白，用影子的软硬说明质地。"
  },
  {
+  "id": "ffern",
+  "cat": "香水香氛",
+  "mood": "awe",
+  "link": {
+   "u": "https://ffern.co/product/winter-26-edp",
+   "n": "Ffern 官网，往下翻有播放按钮"
+  },
+  "why": "它不说香味有多好，只让你陪一个守灯塔的人，在一年里最暗的那几天等光。等来的暖，会觉得是自己等到的。这条是照着品牌和行业的介绍写的，原片我们还没有逐秒看。",
+  "take": "把每种原料各换成风景里的一样东西，再把最暖的那样留到最后。",
+  "item": {
+   "cat": "香水",
+   "brand": "Ffern",
+   "work": "The Lighthouse Keeper",
+   "year": "2025",
+   "point": "一支香水片，三分多钟都在等一束光",
+   "facts": [
+    {
+     "t": "Nora Fingscheidt 执导，在苏格兰斯凯岛拍摄，讲守灯塔的人在冬至前的日子里守着海。",
+     "n": "A Rabbit’s Foot",
+     "s": "https://a-rabbitsfoot.com/editorial/culture/ffern-summer-2026/"
+    },
+    {
+     "t": "2025 年冬至当天公开上线。",
+     "n": "Ffern",
+     "s": "https://www.threads.com/@ffern.co/post/DSaZIVxjVD1/"
+    },
+    {
+     "t": "品牌自己写明了对应关系：橡苔是深海，廷姆特椒是海面的月光，最后加进去的金合欢是灯塔那束光。",
+     "n": "Ffern",
+     "s": "https://ffern.co/product/winter-26-edp"
+    },
+    {
+     "t": "导演 Courtney Coker 在行业杂志里把它列为导演功力的范例，片长三分多钟。",
+     "n": "shots",
+     "s": "https://shots.net/news/view/peer-review-courtney-coker"
+    }
+   ]
+  }
+ },
+ {
   "id": "tosummer",
   "cat": "香水香氛",
   "mood": "memory",

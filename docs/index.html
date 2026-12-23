@@ -107,7 +107,7 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 .go4{border:0;padding:0;background:none!important;color:inherit!important;text-decoration:underline;text-underline-offset:4px;font:inherit}
 @media(min-width:900px){.dm{grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}.dm video{position:sticky;top:76px;max-height:calc(100vh - 100px);width:auto;max-width:100%}.cb{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 clamp(24px,5vw,72px);align-items:start}.cn{border-top:3px solid var(--ink)}}
 </style>
-<div class="view" data-view="compare" hidden><section class="band" id="cmp"><div class="in"><h2>放在一起看</h2><p class="lede">一支广告只能看出它好，几支摆在一起，才看得出为什么。点一行看那支广告。看完规律，我们<button class="go4" id="go-dm">照着做了一支示范片</button>。</p><div id="cmp-l"></div></div></section></div>
+<div class="view" data-view="compare" hidden><section class="band" id="cmp"><div class="in"><h2>放在一起看</h2><p class="lede">一支广告只能看出它好，几支摆在一起，才看得出为什么。点一行看那支广告。看完规律，我们照着做了两支示范片：<button class="go4" data-dm="松">《松》</button><button class="go4" data-dm="余">《余》</button>。</p><div id="cmp-l"></div></div></section></div>
 
 <div class="view" id="vm" data-view="mood" hidden>
 <section class="band" id="feel"><div class="in mh">
@@ -338,15 +338,15 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 </ol><p class="lede" style="margin-top:26px">画面和声音全部由代码实时生成，没有使用任何品牌的影像、标志、音乐或文案。画面里的文字是示例。</p></div></section>
 </div>
 <script type="module">
-import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=836b5d54";
-import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=836b5d54";
-import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=836b5d54";
-import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=836b5d54";
-import {createMoods} from "./mood.js?v=836b5d54";
-import {moodSynth} from "./synth.js?v=836b5d54";
+import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=2e72ea7d";
+import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=2e72ea7d";
+import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=2e72ea7d";
+import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=2e72ea7d";
+import {createMoods} from "./mood.js?v=2e72ea7d";
+import {moodSynth} from "./synth.js?v=2e72ea7d";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=836b5d54`)));
+const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=2e72ea7d`)));
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
@@ -369,10 +369,10 @@ $("a-n").textContent=`收了 ${ads.length} 个，其中 ${ads.filter(a=>a.video)
 $("a-list").onclick=e=>{const b=e.target.closest("button");if(b){adshow(b.dataset.id);scrollTo({top:0})}}; $("a-sh").onclick=e=>{const b=e.target.closest("button");if(b){aplay(+b.dataset.t);if(!inApp)$("a-play").scrollIntoView({block:"nearest"})}};
 $("a-mood").onclick=()=>{feel(aby[S.ad].mood);jump("mood")}; $("a-craft").onclick=()=>{pick(aby[S.ad].craft);jump("craft")};
 const goad=id=>{adshow(id);jump("ads");scrollTo({top:0,behavior:"instant"})};
-const demo=d=>`<div class="dm" id="dm"><video id="dm-v" src="${esc(d.file)}" poster="${esc(d.poster)}" controls playsinline preload="none"></video><div><h4>${esc(d.title)}</h4><p class="nt">${esc(d.note)}</p><dl>${d.steps.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl><ol>${d.cuts.map(x=>{const a=x[2]&&aby[x[2]];return`<li><button data-t="${x[0]}" aria-label="从 ${mmss(x[0])} 播放">${mmss(x[0])}</button><div>${esc(x[1])}${a?`<small>参考 <button data-ad="${a.id}">${esc(a.brand)}《${esc(a.work)}》</button></small>`:""}</div></li>`}).join("")}</ol><p class="wk">${esc(d.weak)}</p></div></div>`;
+const demo=d=>`<div class="dm" id="dm-${esc(d.name)}"><video src="${esc(d.file)}" poster="${esc(d.poster)}" controls playsinline preload="none"></video><div><h4>${esc(d.title)}</h4><p class="nt">${esc(d.note)}</p><dl>${d.steps.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl><ol>${d.cuts.map(x=>{const a=x[2]&&aby[x[2]];return`<li><button data-t="${x[0]}" aria-label="从 ${mmss(x[0])} 播放">${mmss(x[0])}</button><div>${esc(x[1])}${a?`<small>参考 <button data-ad="${a.id}">${esc(a.brand)}《${esc(a.work)}》</button></small>`:""}</div></li>`}).join("")}</ol><p class="wk">${esc(d.weak)}</p></div></div>`;
 $("cmp-l").innerHTML=CP.map(g=>({...g,rows:g.rows.filter(x=>aby[x.ad])})).filter(g=>g.rows.length).map(g=>`<section class="cg"><h3>${esc(g.title)}</h3><div class="cb"><div class="cr">${g.rows.map(x=>{const a=aby[x.ad];return`<button data-ad="${a.id}"><small>${esc(a.brand)}《${esc(a.work)}》${esc(a.year)}</small><em>${a.video?(a.video.making?"花絮":"原片"):""}</em><span>${esc(x.how)}</span></button>`}).join("")}</div><div class="cn"><p><b>看出来的</b><br>${esc(g.see)}</p><p><b>怎么用</b><br>${esc(g.use)}</p></div></div>${g.demo?demo(g.demo):""}</section>`).join("");
-$("cmp-l").onclick=e=>{const b=e.target.closest("[data-ad]");if(b){$("dm-v")?.pause();return goad(b.dataset.ad)} const t=e.target.closest("[data-t]"),v=$("dm-v");if(t){const s=+t.dataset.t,f=()=>{v.currentTime=s};v.readyState?f():v.addEventListener("loadedmetadata",f,{once:true});v.play().catch(()=>{});if(innerWidth<900)v.scrollIntoView({block:"start"})}};
-$("go-dm").onclick=()=>$("dm")?.scrollIntoView();
+$("cmp-l").onclick=e=>{const b=e.target.closest("[data-ad]");if(b){$("cmp-l").querySelectorAll("video").forEach(v=>v.pause());return goad(b.dataset.ad)} const t=e.target.closest("[data-t]");if(t){const v=t.closest(".dm").querySelector("video");$("cmp-l").querySelectorAll("video").forEach(o=>o!==v&&o.pause());const s=+t.dataset.t,f=()=>{v.currentTime=s};v.readyState?f():v.addEventListener("loadedmetadata",f,{once:true});v.play().catch(()=>{});if(innerWidth<900)v.scrollIntoView({block:"start"})}};
+$("cmp").querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>$("dm-"+b.dataset.dm)?.scrollIntoView());
 
 /* 情绪 */
 const MO=createMoods(), mc=$("mc"); let fT=20,fplay=!calm,fvis=false,fq=1,fslow=0,run=null,SY=null; new IntersectionObserver(e=>fvis=e[0].isIntersecting).observe(mc);
