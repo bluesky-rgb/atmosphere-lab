@@ -34,6 +34,7 @@
 | `docs/index.html` | 播放、调试、展示的网页 |
 | `method/拆解模板.md` | 新增案例时照着填 |
 | `.claude/skills/atmosphere/SKILL.md` | 让 Claude 直接使用这个库的说明 |
+| `tools/stamp.py` | 改完网页后运行，给脚本和数据打指纹，避免浏览器用旧缓存 |
 | `tools/check.py` | 检查数据、来源、时间轴和动画是否对得上 |
 
 ## 本地打开

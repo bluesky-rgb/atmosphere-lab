@@ -51,4 +51,8 @@ bad += [f"案例 {r} 没有进广告库" for r in {f"craft:{c}" for c in cids} |
 CP = json.loads((D / "compare.json").read_text("utf-8")); aid = {a["id"] for a in A}
 bad += [f"对比 {g['id']}: 没有广告 {x['ad']}" for g in CP for x in g["rows"] if x["ad"] not in aid]
 if len(aid) != len(A): bad.append("广告编号有重复")
+IH = (D.parent / "index.html").read_text("utf-8"); vs = set(re.findall(r"\?v=(\w+)", IH))
+import hashlib
+want = hashlib.sha256(b"".join(re.sub(rb"\?v=\w+", b"", f.read_bytes()) for f in sorted([*D.parent.glob("*.js"), *D.glob("*.json")]))).hexdigest()[:8]
+if vs != {want}: bad.append("指纹过期，先运行 python3 tools/stamp.py")
 print("\n".join(bad) or f"通过：{len(A)} 支广告，{len(CP)} 组对比，{len(C)} 个手法，{len(R)} 套配方，{len(X['moods'])} 种情绪，{len(X['arcs'])} 条弧线"); sys.exit(bool(bad))

@@ -11,7 +11,8 @@ description: 用氛围实验室的案例和配方做设计或生成画面。当�
 1. 找原片。优先品牌官方，其次是导演、制作、剪辑或后期公司上传的；网友转发的只写进 `link`，不嵌入。
 2. 真的看。`shots` 只写看过的画面和秒数，没看过就不写。
 3. 事实带来源写进 `cases.json` 或 `moods.json`，也可以直接写在 `item` 里；判读写进 `why` 和 `take`。
-4. 指定一种 `mood`，运行 `python3 tools/check.py`。
+4. 指定一种 `mood`，先运行 `python3 tools/stamp.py`，再运行 `python3 tools/check.py`。
+5. 能和库里别的广告比，就写进 `docs/data/compare.json`：几支广告、各自的解法、看出来的、怎么用。
 
 ## 先定情绪，再定手法
 1. 问清楚：看完的人身体应该有什么反应？写成一句能拍出来的话，例如“脖子不自觉伸直”，不要写“高级”。

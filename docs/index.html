@@ -334,15 +334,15 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 </ol><p class="lede" style="margin-top:26px">画面和声音全部由代码实时生成，没有使用任何品牌的影像、标志、音乐或文案。画面里的文字是示例。</p></div></section>
 </div>
 <script type="module">
-import {createEngine,KNOBS,SUBJECTS} from "./engine.js";
-import {createMotion,DUR,STILL,HITS,shade} from "./motion.js";
-import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js";
-import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js";
-import {createMoods} from "./mood.js";
-import {moodSynth} from "./synth.js";
+import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=b3e3fd86";
+import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=b3e3fd86";
+import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=b3e3fd86";
+import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=b3e3fd86";
+import {createMoods} from "./mood.js?v=b3e3fd86";
+import {moodSynth} from "./synth.js?v=b3e3fd86";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json`)));
+const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=b3e3fd86`)));
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
@@ -365,7 +365,7 @@ $("a-n").textContent=`收了 ${ads.length} 个，其中 ${ads.filter(a=>a.video)
 $("a-list").onclick=e=>{const b=e.target.closest("button");if(b){adshow(b.dataset.id);scrollTo({top:0})}}; $("a-sh").onclick=e=>{const b=e.target.closest("button");if(b){aplay(+b.dataset.t);if(!inApp)$("a-play").scrollIntoView({block:"nearest"})}};
 $("a-mood").onclick=()=>{feel(aby[S.ad].mood);jump("mood")}; $("a-craft").onclick=()=>{pick(aby[S.ad].craft);jump("craft")};
 const goad=id=>{adshow(id);jump("ads");scrollTo({top:0,behavior:"instant"})};
-$("cmp-l").innerHTML=CP.map(g=>`<section class="cg"><h3>${esc(g.title)}</h3><div class="cb"><div class="cr">${g.rows.map(x=>{const a=aby[x.ad];return`<button data-ad="${a.id}"><small>${esc(a.brand)}《${esc(a.work)}》${esc(a.year)}</small><em>${a.video?(a.video.making?"花絮":"原片"):""}</em><span>${esc(x.how)}</span></button>`}).join("")}</div><div class="cn"><p><b>看出来的</b><br>${esc(g.see)}</p><p><b>怎么用</b><br>${esc(g.use)}</p></div></div></section>`).join("");
+$("cmp-l").innerHTML=CP.map(g=>({...g,rows:g.rows.filter(x=>aby[x.ad])})).filter(g=>g.rows.length).map(g=>`<section class="cg"><h3>${esc(g.title)}</h3><div class="cb"><div class="cr">${g.rows.map(x=>{const a=aby[x.ad];return`<button data-ad="${a.id}"><small>${esc(a.brand)}《${esc(a.work)}》${esc(a.year)}</small><em>${a.video?(a.video.making?"花絮":"原片"):""}</em><span>${esc(x.how)}</span></button>`}).join("")}</div><div class="cn"><p><b>看出来的</b><br>${esc(g.see)}</p><p><b>怎么用</b><br>${esc(g.use)}</p></div></div></section>`).join("");
 $("cmp-l").onclick=e=>{const b=e.target.closest("[data-ad]");if(b)goad(b.dataset.ad)};
 
 /* 情绪 */
