@@ -50,7 +50,7 @@ def pos(t):
         xs=np.linspace(x-230*sc,x+230*sc,9); e=eta(xs+DR(t),t,p,s); m=np.polyfit(xs-x,e,1); out.append((x,by+m[1]+8*sc,float(np.arctan(m[0]))*(.95 if s>.02 else 1),sc,p))
     return out
 def rope(c,P,w): B=bez(P); cut(c,B,w+7,IND,(0,1),step=12); cut(c,B,w,PAP,(0,1),step=12)
-TX={}; HL={}
+REAL=0; TX={}; HL={}
 def text(c,t,s,x,y,size,col,a0,a1,b0=99,b1=100,vert=True,wt='Bold',serif=True,gap=1.1):
     a=ss(a0,a1,t)*(1-ss(b0,b1,t)); 
     if a<=0: return
@@ -100,8 +100,8 @@ def basin(c,t):
             a=j*1.2566+i*.7+.15*math.sin(t*.4+i); q=np.linspace(a,a+.62+.3*((i*j)%3)/3,16); w=7*al
             if w>1: cut(c,np.c_[X+r*np.cos(q),Y+r*np.sin(q)],w,PAP if (i+j)%4 else RED,sd=i*7+j)
     dv=(1-ss(15.9,17.8,t))*1420+3*math.sin(t*1.1); d=ss(18.2,23.6,t)
-    e=.4+.6*k; sboat(c,X-318*e+10*math.sin(t*.5),Y-120*e+10*math.sin(t*.7+1),.55+.14*math.sin(t*.6),1.75*min(1,k*1.2)+.01,d,40); sboat(c,X+92*e+14*math.sin(t*.47+2),Y-300*e+8*math.sin(t*.63+3),1.25+.14*math.sin(t*.52+1),1.75*min(1,k*1.2)+.01,min(1,d*1.08),300)
-    c.restore(); c.save(); foot(c,X-128,Y-128+dv,1.18,1); foot(c,X+128,Y-128+dv+6*math.sin(t*1.3),1.18,-1); c.restore()
+    if not REAL: e=.4+.6*k; sboat(c,X-318*e+10*math.sin(t*.5),Y-120*e+10*math.sin(t*.7+1),.55+.14*math.sin(t*.6),1.75*min(1,k*1.2)+.01,d,40); sboat(c,X+92*e+14*math.sin(t*.47+2),Y-300*e+8*math.sin(t*.63+3),1.25+.14*math.sin(t*.52+1),1.75*min(1,k*1.2)+.01,min(1,d*1.08),300)
+    c.restore(); c.save(); REAL or foot(c,X-128,Y-128+dv,1.18,1); REAL or foot(c,X+128,Y-128+dv+6*math.sin(t*1.3),1.18,-1); c.restore()
     if g>.5:
         for sg in(-1,1): pass
 def sky(c,t,my,show):
@@ -110,7 +110,7 @@ def sky(c,t,my,show):
         g=ss(0,1,(show*1650-r)/160); 
         if g<=0: continue
         a=a+.012*t*(1 if int(r)%2 else -1); q=np.linspace(a,a+sp*g,14); P=np.c_[MX+r*np.cos(q),my+r*np.sin(q)]; P=P[P[:,1]<HZ-6] if t<14.9 else P
-        if t>16.6: ym=760+(P[:,1].mean()-my)*455/MR; w=w*(1-ss(1290,1400,ym)*ss(16.8,18.3,t))
+        if t>16.6 and not REAL: ym=760+(P[:,1].mean()-my)*455/MR; w=w*(1-ss(1290,1400,ym)*ss(16.8,18.3,t))
         if w*g>.8 and len(P)>4 and P[:,0].max()>-20 and P[:,0].min()<W+20: cut(c,P,w*g,PAP,sd=sd,step=12)
 def frame(t):
     s=storm(t); sf,c=surf(W,H); c.set_source_rgb(*IND); c.paint(); z=ss(14.3,16.4,t); z=z*z*(3-2*z)*.5+z*.5; Z=mix(1,455/MR,z); mr=ss(7.6,10.6,t); my=mix(HZ+MR+40,MY0,mr); cx,cy=mix(MX,W/2,z),mix(my,760,z)
@@ -160,12 +160,12 @@ def frame(t):
     c.restore()
     if z>.55: 
         if t>15.2: basin(c,t)
-        k=ss(17.4,18.4,t)
+        k=0 if REAL else ss(17.4,18.4,t)
         if k>0: topshoe(c,850+(1-k)*330,1530,.16,1); topshoe(c,966+(1-k)*330,1500,.30,-1)
     for w_,a,b in(('第一个会',.5,2.1),('饭凉了',2.3,3.9),('再改一版',4.1,5.9)): text(c,t,w_,110,150,118,PAP,a,a+.18,b-.25,b)
     text(c,t,'靠岸了。',110,170,132,PAP,12.95,13.7,14.3,14.9)
-    text(c,t,'盐化完之前，',84,1420,74,PAP,18.6,19.5,vert=False); text(c,t,'哪儿也不去。',84,1524,74,PAP,19.5,20.4,vert=False)
-    text(c,t,'解',84,1716,104,PAP,21.2,22.,vert=False); text(c,t,'泡脚浴盐',212,1778,38,PAP,21.5,22.3,vert=False)
+    REAL or text(c,t,'盐化完之前，',84,1420,74,PAP,18.6,19.5,vert=False); REAL or text(c,t,'哪儿也不去。',84,1524,74,PAP,19.5,20.4,vert=False)
+    REAL or text(c,t,'解',84,1716,104,PAP,21.2,22.,vert=False); REAL or text(c,t,'泡脚浴盐',212,1778,38,PAP,21.5,22.3,vert=False)
     sf.flush(); a=arr(sf)[...,:3].astype(np.uint8); return finish(a,t)
 _gr=.6*_n(240,3,5)+.4*_n(100,2,6); _fl=GR; M=np.clip((_gr-.70)*1.6,0,.28)+np.clip((_fl-.86)*6,0,.8); M8=(np.clip(M,0,1)*256).astype(np.int32)
 PB=np.array([PAP[2],PAP[1],PAP[0]])*255
