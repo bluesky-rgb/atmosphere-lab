@@ -11,18 +11,25 @@ static float n2(float x,float y,int s){int i=floorf(x),j=floorf(y);float a=x-i,b
 SI float bx(v3 q,v3 h,float r){v3 e=V(fabsf(q.x)-h.x+r,fabsf(q.y)-h.y+r,fabsf(q.z)-h.z+r);float x=fmaxf(e.x,0),y=fmaxf(e.y,0),z=fmaxf(e.z,0);return sqrtf(x*x+y*y+z*z)+fminf(fmaxf(e.x,fmaxf(e.y,e.z)),0)-r;}
 SI float cap(v3 p,v3 a,v3 b,float r0,float r1){v3 pa=sb(p,a),ba=sb(b,a);float h=cl(dt(pa,ba)/dt(ba,ba),0,1);return ln(sb(pa,mu(ba,h)))-mx(r0,r1,h);}
 // S:0 模式(0檐 1伞) 1 街道滚动 2 步相 3 檐的x 4 檐的倾 5 两人y 6 走(0..1) 7 雨点时间 8 灯强
-static float S[16];void sets(const float*s){memcpy(S,s,sizeof S);}
+static float S[16];
+// 每帧先算好两个人的步态：脚踩住地面不滑，膝盖按两段骨头解出来
+typedef struct{v3 hip,kn,an,he,to;}Leg;static Leg LG[2][2];static float SW[2],SX[2],SY_[2],BO[2];
+static void gait(int w){float s=w?.945f:1.02f,wk=S[6];float c=S[2]+(w?.13f:0);BO[w]=wk*(1.1f*cosf(4*3.14159f*(c-.05f))-1.6f);SX[w]=-wk*1.7f*sinf(2*3.14159f*(c+.05f));SW[w]=wk*sinf(2*3.14159f*(c+.25f));SY_[w]=wk*sinf(2*3.14159f*(c+.12f));
+ for(int i=0;i<2;i++){float sd=i?1:-1,f=c+(i?.5f:0);f-=floorf(f);float R=22.f/s,y,z=8.6f,pt=0;if(f<.6f){float u=f/.6f;y=R*(1-2*u);pt=u<.14f?.32f*(1-u/.14f):0;if(u>.62f){float q=(u-.62f)/.38f;pt=-.75f*q*q;z+=9.f*q*q;y+=2.5f*q*q;}}else{float u=(f-.6f)/.4f,e=u*u*(3-2*u);y=-R+2.5f*(1-u)+2*R*e;pt=mx(-.75f,.32f,sm(0,.75f,u));z+=9.f*(1-u)*(1-u)+9.5f*sinf(3.14159f*u)*(1-.35f*u);}
+  y*=wk;z=8.6f+(z-8.6f)*wk;pt*=wk;v3 h=V(sd*7.3f,SW[w]*sd*-1.6f,85.5f),a=V(sd*(6.4f+.5f*sd*0),y,z-BO[w]);a.x-=SX[w];v3 d=sb(a,h);float L=ln(d),l1=40.2f,l2=39.4f;if(L>l1+l2-.3f){float k=(l1+l2-.3f)/L;a=ad(h,mu(d,k));d=sb(a,h);L=ln(d);}float ca=(l1*l1+L*L-l2*l2)/(2*l1*L),sa=sqrtf(fmaxf(0,1-ca*ca));v3 u=mu(d,1/L);v3 fw=nm(V(0,-u.z,u.y));if(fw.y<0)fw=mu(fw,-1);LG[w][i].hip=h;LG[w][i].kn=ad(h,ad(mu(u,l1*ca),mu(fw,l1*sa)));LG[w][i].an=a;float cp=cosf(pt),sp=sinf(pt);LG[w][i].he=ad(a,V(0,-3.5f*cp+3.8f*sp,-3.8f*cp-3.5f*sp));LG[w][i].to=ad(a,V(sd*1.6f,14.f*cp+4.6f*sp,-4.6f*cp+14.f*sp));}}
+void sets(const float*s){memcpy(S,s,sizeof S);gait(0);gait(1);}
 #define UM (S[0]>.5f)
 static const float HX=-9.f,HY=15.f,HZ_=122.f; // 握着柄的手
 static float person(v3 p,int w,int*id){ // w:0 高个，拿着檐；1 矮一点
  float s=w?.945f:1.02f;p=V((p.x-(w?25.f:-25.f))/s,(p.y-S[5]-(w?3:0))/s,p.z/s);float rr=p.x*p.x+p.y*p.y;if(rr>52*52||p.z>192)return fmaxf(sqrtf(rr)-44,p.z-184)*s*.95f;
- float wk=S[6],ph=S[2]*3.14159f+(w?.55f:0);p.z-=1.5f*wk*fabsf(sinf(ph));p.x-=1.2f*wk*cosf(ph);float d=1e9;int k=20;
- for(int i=0;i<2;i++){float sd=i?1:-1,a=sinf(ph+(i?0:3.14159f)),l=fmaxf(0,cosf(ph+(i?0:3.14159f)));v3 hip=V(sd*7.5f,0,86),ft=V(sd*7.5f,wk*a*23,9+wk*l*9),kn=V(sd*7.7f,ft.y*.5f+wk*(4+l*7),47+wk*l*4);float t=smin(cap(p,hip,kn,8.6f,6.4f),cap(p,kn,ft,6.4f,5.2f),2);float b=smin(cap(p,V(ft.x,ft.y-3,5+wk*l*9),V(ft.x+sd*1.2f,ft.y+13,4+wk*l*8),4.8f,4.f),cap(p,ft,V(ft.x,ft.y,14+wk*l*9),5.3f,5.7f),2.5f);if(b<d){d=b;k=22;}if(t<d){d=t;k=21;}}
- {float z=p.z,zb=w?60:78;float u=cl((z-zb)/(144-zb),0,1);float rx=mx(w?20.5f:19.6f,w?17.f:19.8f,sm(0,.5f,u))+3.f*sm(.45f,.88f,u);float ry=mx(14.5f,11.2f,sm(0,.6f,u));float oy=p.y-wk*2*sinf(ph)*(1-u)-1.5f*u*u;float ox=p.x;float fo=1+.030f*sinf(atan2f(oy,ox)*6+z*.04f)*(1-u)+.022f*(n2(ox*.16f+3,z*.10f+ox*.05f,8)-.5f)*2;float r=sqrtf(ox*ox/(rx*rx)+oy*oy/(ry*ry))/fo;float c0=(r-1)*ry*.8f,top=z-(144-.0135f*ox*ox-.02f*oy*oy);float co=-smin(-c0,-top,9);co=fmaxf(co,zb-z);co+=1.1f*(n2(ox*.12f+z*.06f,z*.085f-ox*.05f,w+11)-.5f);co*=.8f;if(co<d){d=co;k=20;}}
- for(int i=0;i<2;i++){float sd=i?1:-1,a=sinf(ph+(i?3.14159f:0))*wk;v3 sh=V(sd*(w?17.f:19.5f),1.5f,135),el=V(sd*(w?21:24.5f),-3+a*10,109),ha=V(sd*(w?20:23.5f),5+a*20,86);
+ p.z-=BO[w];p.x-=SX[w];float d=1e9;int k=20;
+ for(int i=0;i<2;i++){Leg*l=&LG[w][i];float t=smin(cap(p,l->hip,l->kn,8.9f,6.5f),cap(p,l->kn,l->an,6.5f,5.1f),2.2f);t-=.5f*(n2(p.z*.16f+i*3,p.x*.2f+w,7)-.5f);float b=smin(cap(p,l->he,l->to,4.3f,3.9f),cap(p,l->an,ad(l->an,mu(nm(sb(l->kn,l->an)),6)),5.f,5.5f),2.6f);if(b<d){d=b;k=22;}if(t<d){d=t;k=21;}}
+ {float yw=SW[w]*(.085f*sm(120,85,p.z)-.050f*sm(100,132,p.z)*sm(152,142,p.z));p=V(p.x+p.y*yw,p.y-p.x*yw,p.z);}
+ {float z=p.z,zb=w?60:78;float u=cl((z-zb)/(144-zb),0,1);float rx=mx(w?20.5f:19.6f,w?17.f:19.8f,sm(0,.5f,u))+1.8f*sm(.45f,.8f,u);float ry=mx(14.5f,11.2f,sm(0,.6f,u));float oy=p.y-1.5f*u*u-SY_[w]*1.6f*(1-u)*(1-u)*(p.x>0?1.f:-1.f)*sm(0,8,fabsf(p.x));float ox=p.x;float fo=1+.030f*sinf(atan2f(oy,ox)*6+z*.04f)*(1-u)+.022f*(n2(ox*.16f+3,z*.10f+ox*.05f,8)-.5f)*2;float r=sqrtf(ox*ox/(rx*rx)+oy*oy/(ry*ry))/fo;float c0=(r-1)*ry*.8f,top=z-(146.2f-(w?.034f:.029f)*ox*ox-.02f*oy*oy);float co=-smin(-c0,-top,9);for(int i=0;i<2;i++){Leg*l=&LG[w][i];co=smin(co,cap(p,l->hip,l->kn,11.2f,9.2f)*1.2f,7);}co=fmaxf(co,zb-z);co+=1.1f*(n2(ox*.12f+z*.06f,z*.085f-ox*.05f,w+11)-.5f);co*=.8f;if(co<d){d=co;k=20;}}
+ for(int i=0;i<2;i++){float sd=i?1:-1,a=(i?1.f:-1.f)*SY_[w]*.85f;v3 sh=V(sd*(w?15.2f:17.6f),1.5f,w?129.f:129.8f),el=V(sd*(w?21:24.5f),-3+a*10,109),ha=V(sd*(w?20:23.5f),5+a*20,86);
   if(!w&&i){el=V(26.5f,6,112);ha=V((HX+25)/1.02f,HY,HZ_/1.02f);} // 高个右手握柄
   if(w&&!i){el=V(-22,2,110);ha=V(-24.5f,14,112);} // 矮个挽着
-  float t=smin(cap(p,sh,el,w?6.6f:7.3f,6.1f),cap(p,el,ha,6.1f,5.f),2)*.9f;t+=.5f*(n2(p.x*.3f+p.z*.1f,p.z*.22f,w+3)-.5f);d=smin(d,t,2.2f);if(t<d+.3f&&k!=20)k=20;v3 e=nm(sb(ha,el));float g=cap(p,ad(ha,mu(e,2)),ad(ha,mu(e,6.5f)),3.9f,3.3f);if(g<d){d=g;k=24;}}
+  float t=smin(cap(p,sh,el,w?6.6f:7.3f,6.1f),cap(p,el,ha,6.1f,5.f),2)*.9f;t+=.5f*(n2(p.x*.3f+p.z*.1f,p.z*.22f,w+3)-.5f);d=smin(d,t,4.2f);if(t<d+.3f&&k!=20)k=20;v3 e=nm(sb(ha,el));float g=cap(p,ad(ha,mu(e,2)),ad(ha,mu(e,6.5f)),3.9f,3.3f);if(g<d){d=g;k=24;}}
  {float n=cap(p,V(0,1.5f,142),V(0,3,152),5.6f,5.4f);if(n<d){d=n;k=24;}v3 h=sb(p,V(0,3.4f,160.5f));float hd=(ln(V(h.x/7.5f,h.y/9.2f,h.z/10.8f))-1)*7.2f;if(hd<d){d=hd;k=24;}
   float a=atan2f(h.x,-h.y),lk=n2(a*5,h.z*.16f,w+5)-.5f+.5f*(n2(a*15,h.z*.3f,w+6)-.5f);
   if(!w){float hr=(ln(V(h.x/8.5f,(h.y+.5f)/10.2f,(h.z-1.8f)/11.4f))-1)*8.f-lk*.9f;hr=fmaxf(hr,(154.6f-p.z+.035f*h.x*h.x)*.7f);hr=fmaxf(hr,(h.y-4.5f-h.z*.5f)*.7f);hr=fmaxf(hr,3.f-ln(V((fabsf(h.x)-8.4f)*.8f,h.y-1.2f,(h.z+2)*.8f)));if(hr<d){d=hr;k=25;}float er=(ln(V((fabsf(h.x)-7.9f)/1.1f,(h.y-1.2f)/2.3f,(h.z+1.6f)/3.3f))-1)*1.f;if(er<d){d=er;k=24;}float co=sqrtf(p.x*p.x*.8f+(p.y-1.5f)*(p.y-1.5f))-7.2f;co=fmaxf(fabsf(co)-.7f,fabsf(p.z-145.5f+p.y*.15f)-3.4f)*.8f;if(co<d){d=co;k=20;}}

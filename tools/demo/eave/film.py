@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFont
 W,H,FPS=720,1280,24
 TR0,TR1,TC,TE1,TEND=6.3,7.9,9.5,13.0,18.6
 ss=lambda a,b,t:(lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a))))
-V=66.; STEP=52.
+V=66.; STEP=73.33
 def st(t): # 两人与檐的状态
     lean=ss(3.1,4.5,t); return dict(rx=23*lean+1.2*math.sin(t*2.1),tilt=.105*lean+.012*math.sin(t*2.6+1),wet=ss(3.6,6.2,t))
 def args(t,mode):
@@ -32,7 +32,7 @@ def rainlay(im,z,A,mode,eye,at,F,W,H,sc=1.):
             per=.62+.25*((i*37)%7)/7; f=((t/per+k/(3 if mode==0 else 2)+(i*.37)%1)%1)*.62; dz=490*f*f; 
             if P[2]-dz<2: continue
             a,b,dd=pr((P[0],P[1],P[2]-dz)); a2,b2,_=pr((P[0],P[1],P[2]-dz+3+16*f)); ia,ib=int(a),int(b)
-            if 0<=ia<W and 0<=ib<H and z[ib,ia,0]>dd-6: cv2.line(l,(int(a*16),int(b*16)),(int(a2*16),int(b2*16)),tuple(float(c) for c in (cb*1.1+cw*(.55 if mode==0 else .4))*(1 if sc<1.5 else .42)),max(1,int(round(F*(.42 if sc<1.5 else .20)/dd))),cv2.LINE_AA,4)
+            if 0<=ia<W and 0<=ib<H and z[ib,ia,0]>dd-6: cv2.line(l,(int(a*16),int(b*16)),(int(a2*16),int(b2*16)),tuple(float(c) for c in (cb*1.1+cw*(.55 if mode==0 else .4))*(.62 if sc<1.5 else .42)),max(1,int(round(F*(.42 if sc<1.5 else .20)/dd))),cv2.LINE_AA,4)
     # 打在瓦上、伞上溅开的碎点
     g2=np.random.default_rng(int(t*24)); 
     for _ in range(90 if mode==0 else 70):

@@ -130,8 +130,8 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 </style>
 <div class="view" data-view="product" hidden>
 <div class="show" id="yb" role="region" aria-label="湿的那边是我的，作品">
-<figure class="v"><video src="media/eave.mp4" poster="media/eave/start.jpg" muted loop playsinline preload="metadata" aria-label="短片：雨夜老街上，两个人走在一小段会走路的青瓦屋檐底下，屋檐往其中一个人那边偏过去，慢慢变回一把红伞，拿伞的人一边肩膀湿透了"></video><button type="button" aria-pressed="false">开声音</button></figure>
-<figure class="v po"><img src="media/eave/poster.jpg" width="1080" height="1440" loading="lazy" alt="半边雨伞海报：雨夜，一个人举着一小段亮着灯笼的青瓦屋檐，偏向身边的人。湿的那边是我的。"></figure>
+<figure class="v"><video src="media/eave-2.mp4" poster="media/eave/start-2.jpg" muted loop playsinline preload="metadata" aria-label="短片：雨夜老街上，两个人走在一小段会走路的青瓦屋檐底下，屋檐往其中一个人那边偏过去，慢慢变回一把红伞，拿伞的人一边肩膀湿透了"></video><button type="button" aria-pressed="false">开声音</button></figure>
+<figure class="v po"><img src="media/eave/poster-2.jpg" width="1080" height="1440" loading="lazy" alt="半边雨伞海报：雨夜，一个人举着一小段亮着灯笼的青瓦屋檐，偏向身边的人。湿的那边是我的。"></figure>
 </div>
 <div class="show" id="ld" role="region" aria-label="留灯，作品">
 <figure class="v"><video src="media/lamp-2.mp4" poster="media/lamp/start.jpg" muted loop playsinline preload="metadata" aria-label="短片：雪夜里，一个人踩着雪走向一台像小房子的冰箱，门打开，灯亮了，雪地变成厨房，里面留着一碗饭和一张便条"></video><button type="button" aria-pressed="false">开声音</button></figure>
@@ -419,20 +419,20 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 </ol><p class="lede" style="margin-top:26px">画面和声音全部由代码实时生成，没有使用任何品牌的影像、标志、音乐或文案。画面里的文字是示例。</p></div></section>
 </div>
 <script type="module">
-import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=e4eb4596";
-import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=e4eb4596";
-import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=e4eb4596";
-import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=e4eb4596";
-import {createMoods} from "./mood.js?v=e4eb4596";
-import {F as IF,sketch,shots,checks,brief} from "./idea.js?v=e4eb4596";
-import {moodSynth} from "./synth.js?v=e4eb4596";
+import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=2a327479";
+import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=2a327479";
+import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=2a327479";
+import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=2a327479";
+import {createMoods} from "./mood.js?v=2a327479";
+import {F as IF,sketch,shots,checks,brief} from "./idea.js?v=2a327479";
+import {moodSynth} from "./synth.js?v=2a327479";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=e4eb4596`)));
+const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=2a327479`)));
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
-let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0},view:"ads",ad:"luckin",acat:"近两年",mood:"dew",warm:0,deep:.5,pace:1,arc:0,film:null};
+let S={id:"hand",t:0,play:!calm,slow:false,auto:false,sub:0,tab:"构图",rid:"hand",cur:null,m:{name:"桂花冷萃",point:"喝一口，像走进一条安静的巷子",need:"feel",mood:"calm",kind:2,a:"#d99a2b",way:0},view:"ads",ad:"atour",acat:"近两年",mood:"dew",warm:0,deep:.5,pace:1,arc:0,film:null};
 
 /* 广告库 */
 const ads=AD.map(a=>{const [k,i]=(a.ref||"").split(":"),c=k==="craft"?cas[i]:a.item||mby[k].cases[+i]; return{...a,craft:k==="craft"?i:null,brand:c.brand,work:c.work.replace(/^《|》$/g,""),year:c.year,facts:c.facts,point:c.point||c.headline,why:a.why||c.read,take:a.take||c.take,link:a.link||(c.film?{u:c.film,n:"介绍页"}:null),page:k==="craft"?c.page:mby[a.mood].page}}), aby=Object.fromEntries(ads.map(a=>[a.id,a]));
@@ -517,7 +517,7 @@ addEventListener("hashchange",()=>route(location.hash.slice(1))); const jump=v=>
 
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const t=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="已复制"}catch{b.textContent="没复制上"}setTimeout(()=>b.textContent=t,1600)});
 /* 想创意 */
-{const X=await get("./data/ideas.json?v=e4eb4596"),OWN={p:"",t:"",s:"",w:"",x:"",a:"",r:"",c:"",l:"",m:"惦记",k:"",wx:"",own:1};let V={...X.ideas[2]},I=2;
+{const X=await get("./data/ideas.json?v=2a327479"),OWN={p:"",t:"",s:"",w:"",x:"",a:"",r:"",c:"",l:"",m:"惦记",k:"",wx:"",own:1};let V={...X.ideas[2]},I=2;
  const cp=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent="已复制"}catch{b.textContent="没复制上"}setTimeout(()=>b.textContent=o,1600)};
  const pic=v=>v.k==="img"&&v.img?`<img src="${v.img}" alt="海报：${v.l}" loading="lazy">`:sketch(v,X.moods);
  const out=()=>{$("ish").innerHTML=pic(V);$("ick").innerHTML=(V.t||V.s||V.l?checks(V):[]).map(c=>`<li>${c.replace(/[&<>]/g,"")}</li>`).join("");$("ist").innerHTML=shots(V,X.moods).map(([n,d,t],i)=>`<li><h4>${i+1}. ${n}<small>${d}</small></h4><p>${t.replace(/[&<>]/g,"")}</p><div class="cb"><button type="button" data-i="${i}" aria-label="复制镜头 ${i+1}">复制</button></div></li>`).join("")};
@@ -622,7 +622,7 @@ const copy=(b,f)=>b.onclick=async()=>{const t=b.dataset.t||(b.dataset.t=b.textCo
 copy($("m-copy"),()=>{const x=W3[S.m.way];return toPlan(brand(),x,DUR[x.c.id],FIT.needs.find(n=>n.id===S.m.need).name,FIT.moods.find(n=>n.id===S.m.mood).name,mby[FIT.moods.find(n=>n.id===S.m.mood).base])}); copy($("m-cp"),()=>toMoodPrompt(mby[S.mood])); copy($("f-cp"),()=>toFilmPlan(S.film,mby,S.film.ratio)); copy($("ar-cp"),()=>toArcPrompt(MD.arcs[S.arc],mby)); copy($("cv"),()=>toVideoPrompt(cas[S.id],SUBJECTS[S.sub].name,DUR[S.id])); copy($("cp"),()=>$("out").textContent); copy($("cj"),()=>JSON.stringify({...S.cur,subject:SUBJECTS[S.sub].name},null,1));
 let lw=innerWidth; addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;frame(true);draw(true);fdraw(true);fldraw(true)}});
 
-function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); if(S.film&&!S.film.steps?.every(i=>mby[i]))S.film=null; if(!MD.arcs[S.arc])S.arc=0; if(!mby[S.mood])S.mood="dew"; for(const k of["warm","deep","pace"])$("a-"+k).value=S[k]; S.film??=fromArc(0); if(!aby[S.ad])S.ad="luckin"; if(!AC.includes(S.acat))S.acat="近两年"; adshow(S.ad); adlist(); feel(S.mood); arcs(); flui(); $("f-pp").textContent=fpl?"暂停":"播放"; flhud(); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true); $("mpz").textContent=fplay?"暂停":"播放"; route(location.hash.slice(1));
+function start(d){ d=d||{}; if(cas[d.id])Object.assign(S,d,{play:d.play!==false&&!calm}); if(S.film&&!S.film.steps?.every(i=>mby[i]))S.film=null; if(!MD.arcs[S.arc])S.arc=0; if(!mby[S.mood])S.mood="dew"; for(const k of["warm","deep","pace"])$("a-"+k).value=S[k]; S.film??=fromArc(0); if(!aby[S.ad])S.ad="atour"; if(!AC.includes(S.acat))S.acat="近两年"; adshow(S.ad); adlist(); feel(S.mood); arcs(); flui(); $("f-pp").textContent=fpl?"暂停":"播放"; flhud(); subs(); pick(S.id,S.t||(calm?STILL[S.id]:0)); choose(rec[S.rid]?S.rid:"hand",d.cur); press($("slow"),S.slow); press($("auto"),S.auto); toggle(S.play); mfill(); mk(true); $("mpz").textContent=fplay?"暂停":"播放"; route(location.hash.slice(1));
   if(!eng||!MO)document.querySelectorAll(".poster").forEach(p=>p.insertAdjacentHTML("beforeend",'<div style="inset:40% 8% auto;font-size:16px;color:var(--ink)">这个浏览器没有开启 WebGL2，画面无法渲染。换用较新的浏览器即可看到。</div>'));
   requestAnimationFrame(t=>{last=t;loop(t)}); setTimeout(mthumbs,60); setTimeout(thumbs,2500);
   const all=[...new Set("剩下的，留给你。今天没有大新闻。只是这一个，我们多做了三遍。第一遍不够好，第二遍也不够。第三遍就是你看到的。再来一次慢慢漂会到傍晚六点四十风停了亮看只很近远转说废话梨杯茶瓶香拍全退步还是差就把耳朵凑"+ML.map(m=>m.name).join("")+MD.arcs.flatMap(a=>[a.name,...a.lines]).join(""))].join("");

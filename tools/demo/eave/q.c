@@ -26,7 +26,7 @@ static float map(v3 p0,int*id,int fine){int k=1;float m;v3 p=warp(p0);float ax=f
   float pit=expf(-((ax-15)*(ax-15)/22+(p.z-77)*(p.z-77)/90));d+=pit*.9f*(.5f+.5f*sinf((p.z*.9f+ax*.8f)));float hem=sm(49,46.5f,p.z);d+=hem*.7f;
   if(fine&&d<.9f){float tw=sinf((p.x*1.05f+p.y*.4f+p.z)*9.f)*.5f+.5f;float wt=wetm(p);d-=.022f*tw*(1-.7f*wt)+.03f*(ns(mu(p,3))-.5f);if(wt>.35f)d-=(drops(p)*sm(.35f,.7f,wt)+runs(p))*1.f;}}
  d-=.55f;d*=.66f;d=fmaxf(d,41-p.z);m=d;
- {v3 q=sb(p,V(0,2.1f,103.4f));float zz=q.z+q.y*.18f;float r=sqrtf(q.x*q.x*.86f+q.y*q.y)-6.9f;float t=sqrtf(r*r+zz*zz*.40f)-1.05f;if(fine&&t<.6f)t-=.10f*cosf(atan2f(q.x,q.y)*34);t*=.7f;if(t<m)m=t;}
+ {v3 q=sb(p,V(0,2.3f,104.6f));float zz=q.z+q.y*.13f;float r=sqrtf(q.x*q.x*.88f+q.y*q.y);float t=fmaxf(fabsf(r-7.1f-.045f*zz)-.42f,fabsf(zz)-3.9f);t=t-.22f;if(fine&&t<.5f){t-=.02f*(sinf((atan2f(q.x,q.y)*7+q.z)*9.f)*.5f+.5f);t-=.05f*expf(-(zz-3.0f)*(zz-3.0f)*14)*-1.f;if(p.x<-1.5f)t-=drops(p)*.8f;}t*=.72f;if(t<m)m=t;}
  // 脖子
  {float n=cap(p,V(0,2.3f,99),V(0,5.6f,113),5.5f,5.6f);n=smin(n,cap(a,V(2.4f,-1.2f,100),V(2.1f,1.6f,112),2.6f,2.5f),2.2f);if(n<m){m=n;k=2;}}
  // 头

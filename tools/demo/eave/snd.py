@@ -24,11 +24,11 @@ for a in np.arange(.2,7,.21): v=np.arange(int(.08*SR))/SR; f=rg.uniform(650,1300
 def step(a,g,p):
     n=int(.28*SR); v=np.arange(n)/SR; q=bp(rg.normal(0,1,n),350,2600); q/=q.std(); put(q*np.minimum(1,v/.012)*np.exp(-v/.05)*.040+np.sin(2*np.pi*85*v)*np.exp(-v/.03)*.06,a,g,p)
     for _ in range(4): m=int(.05*SR); w=np.arange(m)/SR; f=rg.uniform(500,1500); put(np.sin(2*np.pi*(f*w+f*4*w*w))*np.exp(-w/.010),a+rg.uniform(.02,.12),.016*g,p)
-for k in range(1,60):
-    for w,off in((0,0.),(1,-.55/np.pi)):
-        a=(k+.5+off)*52/66.
-        if a<9.4: step(a,.8 if w==0 else .6,-.15 if w==0 else .15)
-        a2=13+(k-1+.5+off)*52/62.
+for k in range(0,40):
+    for w,off in((0,0.),(1,-.13)):
+        a=(k/2+off)*73.33/66.
+        if .1<a<9.4: step(a,.8 if w==0 else .6,-.15 if w==0 else .15)
+        a2=13+(k/2+off)*73.33/62.
         if 13.05<a2<18.4: step(a2,(.8 if w==0 else .6)*max(.15,1-(a2-13)/6.5),-.1 if w==0 else .1)
 # 近景：雨打在呢子上，闷闷的；水顺着往下走
 n=int(3.5*SR)
