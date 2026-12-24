@@ -1070,6 +1070,56 @@
   }
  },
  {
+  "id": "pleasing",
+  "cat": "香水香氛",
+  "mood": "dream",
+  "video": {
+   "p": "vimeo",
+   "id": "889669884",
+   "by": "导演 Grant Spanier",
+   "sec": 36
+  },
+  "shots": [
+   [
+    1,
+    "一张闭着眼的脸，一小片橙红的光落在眼皮上。还没说是什么香，你已经觉得暖。"
+   ],
+   [
+    11,
+    "隔着挂满水珠的玻璃，只看得到皮肤和红色，分不清是谁。"
+   ],
+   [
+    16,
+    "黑屋子里窗帘掀开，窗外竟是一池睡莲，有人躺在里面睡着了。"
+   ],
+   [
+    33,
+    "歪着的瓶子慢慢地晃，像还没醒。"
+   ]
+  ],
+  "why": "气味没有样子，它就去拍闻到时身体的感觉：晒着、湿着、快睡着。三十多秒没讲故事，看完却像刚打了个盹。",
+  "take": "先别想画面，写下用它的时候身体是冷是暖、是干是湿、醒着还是困着，再给每个词找一束光。",
+  "item": {
+   "cat": "香水",
+   "brand": "Pleasing",
+   "work": "Pleasing Fragrances",
+   "year": "2023",
+   "point": "三支香，不讲故事，只拍皮肤的感觉",
+   "facts": [
+    {
+     "t": "导演 Grant Spanier 写明，全片用 35 毫米胶片拍摄，为三支新香 Bright, Hot、Rivulets、Closeness 上市而做。",
+     "n": "Vimeo",
+     "s": "https://vimeo.com/889669884"
+    },
+    {
+     "t": "配乐是几位爵士乐手即兴演奏的，瓶子一直在慢慢摇晃，把几段画面串在一起。",
+     "n": "Ads of the World",
+     "s": "https://www.adsoftheworld.com/campaigns/pleasing-launches-its-first-fragrance-line-with-a-campaign-from-florence"
+    }
+   ]
+  }
+ },
+ {
   "id": "tosummer",
   "cat": "香水香氛",
   "mood": "memory",
