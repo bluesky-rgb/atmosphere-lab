@@ -42,7 +42,7 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 .view[hidden]{display:none}
 .vh{grid-column:1/-1}
 </style></head><body>
-<nav aria-label="页面"><div><a href="#ads">广告</a><a href="#compare">对比</a><a href="#product">产品</a><a href="#mood">情绪</a><a href="#craft">手法</a><a href="#rules">规律</a><a href="#film">做短片</a><a href="#make">配手法</a><a href="#tune">调海报</a></div></nav>
+<nav aria-label="页面"><div><a href="#ads">广告</a><a href="#compare">对比</a><a href="#product">产品</a><a href="#idea">想创意</a><a href="#mood">情绪</a><a href="#craft">手法</a><a href="#rules">规律</a><a href="#film">做短片</a><a href="#make">配手法</a><a href="#tune">调海报</a></div></nav>
 
 <style>
 #ads{padding-top:clamp(12px,2vw,28px)}
@@ -173,6 +173,17 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 <li>成分、备案和“解”这个名字能不能用，都要先查。</li>
 <li>79 元是照市面上同类产品估的，没有算过成本。</li><li>第二轮说的“化完就是二十分钟”还只是想法，要做出化得这么慢又这么准的盐，得实验。</li></ul></div>
 </div></details></div></section></div>
+
+<style>#idv{--bg:#ebe9e7;--ink:#1b2a4d;color-scheme:light;padding-top:26px}#ipk{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(5vw,16px);margin:18px calc(-1*max(5vw,16px)) 0;padding:4px max(5vw,16px) 14px}#ipk button{flex:0 0 104px;scroll-snap-align:start;padding:0 0 6px;border:0;font-size:15px;text-align:left;background:none!important;color:var(--ink)!important}#ipk .th{display:block;aspect-ratio:3/4;overflow:hidden;margin-bottom:6px;outline:3px solid transparent;outline-offset:2px}#ipk button[aria-pressed=true] .th{outline-color:var(--ink)}#ipk svg,#ipk img,#ish svg,#ish img{display:block;width:100%;height:100%;object-fit:cover}#ipk .own{display:grid;place-items:center;border:2px dashed var(--ink);font-size:34px}
+#ib{display:grid;gap:30px;margin-top:16px}#ish{aspect-ratio:3/4;margin:0 calc(-1*max(5vw,16px))}#ifm{display:grid;gap:18px}#ifm label{display:block;font-weight:700}#ifm textarea,#ifm input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:inherit;font-weight:400;font-size:16px;resize:vertical}#ifm ::placeholder{color:#5f6880;opacity:1}#imd{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#ick{margin:0;padding:0;list-style:none}#ick li{border-left:4px solid #be4929;padding:4px 0 4px 12px;margin-top:10px}#ist{list-style:none;margin:14px 0 0;padding:0}#ist li{border-top:1px solid var(--line);padding:16px 0}#ist h4{margin:0;font-size:18px;font-weight:900}#ist small{font-size:14px;font-weight:400;color:var(--dim);margin-left:10px}#ist p{margin:6px 0 0}#idv h3{font-size:22px;font-weight:900;line-height:1.35;margin:0}.cb .go{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){#ib{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:56px;align-items:start}#ish{margin:0;position:sticky;top:70px}}</style>
+<div class="view" data-view="idea" hidden><section class="band" id="idv"><div class="in">
+<h2>想创意</h2><p class="lede">先挑一个看看，再改成你的产品。</p>
+<div id="ipk" role="group" aria-label="选一个产品"></div>
+<div id="ib"><div id="ish"></div><div style="display:grid;gap:34px;min-width:0">
+<form id="ifm" onsubmit="return false"></form>
+<div><h3>五个镜头</h3><ul id="ick" aria-live="polite"></ul><ol id="ist"></ol><div class="cb"><button type="button" class="go" id="ibr">整份复制，交给 Claude 接着想</button><button type="button" id="ial">复制五个镜头</button></div></div>
+</div></div></div></section></div>
 
 <div class="view" id="vm" data-view="mood" hidden>
 <section class="band" id="feel"><div class="in mh">
@@ -403,15 +414,16 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 </ol><p class="lede" style="margin-top:26px">画面和声音全部由代码实时生成，没有使用任何品牌的影像、标志、音乐或文案。画面里的文字是示例。</p></div></section>
 </div>
 <script type="module">
-import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=44f9e884";
-import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=44f9e884";
-import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=44f9e884";
-import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=44f9e884";
-import {createMoods} from "./mood.js?v=44f9e884";
-import {moodSynth} from "./synth.js?v=44f9e884";
+import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=5ff5cd96";
+import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=5ff5cd96";
+import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=5ff5cd96";
+import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=5ff5cd96";
+import {createMoods} from "./mood.js?v=5ff5cd96";
+import {F as IF,sketch,shots,checks,brief} from "./idea.js?v=5ff5cd96";
+import {moodSynth} from "./synth.js?v=5ff5cd96";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=44f9e884`)));
+const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=5ff5cd96`)));
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
@@ -493,12 +505,23 @@ $("f-ex").onclick=async()=>{ const out=$("f-out"); if(rec1){rec1.cancel();return
 $("f-snd").onclick=()=>$("ms").click();
 
 /* 页面切换 */
-const VW=["ads","compare","product","mood","film","craft","make","tune","rules"];
+const VW=["ads","compare","product","idea","mood","film","craft","make","tune","rules"];
 function route(v){ if(rec1)rec1.cancel(); if(!VW.includes(v))v=VW.includes(S.view)?S.view:"ads"; const ch=v!==S.view; S.view=v; if(ch)document.querySelectorAll("video").forEach(e=>e.pause()); document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   paintTheme(v==="ads"?aby[S.ad].page:v==="mood"?mby[S.mood].page:v==="film"?mby[S.film.steps[segAt(ft)]].page:v==="craft"?cas[S.id].page:v==="make"?{bg:"#141414",ink:"#fff",mode:"dark"}:v==="tune"?cas[S.rid].page:{bg:"#fff",ink:"#141414",mode:"light"}); if(ch)scrollTo({top:0,behavior:"instant"}); hum(); ambient(); fdraw(true); if(v==="ads")aface();else $("a-play").innerHTML=""; if(v==="film"){flui();fldraw(true)} if(v==="craft")frame(true); if(v==="make")mdraw(true); if(v==="tune")draw() }
 addEventListener("hashchange",()=>route(location.hash.slice(1))); const jump=v=>{if(location.hash!=="#"+v)location.hash=v;route(v)};
 
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const t=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="已复制"}catch{b.textContent="没复制上"}setTimeout(()=>b.textContent=t,1600)});
+/* 想创意 */
+{const X=await get("./data/ideas.json?v=5ff5cd96"),OWN={p:"",t:"",s:"",w:"",x:"",a:"",r:"",c:"",l:"",m:"惦记",k:"",wx:"",own:1};let V={...X.ideas[2]},I=2;
+ const cp=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent="已复制"}catch{b.textContent="没复制上"}setTimeout(()=>b.textContent=o,1600)};
+ const pic=v=>v.k==="img"&&v.img?`<img src="${v.img}" alt="海报：${v.l}" loading="lazy">`:sketch(v,X.moods);
+ const out=()=>{$("ish").innerHTML=pic(V);$("ick").innerHTML=(V.t||V.s||V.l?checks(V):[]).map(c=>`<li>${c.replace(/[&<>]/g,"")}</li>`).join("");$("ist").innerHTML=shots(V,X.moods).map(([n,d,t],i)=>`<li><h4>${i+1}. ${n}<small>${d}</small></h4><p>${t.replace(/[&<>]/g,"")}</p><div class="cb"><button type="button" data-i="${i}" aria-label="复制镜头 ${i+1}">复制</button></div></li>`).join("")};
+ const form=()=>{$("ifm").innerHTML=IF.map(([k,n,h])=>`<label>${n}${k==="p"||k==="l"?`<input id="if-${k}" autocomplete="off" placeholder="${h}">`:`<textarea id="if-${k}" rows="2" placeholder="${h}"></textarea>`}</label>`).join("")+`<div><b id="iml">情绪</b><div id="imd" role="group" aria-labelledby="iml">${Object.keys(X.moods).map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===V.m}">${m}</button>`).join("")}</div></div>`;IF.forEach(([k])=>{const e=$("if-"+k);e.value=V[k]||"";e.oninput=()=>{V[k]=e.value;if(k==="s"||V.k==="img"&&k!=="p"&&k!=="t")V.k="";if(k==="w")V.wx="";out()}});$("imd").onclick=e=>{const m=e.target.dataset.m;if(!m)return;V.m=m;if(V.k==="img")V.k="";$("imd").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));out()}};
+ const mark=()=>$("ipk").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===I));
+ $("ipk").innerHTML=`<button type="button" data-i="-1"><span class="th own" aria-hidden="true">＋</span>自己填</button>`+X.ideas.map((v,i)=>`<button type="button" data-i="${i}"><span class="th" aria-hidden="true">${pic(v)}</span>${v.p}</button>`).join("");
+ $("ipk").onclick=e=>{const b=e.target.closest("button");if(!b)return;I=+b.dataset.i;V=I<0?{...OWN}:{...X.ideas[I]};mark();form();out();if(I<0)$("if-p").focus()};
+ $("ist").onclick=e=>{const b=e.target.closest("[data-i]");if(b)cp(b,shots(V,X.moods)[+b.dataset.i][2])};
+ $("ibr").onclick=e=>cp(e.currentTarget,brief(V,X.moods));$("ial").onclick=e=>cp(e.currentTarget,shots(V,X.moods).map(([n,d,t],i)=>`${i+1}. ${n}（${d}）\n${t}`).join("\n\n"));mark();form();out()}
 /* 产品页：滚到哪支，哪支自己放 */
 {const vs=[...document.querySelectorAll(".show video")],calm=matchMedia("(prefers-reduced-motion: reduce)").matches,go=v=>v.play().catch(()=>{v.controls=true});
  if(calm)vs.forEach(v=>v.controls=true);else{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.dataset.off&&!(v.ended&&!v.loop))go(v)}else{v.pause();if(!v.loop&&v.ended)v.currentTime=0}}),{threshold:.55});vs.forEach(v=>{io.observe(v);v.onclick=()=>{if(v.ended){v.currentTime=0;go(v)}else if(v.paused){delete v.dataset.off;go(v)}else{v.dataset.off=1;v.pause()}}})}

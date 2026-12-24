@@ -26,6 +26,12 @@ if set(F["rules"]) != cids: bad.append(f"匹配规则和案例对不上: {set(F[
 for i, r in F["rules"].items():
     if set(r["needs"]) - N or set(r["moods"]) - M: bad.append(f"匹配规则 {i}: 有不认识的卖点或情绪")
 bad += [f"卖点 {n}: 可选手法不足三种" for n in N if sum(n in r["needs"] for r in F["rules"].values()) < 3]
+Q = json.loads((D / "ideas.json").read_text("utf-8")); IJ = (D.parent / "idea.js").read_text("utf-8")
+for v in Q["ideas"]:
+    bad += [f"创意 {v['p']}: 缺 {k}" for k in "ptswxarclmk" if not v.get(k)]
+    if v["m"] not in Q["moods"]: bad.append(f"创意 {v['p']}: 没有这种情绪 {v['m']}")
+    if v["k"] == "img" and not (D.parent / v["img"]).exists(): bad.append(f"创意 {v['p']}: 图不在")
+    if v["k"] != "img" and f"\n  {v['k']}: c =>" not in IJ: bad.append(f"创意 {v['p']}: 没有这种草图 {v['k']}")
 X = json.loads((D / "moods.json").read_text("utf-8")); mid = {m["id"] for m in X["moods"]}; SH = (D.parent / "mood.js").read_text("utf-8"); SY = (D.parent / "synth.js").read_text("utf-8")
 for m in X["moods"]:
     if not re.search(rf"^{m['id']}: ", SH, re.M): bad.append(f"情绪 {m['id']}: mood.js 里没有画面")
