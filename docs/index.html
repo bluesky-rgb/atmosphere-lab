@@ -120,14 +120,24 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 @media(min-width:900px){.pf{grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.pk .x{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}.kd{font-size:16px}}
 .f4{display:grid;gap:34px;margin:22px 0 0}.f4 figure img{margin-bottom:12px}.f4 h4{margin:0;font-size:21px;line-height:1.4;font-weight:900}.f4 small{display:block;font-size:14px;color:var(--dim)}.f4 p{margin:4px 0 0}
 .pf video[src*="dock"]{background:#1b2a4d}.dk{display:grid;gap:18px;margin-bottom:clamp(44px,7vw,96px)}.dk h3{font-size:clamp(24px,3vw,34px);line-height:1.3;font-weight:900;margin:0 0 12px}.dk .g{display:grid;gap:18px}@media(min-width:900px){.dk .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.show{display:grid;background:#1b2a4d;color-scheme:light}.show figure{margin:0;position:relative;overflow:hidden}.show video,.show img{display:block;width:100%;height:auto}.show video{aspect-ratio:9/16;background:#1b2a4d;cursor:pointer}.show .bx,.show .bx video{background:#eba659}
+.show button{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 16px;border:0;border-radius:0;background:#f3e6cd!important;color:#1b2a4d!important;font:inherit;font-size:16px;font-weight:700}.show button:focus-visible{outline:3px solid #be4929;outline-offset:3px}
+@media(min-width:760px){.show{grid-template-columns:repeat(6,minmax(0,1fr))}.show figure{grid-column:span 2}.show .v{grid-column:span 3}.show .v video{height:calc(100vh - 46px);object-fit:contain}}
+#prd details>summary{cursor:pointer;font-size:20px;font-weight:900;padding:14px 0;min-height:48px}#prd .fic{margin:0;color:var(--dim);font-size:15px}#prd details[open]>summary{margin-bottom:22px}
 .t3{list-style:none;margin:30px 0 0;padding:0}.t3 li{border-top:1px solid var(--line);padding:12px 0;line-height:1.65}.t3 b{display:block}.r1{margin-top:clamp(44px,7vw,96px);padding-top:26px;border-top:3px solid var(--ink)}
 @media(min-width:700px){.f4{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}}@media(min-width:1100px){.f4{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
 </style>
-<div class="view" data-view="product" hidden><section class="band" id="prd"><div class="in">
-<h2>靠岸</h2>
-<p class="lede">四个隐喻里先选了“靠岸”往下做。鞋是船，鞋带是缆绳，到家就是停稳。短片和包装都从这一句长出来。产品是虚构的。</p>
-<div class="pf"><video src="media/dock.mp4" poster="media/dock.jpg" controls playsinline preload="none"></video><div><h3>月亮原来是那盆水</h3><p>25 秒，木刻动画。前面是一双鞋的一天，后面才知道是谁的脚。</p><ol><li><b>0 到 6 秒，风浪</b>第一个会、饭凉了、再改一版，每个词撞上来一个浪。</li><li><b>6 到 14 秒，靠岸</b>风停，月亮升起。鞋带甩出去，在木桩上绕几圈，拉住了。</li><li><b>14 到 25 秒，揭晓</b>镜头推向月亮，月亮变成一盆热水，两只脚放进来，盐船慢慢化开。</li></ol></div></div>
-<div class="dk"><div class="g"><img src="media/dock/box.jpg" width="1600" height="1200" loading="lazy" alt="红盖蓝身的鞋盒，盖上穿着白鞋带，打了蝴蝶结"><img src="media/dock/open.jpg" width="1600" height="1200" loading="lazy" alt="打开的盒子里排着白色的小盐船，一双摆在桌上"></div><div><h3>解开鞋带，就算到家</h3><p>包装就是一只鞋盒，盒身是水，盒盖是那只红鞋，中间一道黄边是鞋底。盖上真的穿了鞋带，要解开才能打开，正好是品牌名“解”。里面的盐压成一双双小船，一次用一双。端头那张标签照鞋盒的样子写，尺码一栏写着：今天，走到这儿就行。</p></div>
+<div class="view" data-view="product" hidden>
+<div class="show" id="sh" role="region" aria-label="靠岸，作品">
+<figure class="v"><video src="media/dock.mp4" poster="media/dock/start.jpg" muted loop playsinline preload="metadata" aria-label="木刻动画：一双红鞋像船一样穿过风浪，靠岸，月亮变成一盆泡脚的热水"></video><button type="button" id="shs" aria-pressed="false">开声音</button></figure>
+<figure class="v bx"><video src="media/untie.mp4" poster="media/untie.jpg" muted playsinline preload="metadata" aria-label="鞋盒上的鞋带自己解开，盖子提走，里面排着一双双白色的盐船"></video></figure>
+<figure><img src="media/four/pause.jpg" width="810" height="1080" loading="lazy" alt="暂停 20 分钟：一只圆盆里放着两只脚，正好是一个暂停键"></figure>
+<figure><img src="media/four/metro.jpg" width="810" height="1080" loading="lazy" alt="终点站到了，请脱鞋：一天画成红色地铁线，终点站是一只泡脚盆"></figure>
+<figure><img src="media/four/road.jpg" width="810" height="1080" loading="lazy" alt="千里之行，今天先到这里：水墨，一个人背对群山坐着泡脚"></figure>
+</div>
+<section class="band" id="prd"><div class="in"><p class="fic">「解」是虚构的产品，练习用。</p>
+<details><summary>怎么想的，还有上一版</summary>
+<div class="dk"><div><h3>靠岸</h3><p>鞋是船，鞋带是缆绳，到家就是停稳。盒身是水，盒盖是那只红鞋，解开鞋带才能打开，正好是品牌名“解”。盐压成一双双小船，一次用一双。</p></div>
 <ul class="t3"><li><b>盐船大概浮不起来</b>照图上的厚度算，一只用盐约 12 立方厘米，最多排开 15 立方厘米的水，盐比水重得多，会沉。想让它浮，要做得更薄，或者掺别的料，都得打样。</li><li><b>多久化完还没测</b>片子里几秒化完是加快的。</li></ul></div>
 <div class="r1"><h2>同一款浴盐，四个隐喻</h2>
 <p class="lede">第一轮的绳结好看，可是看懂就没了。第二轮换了出发点：脚一放进水里，人就哪儿也去不了。产品也跟着改，盐化完就是时间到，不用看手机。产品是虚构的。</p>
@@ -150,7 +160,7 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 <li>多久能化开还没有测。片子里的几秒是加快的，不能写成承诺。</li>
 <li>成分、备案和“解”这个名字能不能用，都要先查。</li>
 <li>79 元是照市面上同类产品估的，没有算过成本。</li><li>第二轮说的“化完就是二十分钟”还只是想法，要做出化得这么慢又这么准的盐，得实验。</li></ul></div>
-</div></div></section></div>
+</div></details></div></section></div>
 
 <div class="view" id="vm" data-view="mood" hidden>
 <section class="band" id="feel"><div class="in mh">
@@ -475,6 +485,11 @@ const VW=["ads","compare","product","mood","film","craft","make","tune","rules"]
 function route(v){ if(rec1)rec1.cancel(); if(!VW.includes(v))v=VW.includes(S.view)?S.view:"ads"; const ch=v!==S.view; S.view=v; if(ch)document.querySelectorAll("video").forEach(e=>e.pause()); document.querySelectorAll(".view").forEach(e=>e.hidden=e.dataset.view!==v); document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   paintTheme(v==="ads"?aby[S.ad].page:v==="mood"?mby[S.mood].page:v==="film"?mby[S.film.steps[segAt(ft)]].page:v==="craft"?cas[S.id].page:v==="make"?{bg:"#141414",ink:"#fff",mode:"dark"}:v==="tune"?cas[S.rid].page:{bg:"#fff",ink:"#141414",mode:"light"}); if(ch)scrollTo({top:0,behavior:"instant"}); hum(); ambient(); fdraw(true); if(v==="ads")aface();else $("a-play").innerHTML=""; if(v==="film"){flui();fldraw(true)} if(v==="craft")frame(true); if(v==="make")mdraw(true); if(v==="tune")draw() }
 addEventListener("hashchange",()=>route(location.hash.slice(1))); const jump=v=>{if(location.hash!=="#"+v)location.hash=v;route(v)};
+
+/* 产品页：滚到哪支，哪支自己放 */
+{const vs=[...document.querySelectorAll("#sh video")],calm=matchMedia("(prefers-reduced-motion: reduce)").matches,go=v=>v.play().catch(()=>{v.controls=true});
+ if(calm)vs.forEach(v=>v.controls=true);else{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.dataset.off&&!(v.ended&&!v.loop))go(v)}else{v.pause();if(!v.loop&&v.ended)v.currentTime=0}}),{threshold:.55});vs.forEach(v=>{io.observe(v);v.onclick=()=>{if(v.ended){v.currentTime=0;go(v)}else if(v.paused){delete v.dataset.off;go(v)}else{v.dataset.off=1;v.pause()}}})}
+ const b=$("shs"),v=vs[0];b.onclick=()=>{v.muted=!v.muted;b.textContent=v.muted?"开声音":"关声音";b.setAttribute("aria-pressed",!v.muted);if(!v.muted){v.currentTime=0;delete v.dataset.off;go(v)}}}
 
 /* 播放器 */
 const cv=$("play"); let q=1, last=0, slowN=0, vis=true, AU=null;

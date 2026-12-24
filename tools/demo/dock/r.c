@@ -43,11 +43,12 @@ static v3 alb(v3 p,v3 N,int id){if(id==0){float t=.985f+.03f*ns(V(p.x*.9f,p.y*.9
 static int hit(v3 ro,v3 d,float tm,float*T,int*id){float t=0;for(int i=0;i<170&&t<tm;i++){v3 p=ad(ro,mu(d,t));if(p.z>130&&d.z>=0)return 0;float h=map(p,id,0);if(h<.4f){h=map(p,id,1);if(h<.02f+t*2e-5f){*T=t;return 1;}}t+=h*.85f;}return 0;}
 static v3 nor(v3 p,int id){float e=id>=10?.12f:.08f;return nm(V(map(V(p.x+e,p.y,p.z),0,1)-map(V(p.x-e,p.y,p.z),0,1),map(V(p.x,p.y+e,p.z),0,1)-map(V(p.x,p.y-e,p.z),0,1),map(V(p.x,p.y,p.z+e),0,1)-map(V(p.x,p.y,p.z-e),0,1)));}
 SI v3 sky(v3 d){float k=.55f+.45f*d.z;return V(SK[6]*k,SK[7]*k,SK[8]*k);}
+static const unsigned char*MK;void setmask(const unsigned char*m){MK=m;}
 static __thread unsigned sd;SI float rn(){sd^=sd<<13;sd^=sd>>17;sd^=sd<<5;return (sd&0xffffff)/16777216.f;}
 static v3 sun(v3 p,v3 N,float rad){v3 l=nm(ad(V(SK[0],SK[1],SK[2]),mu(V(rn()-.5f,rn()-.5f,rn()-.5f),rad)));float nl=dt(N,l);if(nl<=0)return V(0,0,0);float t;int i;if(hit(ad(p,mu(N,.25f)),l,500,&t,&i))return V(0,0,0);return mu(V(SK[3],SK[4],SK[5]),nl);}
 static v3 cosd(v3 N){float a=rn()*6.2831853f,z=2*rn()-1,r=sqrtf(1-z*z);return nm(ad(N,V(r*cosf(a)*.999f,r*sinf(a)*.999f,z*.999f)));}
 void render(const float*cm,int W,int H,int y0,int y1,int spp,float*out,float*gb){v3 ro=V(cm[0],cm[1],cm[2]),f=nm(sb(V(cm[3],cm[4],cm[5]),ro)),x=nm(cr(f,V(0,0,1))),y=cr(x,f);float F=cm[6];
- for(int v=y0;v<y1;v++)for(int u=0;u<W;u++){v3 S=V(0,0,0),A=V(0,0,0),M=V(0,0,0);sd=hu(u,v,7)|1;for(int s=0;s<spp;s++){float jx=(s%4+rn())/4,jy=((s/4)%4+rn())/4;v3 d=nm(ad(ad(mu(x,(u+jx-W*.5f)/F),mu(y,-(v+jy-H*.5f)/F)),f));float t;int id;if(!hit(ro,d,2500,&t,&id)){S=ad(S,V(SK[9],SK[10],SK[11]));A=ad(A,V(1,1,1));continue;}
+ for(int v=y0;v<y1;v++)for(int u=0;u<W;u++){if(MK&&!MK[v*W+u])continue;v3 S=V(0,0,0),A=V(0,0,0),M=V(0,0,0);sd=hu(u,v,7)|1;for(int s=0;s<spp;s++){float jx=(s%4+rn())/4,jy=((s/4)%4+rn())/4;v3 d=nm(ad(ad(mu(x,(u+jx-W*.5f)/F),mu(y,-(v+jy-H*.5f)/F)),f));float t;int id;if(!hit(ro,d,2500,&t,&id)){S=ad(S,V(SK[9],SK[10],SK[11]));A=ad(A,V(1,1,1));continue;}
    v3 p=ad(ro,mu(d,t)),N=nor(p,id),a=alb(p,N,id);v3 L=sun(p,N,.16f);v3 g=cosd(N);float t2;int i2;v3 q0=ad(p,mu(N,.25f));if(!hit(q0,g,400,&t2,&i2))L=ad(L,sky(g));else{v3 q=ad(q0,mu(g,t2)),n2=nor(q,i2),a2=alb(q,n2,i2);v3 l2=ad(sun(q,n2,.1f),mu(sky(n2),.45f));L=ad(L,ml(a2,l2));}
    if(id>=10){L=ad(L,V(.07f,.065f,.055f));v3 hh=nm(sb(V(SK[0],SK[1],SK[2]),d));int a1=floorf(p.x*1.5f),b1=floorf(p.y*1.5f),c1=floorf(p.z*1.5f);if(hf(a1,b1,c1)>.86f){v3 r=nm(ad(N,mu(V(hf(a1+9,b1,c1)-.5f,hf(a1,b1+9,c1)-.5f,hf(a1,b1,c1+9)-.2f),1.f)));float k=powf(cl(dt(r,hh),0,1),120)*.7f;L=ad(L,V(k,k,k));}}
    S=ad(S,ml(L,a));A=ad(A,a);M=ad(M,N);}
