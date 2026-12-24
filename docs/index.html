@@ -419,16 +419,16 @@ nav a[aria-current=page]{font-weight:900;border-color:currentColor}
 </ol><p class="lede" style="margin-top:26px">画面和声音全部由代码实时生成，没有使用任何品牌的影像、标志、音乐或文案。画面里的文字是示例。</p></div></section>
 </div>
 <script type="module">
-import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=6b185b45";
-import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=6b185b45";
-import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=6b185b45";
-import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=6b185b45";
-import {createMoods} from "./mood.js?v=6b185b45";
-import {F as IF,sketch,shots,checks,brief} from "./idea.js?v=6b185b45";
-import {moodSynth} from "./synth.js?v=6b185b45";
+import {createEngine,KNOBS,SUBJECTS} from "./engine.js?v=e4eb4596";
+import {createMotion,DUR,STILL,HITS,shade} from "./motion.js?v=e4eb4596";
+import {LABEL,RANGE,GROUPS,say,toPrompt,toVideoPrompt,match,toPlan,toMoodPrompt,toArcPrompt,toFilmPlan} from "./prompt.js?v=e4eb4596";
+import {drawFilm,loadProduct,videoType,segAt,SEG,LEN,RATIOS} from "./film.js?v=e4eb4596";
+import {createMoods} from "./mood.js?v=e4eb4596";
+import {F as IF,sketch,shots,checks,brief} from "./idea.js?v=e4eb4596";
+import {moodSynth} from "./synth.js?v=e4eb4596";
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"), clone=o=>JSON.parse(JSON.stringify(o)), press=(b,v)=>b.setAttribute("aria-pressed",v);
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=6b185b45`)));
+const [R,C,FIT,MD,AD,CP]=await Promise.all(["recipes","cases","fit","moods","ads","compare"].map(f=>get(`./data/${f}.json?v=e4eb4596`)));
 const ML=MD.moods, mby=Object.fromEntries(ML.map(m=>[m.id,m]));
 const rec=Object.fromEntries(R.map(r=>[r.id,r])), cas=Object.fromEntries(C.map(c=>[c.id,c])), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const eng=createEngine(document.createElement("canvas")), mo=eng&&createMotion(eng,R);
@@ -517,7 +517,7 @@ addEventListener("hashchange",()=>route(location.hash.slice(1))); const jump=v=>
 
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const t=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="已复制"}catch{b.textContent="没复制上"}setTimeout(()=>b.textContent=t,1600)});
 /* 想创意 */
-{const X=await get("./data/ideas.json?v=6b185b45"),OWN={p:"",t:"",s:"",w:"",x:"",a:"",r:"",c:"",l:"",m:"惦记",k:"",wx:"",own:1};let V={...X.ideas[2]},I=2;
+{const X=await get("./data/ideas.json?v=e4eb4596"),OWN={p:"",t:"",s:"",w:"",x:"",a:"",r:"",c:"",l:"",m:"惦记",k:"",wx:"",own:1};let V={...X.ideas[2]},I=2;
  const cp=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent="已复制"}catch{b.textContent="没复制上"}setTimeout(()=>b.textContent=o,1600)};
  const pic=v=>v.k==="img"&&v.img?`<img src="${v.img}" alt="海报：${v.l}" loading="lazy">`:sketch(v,X.moods);
  const out=()=>{$("ish").innerHTML=pic(V);$("ick").innerHTML=(V.t||V.s||V.l?checks(V):[]).map(c=>`<li>${c.replace(/[&<>]/g,"")}</li>`).join("");$("ist").innerHTML=shots(V,X.moods).map(([n,d,t],i)=>`<li><h4>${i+1}. ${n}<small>${d}</small></h4><p>${t.replace(/[&<>]/g,"")}</p><div class="cb"><button type="button" data-i="${i}" aria-label="复制镜头 ${i+1}">复制</button></div></li>`).join("")};
