@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-SR=48000; D=28.5; N=int(SR*D); t=np.arange(N)/SR; rg=np.random.default_rng(4); X=np.zeros((N,2))
+SR=48000; D=33.53; N=int(SR*D); t=np.arange(N)/SR; rg=np.random.default_rng(4); X=np.zeros((N,2))
 ss=lambda a,b:np.clip((t-a)/(b-a),0,1)**2*(3-2*np.clip((t-a)/(b-a),0,1)); bp=lambda x,a,b,o=2:sosfilt(butter(o,[a,b],'band',fs=SR,output='sos'),x,axis=0); lp=lambda x,a:sosfilt(butter(2,a,fs=SR,output='sos'),x,axis=0)
 no=lambda:rg.normal(0,1,(N,2)); st=1-ss(5.6,9.2)
 def put(x,at,g=1,pan=0.):
@@ -24,11 +24,11 @@ n=int(1.1*SR); u=np.arange(n)/SR; ph=np.cumsum(38+14*np.sin(2*np.pi*1.1*u)+rg.no
 # 暖的几个音
 def key(f,g,d=2.6): n=int(d*2.2*SR); u=np.arange(n)/SR; return g*sum(a*np.sin(2*np.pi*f*m*u)*np.exp(-u*(1+.8*i)/d*1.6) for i,(m,a) in enumerate(((1,1),(2,.28),(3,.10),(4.02,.04))))*np.minimum(1,u/.008)
 hz=lambda m:440*2**((m-69)/12)
-for a,ms,g in((7.8,(50,),.09),(9.2,(57,66),.07),(10.6,(62,69),.07),(13.0,(50,57,66,74),.095),(14.8,(64,71),.07),(16.5,(55,62,71),.08),(18.2,(57,66),.05),(23.5,(50,57,66,74),.08),(24.6,(55,62,71),.05),(25.4,(50,57,66,69),.075)):
+for a,ms,g in((7.8,(50,),.09),(9.2,(57,66),.07),(10.6,(62,69),.07),(13.0,(50,57,66,74),.095),(14.8,(64,71),.07),(16.5,(55,62,71),.08),(18.2,(57,66),.05),(24.1,(62,69),.05),(25.6,(57,64,73),.045),(27.4,(50,57,66,74),.08),(28.9,(55,62,71),.05),(30.4,(50,57,66,69),.075)):
     for i,m in enumerate(ms): put(key(hz(m),g*(.8 if i else 1)),a+i*.07,1,(i-1.5)*.25)
 # 脚进水，盐细细地化
 # 从这里开始是真的水：房间底噪、脚入水、吸一口气、长长呼出来
-rm=bp(no(),90,420); rm/=rm.std(); X+=rm*(ss(16.4,18.)*(1-ss(27.6,28.4))*.006)[:,None]
+rm=bp(no(),90,420); rm/=rm.std(); X+=rm*(ss(16.4,18.)*(1-ss(32.4,33.4))*.006)[:,None]
 def splash(at,g,pan):
     n=int(1.5*SR); u=np.arange(n)/SR; q=bp(rg.normal(0,1,n),260,1300); q/=q.std(); put(q*np.minimum(1,u/.16)*np.exp(-np.maximum(u-.16,0)/.30)*.055*g,at,1,pan)
     for k in range(46): d=abs(rg.normal(0,.42)); f=rg.uniform(380,1500); m=int(.09*SR); v=np.arange(m)/SR; put(np.sin(2*np.pi*(f*v+f*rg.uniform(1.2,3.5)*v*v))*np.exp(-v/rg.uniform(.012,.03))*np.minimum(1,v/.002),at+.05+d,g*rg.uniform(.012,.05)*np.exp(-d*1.6),pan+rg.uniform(-.3,.3))
@@ -38,7 +38,7 @@ def breath(at,d,pk,f0,f1,g):
     for c,bw,a in((f0,.35,1.),(f1,.25,.6),(f1*2.1,.3,.25)): q=bp(w,c*(1-bw),c*(1+bw)); o+=a*q/q.std()
     e=np.where(u<pk,(u/pk)**1.4,np.maximum(0,1-(u-pk)/(1-pk))**1.7); put(o*e*g,at)
 breath(20.05,.50,.72,1500,3300,.024); breath(21.75,2.3,.17,620,1450,.055)
-for a in np.sort(rg.uniform(18.2,26.6,300)): f=rg.uniform(1800,5200); n=int(.03*SR); u=np.arange(n)/SR; put(np.sin(2*np.pi*(f*u+f*4*u*u))*np.exp(-u/.005),a,rg.uniform(.003,.011),rg.uniform(-.5,.5))
-for a in(22.55,24.1,25.75): f=rg.uniform(500,800); n=int(.12*SR); u=np.arange(n)/SR; put(np.sin(2*np.pi*(f*u+f*2.4*u*u))*np.exp(-u/.03)*np.minimum(1,u/.002),a,.05,rg.uniform(-.4,.4))
+for a in np.sort(np.r_[rg.uniform(18.2,31.5,330),rg.uniform(24.1,27.1,420)]): f=rg.uniform(1800,5200); n=int(.03*SR); u=np.arange(n)/SR; put(np.sin(2*np.pi*(f*u+f*4*u*u))*np.exp(-u/.005),a,rg.uniform(.003,.011),rg.uniform(-.5,.5))
+for a in(22.9,26.2,29.3,31.1): f=rg.uniform(500,800); n=int(.12*SR); u=np.arange(n)/SR; put(np.sin(2*np.pi*(f*u+f*2.4*u*u))*np.exp(-u/.03)*np.minimum(1,u/.002),a,.05,rg.uniform(-.4,.4))
 n=int(2.4*SR); u=np.arange(n)/SR; ir=rg.normal(0,1,(n,2))*np.exp(-u/.6)[:,None]; ir=lp(ir,3800); ir/=np.sqrt((ir**2).sum(0)); wet=np.stack([fftconvolve(X[:,i],ir[:,i])[:N] for i in(0,1)],1); X=X+.22*wet
-X*=np.minimum(1,t/.25)[:,None]*(1-ss(27.4,28.5))[:,None]; X=np.tanh(X*1.5); X*=.82/np.abs(X).max(); wavfile.write('a.wav',SR,(X*32767).astype(np.int16))
+X*=np.minimum(1,t/.25)[:,None]*(1-ss(32.2,33.5))[:,None]; X=np.tanh(X*1.5); X*=.82/np.abs(X).max(); wavfile.write('a.wav',SR,(X*32767).astype(np.int16))
