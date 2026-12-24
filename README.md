@@ -28,6 +28,7 @@
 | `tools/demo/yu/` | 《余》的源码：绒毛倒伏的模拟、分层绒毛绘制、合成声音。先编译 `gcc -O3 -march=native -ffast-math -shared -fPIC v.c -o v.so -lm`，用法同上 |
 | `tools/demo/men/` | 《焖》的源码：四千多粒米的物理模拟、绘制、热气流体、合成声音。先编译 `sim.c` 和 `r.c`（参数同上，输出 `sim.so`、`r.so`），依次运行 `sim.py`、`render.py`、`snd.py` |
 | `tools/demo/jie/` | 「解」的源码：七个结的几何、压盐材质、水面和颜料、短片、包装图。先编译 `gcc -O3 -march=native -ffast-math -shared -fPIC m.c -o m.so -lm`，先跑 `pack.py`，再跑 `still.py`、`poster.py`、`render.py`、`snd.py` |
+| `tools/demo/dock/` | 「靠岸」短片和鞋盒包装的源码。`film.py` 木刻动画，`snd.py` 声音，`tex.py` 印刷图，`pack.py` 和 `r.c` 渲染盒子 |
 | `tools/demo/four/` | 第二轮四张海报的源码：`wood.py` 木刻，`ink.py` 水墨，`boards.py` 排版 |
 | `docs/data/moods.json` | 情绪库：身体感受、六要素配方、艺术来源、案例和来源、适用与过头、弧线 |
 | `docs/mood.js` | 情绪画面：18 段实时渲染的着色器，可调冷暖、浓淡、快慢 |
